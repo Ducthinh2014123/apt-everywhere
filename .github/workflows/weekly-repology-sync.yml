@@ -14,17 +14,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Sync new Repology mappings (append-only)
-        run: python3 scripts/sync_repology.py --pages 25 --output mappings.json
+      - name: Sync all remaining Repology mappings (resumable A-Z, skips scanned pages)
+        run: python3 scripts/sync_repology.py --pages 0 --max-minutes 300 --cursor-file .repology-cursor --output mappings.json
 
       - name: Commit updated mappings.json without triggering release
         run: |
-          if git diff --quiet mappings.json; then
+          if git diff --quiet mappings.json .repology-cursor 2>/dev/null; then
             echo "No new mappings found."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add mappings.json
+          git add mappings.json .repology-cursor
           git commit -m "chore(mappings): weekly Repology sync [skip ci]"
           git push origin main

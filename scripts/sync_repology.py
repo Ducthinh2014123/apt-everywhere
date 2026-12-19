@@ -2,8 +2,8 @@
 """
 Generate Tier 2 package name mappings for apt-everywhere from the Repology API.
 
-Usage:
-  python3 scripts/sync_repology.py --pages 10 --output ~/.config/apt-everywhere/repology-mappings.json
+Supports unlimited A-Z scanning (--pages 0), periodic checkpoints, and resumable
+cursor files so already-scanned pages are never re-scanned unnecessarily.
 """
 
 import argparse
@@ -30,9 +30,11 @@ def fetch_projects(start_from: str, limit: int) -> dict:
     url = f"https://repology.org/api/v1/projects/{start_from}?limit={limit}"
     req = urllib.request.Request(
         url,
-        headers={"User-Agent": "apt-everywhere/0.1.0 (+https://github.com/Ducthinh2014123/apt-everywhere)"},
+        headers={
+            "User-Agent": "apt-everywhere/0.1.0 (+https://github.com/Ducthinh2014123/apt-everywhere)"
+        },
     )
-    with urllib.request.urlopen(req, timeout=20) as resp:
+    with urllib.request.urlopen(req, timeout=25) as resp:
         return json.loads(resp.read().decode("utf-8"))
 
 
@@ -64,9 +66,34 @@ def extract_mappings(projects: dict, table: dict) -> None:
                     entry.setdefault(b, p)
 
 
+def save_checkpoint(output_path: str, table: dict, cursor_file: str, cursor: str) -> None:
+    os.makedirs(os.path.dirname(os.path.abspath(output_path)), exist_ok=True)
+    with open(output_path, "w", encoding="utf-8") as f:
+        json.dump(table, f, indent=2, sort_keys=True)
+    if cursor_file:
+        with open(cursor_file, "w", encoding="utf-8") as cf:
+            cf.write(cursor)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Sync apt-everywhere mappings from Repology")
-    parser.add_argument("--pages", type=int, default=5, help="Number of 200-project pages to fetch")
+    parser.add_argument(
+        "--pages",
+        type=int,
+        default=0,
+        help="Max 200-project pages to fetch (0 = scan all remaining A-Z pages)",
+    )
+    parser.add_argument(
+        "--max-minutes",
+        type=float,
+        default=0.0,
+        help="Stop gracefully after N minutes and save checkpoint (0 = no time limit)",
+    )
+    parser.add_argument(
+        "--cursor-file",
+        default="",
+        help="File storing the last Repology cursor so runs skip already-scanned pages",
+    )
     parser.add_argument(
         "--output",
         default=os.path.expanduser("~/.config/apt-everywhere/repology-mappings.json"),
@@ -86,20 +113,47 @@ def main() -> None:
             pass
 
     cursor = ""
-    for page in range(args.pages):
-        data = fetch_projects(cursor, 200)
-        if not data:
+    if args.cursor_file and os.path.exists(args.cursor_file):
+        with open(args.cursor_file, "r", encoding="utf-8") as cf:
+            cursor = cf.read().strip()
+
+    start_ts = time.monotonic()
+    page = 0
+    while args.pages == 0 or page < args.pages:
+        if args.max_minutes > 0 and (time.monotonic() - start_ts) >= args.max_minutes * 60:
+            print(f"Reached {args.max_minutes}m budget; saving checkpoint at cursor={cursor}")
             break
+
+        try:
+            data = fetch_projects(cursor, 200)
+        except Exception as exc:
+            print(f"Fetch paused at cursor={cursor}: {exc}")
+            time.sleep(5)
+            break
+
+        if not data:
+            cursor = ""
+            print("Completed full A-Z Repology scan; resetting cursor to start.")
+            break
+
         extract_mappings(data, table)
         last_key = sorted(data.keys())[-1]
-        cursor = f"{last_key}/"
-        print(f"[page {page + 1}/{args.pages}] total {len(table)} mapped Debian packages")
+        next_cursor = f"{last_key}/"
+        if next_cursor == cursor:
+            cursor = ""
+            print("Reached end of Repology catalog; resetting cursor to start.")
+            break
+
+        cursor = next_cursor
+        page += 1
+        if page % 10 == 0:
+            save_checkpoint(args.output, table, args.cursor_file, cursor)
+            print(f"[page {page}] checkpoint saved: {len(table)} packages (cursor={cursor})")
+
         time.sleep(1.1)
 
-    os.makedirs(os.path.dirname(os.path.abspath(args.output)), exist_ok=True)
-    with open(args.output, "w", encoding="utf-8") as f:
-        json.dump(table, f, indent=2, sort_keys=True)
-    print(f"Saved {len(table)} mappings to {args.output}")
+    save_checkpoint(args.output, table, args.cursor_file, cursor)
+    print(f"Saved {len(table)} total mappings to {args.output} (cursor={cursor})")
 
 
 if __name__ == "__main__":
