@@ -6,6 +6,8 @@ on:
     paths-ignore:
       - "mappings.json"
       - ".repology-cursor"
+      - "README.md"
+      - ".github/workflows/weekly-repology-sync.yml"
   pull_request:
     branches: [main]
   workflow_dispatch:

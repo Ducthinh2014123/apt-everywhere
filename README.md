@@ -2,6 +2,8 @@
 
 A lightweight Rust CLI wrapper that translates standard `apt` commands and Debian/Ubuntu package names to native package managers across Linux, macOS, Windows, and Android (Termux).
 
+Yes, `apt-everywhere moo` works.
+
 ## Supported Backends
 
 | Platform | Detected Backends |
