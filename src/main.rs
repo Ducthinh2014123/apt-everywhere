@@ -10,7 +10,10 @@ use clap::{Parser, Subcommand};
 use backend::{translate, AptAction};
 use detect::detect_os;
 use humor::{print_debian_preamble, print_moo};
-use mapping::{load_mappings, map_packages, refresh_remote_mappings, REMOTE_MAPPINGS_URL};
+use mapping::{
+    ensure_remote_mappings_fresh, load_mappings, map_packages, refresh_remote_mappings,
+    REMOTE_MAPPINGS_URL,
+};
 
 #[derive(Parser)]
 #[command(
@@ -107,6 +110,16 @@ fn main() {
         if let Ok(n) = refresh_remote_mappings() {
             eprintln!("[apt-everywhere] Refreshed {n} package mappings from GitHub.");
         }
+    } else if !cli.dry_run
+        && matches!(
+            cli.command,
+            Commands::Install { .. }
+                | Commands::Remove { .. }
+                | Commands::Purge { .. }
+                | Commands::Show { .. }
+        )
+    {
+        ensure_remote_mappings_fresh();
     }
 
     let table = load_mappings();

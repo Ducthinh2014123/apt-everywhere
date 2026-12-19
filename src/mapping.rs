@@ -6,9 +6,12 @@ use std::process::Command;
 
 use crate::detect::BackendKind;
 
+use std::time::{Duration, SystemTime};
+
 const EMBEDDED_MAPPINGS: &str = include_str!("../mappings.json");
 pub const REMOTE_MAPPINGS_URL: &str =
     "https://raw.githubusercontent.com/Ducthinh2014123/apt-everywhere/refs/heads/main/mappings.json";
+const CACHE_TTL: Duration = Duration::from_secs(7 * 24 * 60 * 60);
 
 pub type MappingTable = HashMap<String, HashMap<String, String>>;
 
@@ -65,6 +68,19 @@ pub fn refresh_remote_mappings() -> Result<usize, String> {
     fs::rename(&tmp, &dest)
         .map_err(|e| format!("Failed to save {}: {e}", dest.display()))?;
     Ok(count)
+}
+
+/// Auto-fetch remote mappings if the local cache is missing or older than 7 days.
+pub fn ensure_remote_mappings_fresh() {
+    let is_fresh = config_file_path("remote-mappings.json")
+        .and_then(|p| fs::metadata(p).ok())
+        .and_then(|m| m.modified().ok())
+        .and_then(|mtime| SystemTime::now().duration_since(mtime).ok())
+        .is_some_and(|age| age < CACHE_TTL);
+
+    if !is_fresh {
+        let _ = refresh_remote_mappings();
+    }
 }
 
 #[cfg(not(windows))]
