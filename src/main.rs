@@ -48,6 +48,9 @@ enum Commands {
     Update,
     /// Upgrade installed packages (uses 'zypper dup' on Tumbleweed)
     Upgrade,
+    /// Perform a full distribution upgrade
+    #[command(visible_alias = "dist-upgrade")]
+    FullUpgrade,
     /// Install one or more packages
     Install {
         #[arg(required = true)]
@@ -70,8 +73,17 @@ enum Commands {
     },
     /// Show package details
     Show { package: String },
+    /// List packages based on package names
+    List {
+        /// List installed packages only
+        #[arg(long)]
+        installed: bool,
+    },
     /// Remove automatically installed unused packages
     Autoremove,
+    /// Erase downloaded archive files
+    #[command(visible_alias = "autoclean")]
+    Clean,
     /// Fetch the latest cross-distro package mappings from GitHub
     Sync,
     /// Print the legendary Debian Easter egg cow on any OS
@@ -126,6 +138,7 @@ fn main() {
     let action = match cli.command {
         Commands::Update => AptAction::Update,
         Commands::Upgrade => AptAction::Upgrade,
+        Commands::FullUpgrade => AptAction::FullUpgrade,
         Commands::Install { packages } => {
             AptAction::Install(map_packages(&packages, os.backend, &table))
         }
@@ -140,7 +153,9 @@ fn main() {
             let mut mapped = map_packages(&[package], os.backend, &table);
             AptAction::Show(mapped.remove(0))
         }
+        Commands::List { installed } => AptAction::List { installed },
         Commands::Autoremove => AptAction::Autoremove,
+        Commands::Clean => AptAction::Clean,
         Commands::Sync | Commands::Moo => unreachable!(),
     };
 
@@ -244,5 +259,127 @@ mod tests {
         };
         let spec = translate(&mac, &AptAction::Install(vec!["fastfetch".into()]), false).unwrap();
         assert_eq!(spec.render(), "brew install fastfetch");
+    }
+
+    #[test]
+    fn translates_apt_passthrough_and_new_commands() {
+        let deb = OsInfo {
+            os_id: "debian".into(),
+            pretty_name: "Debian GNU/Linux".into(),
+            is_tumbleweed: false,
+            backend: BackendKind::Apt,
+        };
+        assert_eq!(
+            translate(&deb, &AptAction::FullUpgrade, true)
+                .unwrap()
+                .render(),
+            "sudo /usr/bin/apt full-upgrade -y"
+        );
+        assert_eq!(
+            translate(&deb, &AptAction::List { installed: true }, false)
+                .unwrap()
+                .render(),
+            "/usr/bin/apt list --installed"
+        );
+        assert_eq!(
+            translate(&deb, &AptAction::Clean, false).unwrap().render(),
+            "sudo /usr/bin/apt clean"
+        );
+
+        let arch = OsInfo {
+            os_id: "arch".into(),
+            pretty_name: "Arch Linux".into(),
+            is_tumbleweed: false,
+            backend: BackendKind::Pacman,
+        };
+        assert_eq!(
+            translate(&arch, &AptAction::List { installed: true }, false)
+                .unwrap()
+                .render(),
+            "pacman -Q"
+        );
+        assert_eq!(
+            translate(&arch, &AptAction::Clean, true).unwrap().render(),
+            "sudo pacman -Sc --noconfirm"
+        );
+    }
+
+    #[test]
+    fn translates_extended_linux_and_universal_backends() {
+        let mk = |backend: BackendKind| OsInfo {
+            os_id: "linux".into(),
+            pretty_name: "Linux".into(),
+            is_tumbleweed: false,
+            backend,
+        };
+
+        assert_eq!(
+            translate(&mk(BackendKind::Nala), &AptAction::Install(vec!["curl".into()]), true)
+                .unwrap()
+                .render(),
+            "sudo nala install -y curl"
+        );
+        assert_eq!(
+            translate(&mk(BackendKind::Paru), &AptAction::Upgrade, true)
+                .unwrap()
+                .render(),
+            "paru -Syu --noconfirm"
+        );
+        assert_eq!(
+            translate(&mk(BackendKind::Dnf5), &AptAction::Install(vec!["git".into()]), true)
+                .unwrap()
+                .render(),
+            "sudo dnf5 install git -y"
+        );
+        assert_eq!(
+            translate(&mk(BackendKind::Emerge), &AptAction::Install(vec!["git".into()]), false)
+                .unwrap()
+                .render(),
+            "sudo emerge git"
+        );
+        assert_eq!(
+            translate(&mk(BackendKind::Flatpak), &AptAction::Install(vec!["org.gimp.GIMP".into()]), true)
+                .unwrap()
+                .render(),
+            "flatpak install org.gimp.GIMP -y"
+        );
+        assert_eq!(
+            translate(&mk(BackendKind::Snap), &AptAction::Install(vec!["vlc".into()]), false)
+                .unwrap()
+                .render(),
+            "sudo snap install vlc"
+        );
+        assert_eq!(
+            translate(&mk(BackendKind::RpmOstree), &AptAction::Upgrade, false)
+                .unwrap()
+                .render(),
+            "rpm-ostree upgrade"
+        );
+        assert_eq!(
+            translate(&mk(BackendKind::TransactionalUpdate), &AptAction::Upgrade, false)
+                .unwrap()
+                .render(),
+            "sudo transactional-update dup"
+        );
+        assert_eq!(
+            translate(&mk(BackendKind::NixProfile), &AptAction::Install(vec!["ripgrep".into()]), false)
+                .unwrap()
+                .render(),
+            "nix profile install nixpkgs#ripgrep"
+        );
+        assert_eq!(
+            translate(&mk(BackendKind::Mise), &AptAction::Install(vec!["node".into()]), false)
+                .unwrap()
+                .render(),
+            "mise use -g node"
+        );
+        assert_eq!(
+            BackendKind::from_name("portage"),
+            Some(BackendKind::Emerge)
+        );
+        assert_eq!(
+            BackendKind::from_name("xbps-query"),
+            Some(BackendKind::Xbps)
+        );
     }
 }

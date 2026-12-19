@@ -6,7 +6,7 @@ A lightweight Rust CLI wrapper that translates standard `apt` commands and Debia
 
 | Platform | Detected Backends |
 |---|---|
-| Linux | `zypper` (openSUSE Leap / Tumbleweed `dup`), `pacman`, `yay`, `dnf`, `apk`, `xbps`, `nix-env`, `apt` |
+| Linux | `apt`, `nala`, `aptitude`, `dpkg`, `zypper`, `transactional-update`, `pacman`, `yay`, `paru`, `pikaur`, `trizen`, `pamac`, `dnf`, `dnf5`, `yum`, `microdnf`, `rpm`, `rpm-ostree`, `apk`, `xbps` (`xbps-install`/`xbps-remove`/`xbps-query`), `nix-env`, `nix`, `emerge` (`portage`), `eopkg`, `slackpkg`, `sbopkg`, `slapt-get`, `swupd`, `guix`, `prt-get`, `kiss`, `urpmi`, `pkcon`, `apx`, `flatpak`, `snap`, `brew`, `pkgx`, `mise` |
 | macOS | `brew` |
 | Windows | `winget`, `choco`, `scoop` |
 | Android (Termux) | `pkg`, `apt` |
@@ -17,12 +17,15 @@ A lightweight Rust CLI wrapper that translates standard `apt` commands and Debia
 |---|---|
 | `update` | `sudo zypper refresh`, `sudo pacman -Sy`, `dnf check-update`, `brew update` |
 | `upgrade` | `sudo zypper dup` (Tumbleweed), `sudo pacman -Syu`, `sudo dnf upgrade`, `brew upgrade` |
+| `full-upgrade` (`dist-upgrade`) | `sudo /usr/bin/apt full-upgrade`, `sudo zypper dup`, `sudo pacman -Syu`, `sudo dnf upgrade` |
 | `install <pkg...>` | `sudo zypper in <pkg...>`, `sudo pacman -S <pkg...>`, `sudo dnf install <pkg...>`, `brew install <pkg...>` |
 | `remove <pkg...>` | `sudo zypper rm <pkg...>`, `sudo pacman -R <pkg...>`, `sudo dnf remove <pkg...>` |
 | `purge <pkg...>` | `sudo zypper rm --clean-deps <pkg...>`, `sudo pacman -Rns <pkg...>`, `brew uninstall --zap <pkg...>` |
 | `search <term...>` | `zypper se <term...>`, `pacman -Ss <term...>`, `dnf search <term...>` |
 | `show <pkg>` | `zypper info <pkg>`, `pacman -Si <pkg>`, `dnf info <pkg>` |
-| `autoremove` | `sudo dnf autoremove`, `sudo apt autoremove`, `brew autoremove` |
+| `list [--installed]` | `/usr/bin/apt list [--installed]`, `pacman -Q` / `-Ss`, `zypper se -i` |
+| `autoremove` | `sudo dnf autoremove`, `sudo /usr/bin/apt autoremove`, `brew autoremove` |
+| `clean` (`autoclean`) | `sudo /usr/bin/apt clean`, `sudo pacman -Sc`, `sudo dnf clean all`, `sudo zypper clean` |
 | `sync` | Fetches latest `mappings.json` from GitHub into `~/.config/apt-everywhere/remote-mappings.json` |
 | `moo` | Prints the classic Debian ASCII cow on any platform |
 
@@ -68,8 +71,10 @@ apt-everywhere moo
 
 ### Optional Shell Alias
 
+On non-Debian systems, or even on Debian/Ubuntu (where `apt-everywhere` invokes `/usr/bin/apt` directly to avoid infinite alias recursion):
+
 ```bash
-command -v apt >/dev/null 2>&1 || alias apt='apt-everywhere'
+alias apt='apt-everywhere'
 ```
 
 ## License

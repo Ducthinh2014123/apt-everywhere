@@ -114,15 +114,16 @@ fn config_file_path(filename: &str) -> Option<PathBuf> {
 
 /// Apply Tier 3 heuristic suffix/prefix rules when no exact mapping exists.
 pub fn apply_heuristic(pkg: &str, backend: BackendKind) -> String {
-    if matches!(backend, BackendKind::Apt | BackendKind::TermuxPkg) {
+    let key = backend.mapping_key();
+    if matches!(key, "apt" | "pkg") {
         return pkg.to_string();
     }
 
     // python3-<name> -> python-<name> (Arch), py3-<name> (Alpine)
     if let Some(rest) = pkg.strip_prefix("python3-") {
-        return match backend {
-            BackendKind::Pacman | BackendKind::Yay => format!("python-{rest}"),
-            BackendKind::Apk => format!("py3-{rest}"),
+        return match key {
+            "pacman" => format!("python-{rest}"),
+            "apk" => format!("py3-{rest}"),
             _ => pkg.to_string(),
         };
     }
@@ -130,9 +131,9 @@ pub fn apply_heuristic(pkg: &str, backend: BackendKind) -> String {
     // <name>-dev / lib<name>-dev -> <name>-devel (dnf/zypper/xbps), <name> (Arch)
     if let Some(stem) = pkg.strip_suffix("-dev") {
         let base = stem.strip_prefix("lib").unwrap_or(stem);
-        return match backend {
-            BackendKind::Pacman | BackendKind::Yay => base.to_string(),
-            BackendKind::Dnf | BackendKind::Zypper | BackendKind::Xbps => {
+        return match key {
+            "pacman" => base.to_string(),
+            "dnf" | "zypper" | "xbps" => {
                 if stem.starts_with("lib") {
                     format!("{stem}-devel")
                 } else {
@@ -149,7 +150,7 @@ pub fn apply_heuristic(pkg: &str, backend: BackendKind) -> String {
 /// Translate Debian/Ubuntu package names into native package names for `backend`.
 /// Tier 1/2 exact/Repology mappings take precedence over Tier 3 heuristics.
 pub fn map_packages(packages: &[String], backend: BackendKind, table: &MappingTable) -> Vec<String> {
-    let key = backend.as_str();
+    let key = backend.mapping_key();
     let mut out = Vec::new();
 
     for pkg in packages {
