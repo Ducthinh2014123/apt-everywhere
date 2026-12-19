@@ -1,277 +1,487 @@
 {
+  "0ad": {
+    "pacman": "0ad-data"
+  },
+  "0ad-data": {
+    "dnf": "0ad",
+    "xbps": "0ad",
+    "zypper": "0ad"
+  },
+  "0install-solver": {
+    "brew": "zero-install",
+    "dnf": "0install",
+    "xbps": "zeroinstall",
+    "zypper": "ocaml-0install-solver"
+  },
+  "0xffff": {
+    "dnf": "0xFFFF"
+  },
+  "2048": {
+    "brew": "c2048"
+  },
+  "2ping": {
+    "brew": "twoping"
+  },
+  "4pane": {
+    "dnf": "4Pane"
+  },
+  "64tass": {
+    "brew": "tass64"
+  },
+  "6tunnel": {
+    "brew": "sixtunnel"
+  },
+  "7kaa": {
+    "brew": "seven-kingdoms"
+  },
+  "7zip": {
+    "brew": "sevenzip",
+    "xbps": "7zip-unrar"
+  },
+  "7zip-rar": {
+    "apk": "7zip",
+    "brew": "sevenzip",
+    "dnf": "7zip",
+    "pacman": "7zip",
+    "xbps": "7zip-unrar",
+    "zypper": "7zip"
+  },
+  "abcmidi": {
+    "dnf": "abcMIDI"
+  },
+  "abgate": {
+    "dnf": "lv2-abGate",
+    "xbps": "abGate"
+  },
+  "ableton-link": {
+    "pacman": "abletonlink"
+  },
+  "abseil": {
+    "apk": "abseil-cpp",
+    "dnf": "abseil-cpp",
+    "pacman": "abseil-cpp",
+    "xbps": "abseil-cpp",
+    "zypper": "abseil-cpp"
+  },
+  "acpi-call": {
+    "apk": "acpi_call-src",
+    "pacman": "acpi_call-dkms",
+    "xbps": "acpi_call-dkms"
+  },
+  "acpica-unix": {
+    "apk": "acpica",
+    "brew": "acpica",
+    "dnf": "acpica-tools",
+    "pacman": "acpica",
+    "xbps": "acpica-utils",
+    "zypper": "acpica"
+  },
+  "acsccid": {
+    "dnf": "pcsc-lite-acsccid",
+    "xbps": "pcsc-acsccid",
+    "zypper": "pcsc-acsccid"
+  },
+  "actdiag": {
+    "apk": "py3-actdiag",
+    "zypper": "python-actdiag"
+  },
+  "add64": {
+    "dnf": "Add64"
+  },
+  "adms": {
+    "dnf": "mot-adms",
+    "xbps": "ADMS-qucs"
+  },
+  "adplug": {
+    "zypper": "libadplug"
+  },
+  "adwaita-icon-theme": {
+    "pacman": "adwaita-cursors"
+  },
+  "adwaita-qt": {
+    "zypper": "adwaita-qt-src"
+  },
+  "aegisub": {
+    "xbps": "Aegisub"
+  },
+  "afdko": {
+    "dnf": "adobe-afdko"
+  },
+  "aflplusplus": {
+    "apk": "afl++",
+    "brew": "afl++",
+    "pacman": "afl++",
+    "xbps": "afl++"
+  },
+  "agda": {
+    "dnf": "Agda"
+  },
+  "agda-stdlib": {
+    "dnf": "Agda-stdlib"
+  },
+  "airspyone-host": {
+    "brew": "airspy",
+    "dnf": "airspyone_host",
+    "pacman": "airspy",
+    "xbps": "airspy",
+    "zypper": "airspy"
+  },
+  "akonadi": {
+    "xbps": "kf6-akonadi"
+  },
+  "akonadi-calendar": {
+    "apk": "akonadi-calendar-lang"
+  },
+  "akonadi-calendar-tools": {
+    "apk": "akonadi-calendar-tools-doc"
+  },
+  "algol68g": {
+    "pacman": "algol68g-doc"
+  },
+  "alien-arena": {
+    "dnf": "alienarena"
+  },
+  "alkimia": {
+    "dnf": "libalkimia",
+    "pacman": "libalkimia"
+  },
+  "allegro4.4": {
+    "brew": "allegro",
+    "dnf": "allegro",
+    "pacman": "allegro4",
+    "xbps": "allegro4",
+    "zypper": "allegro44"
+  },
+  "allegro5": {
+    "apk": "allegro",
+    "brew": "allegro",
+    "pacman": "allegro",
+    "zypper": "allegro"
+  },
+  "allure": {
+    "brew": "allureofthestars"
+  },
+  "alsa-lib": {
+    "zypper": "alsa"
+  },
+  "amazon-ecr-credential-helper": {
+    "apk": "docker-credential-ecr-login",
+    "brew": "docker-credential-helper-ecr"
+  },
+  "amsynth": {
+    "pacman": "amsynth-vst"
+  },
+  "android-file-transfer": {
+    "brew": "android-file-transfer-linux",
+    "xbps": "android-file-transfer-linux",
+    "zypper": "android-file-transfer-linux"
+  },
+  "android-platform-system-extras": {
+    "pacman": "android-tools",
+    "xbps": "android-tools"
+  },
+  "android-platform-tools": {
+    "pacman": "android-tools",
+    "xbps": "android-tools"
+  },
+  "android-udev-rules": {
+    "pacman": "android-udev"
+  },
   "build-essential": {
-    "pacman": "base-devel",
-    "yay": "base-devel",
-    "dnf": "@development-tools",
-    "zypper": "gcc gcc-c++ make",
     "apk": "build-base",
-    "xbps": "base-devel",
+    "brew": "gcc",
+    "dnf": "@development-tools",
     "nix": "gcc gnumake",
-    "brew": "gcc"
-  },
-  "g++": {
-    "pacman": "gcc",
-    "yay": "gcc",
-    "dnf": "gcc-c++",
-    "zypper": "gcc-c++",
-    "apk": "g++",
-    "xbps": "gcc",
-    "brew": "gcc"
-  },
-  "ninja-build": {
-    "pacman": "ninja",
-    "yay": "ninja",
-    "dnf": "ninja-build",
-    "zypper": "ninja",
-    "apk": "samurai",
-    "xbps": "ninja",
-    "brew": "ninja"
-  },
-  "pkg-config": {
-    "pacman": "pkgconf",
-    "yay": "pkgconf",
-    "dnf": "pkgconf-pkg-config",
-    "zypper": "pkgconf-pkg-config",
-    "apk": "pkgconf",
-    "xbps": "pkg-config",
-    "brew": "pkg-config"
-  },
-  "python3": {
-    "pacman": "python",
-    "yay": "python",
-    "dnf": "python3",
-    "zypper": "python3-base",
-    "apk": "python3",
-    "xbps": "python3",
-    "nix": "python3",
-    "brew": "python3",
-    "winget": "Python.Python.3.12",
-    "choco": "python",
-    "scoop": "python",
-    "pkg": "python"
-  },
-  "python3-pip": {
-    "pacman": "python-pip",
-    "yay": "python-pip",
-    "dnf": "python3-pip",
-    "zypper": "python3-pip",
-    "apk": "py3-pip",
-    "xbps": "python3-pip",
-    "brew": "python3",
-    "pkg": "python-pip"
-  },
-  "python3-full": {
-    "pacman": "python python-pip",
-    "yay": "python python-pip",
-    "dnf": "python3 python3-pip",
-    "zypper": "python3-base python3-pip",
-    "apk": "python3 py3-pip",
-    "xbps": "python3 python3-pip",
-    "brew": "python3",
-    "pkg": "python"
-  },
-  "python3-venv": {
-    "pacman": "python",
-    "yay": "python",
-    "dnf": "python3",
-    "zypper": "python3-base",
-    "apk": "python3",
-    "xbps": "python3",
-    "brew": "python3"
-  },
-  "python3-dev": {
-    "pacman": "python",
-    "yay": "python",
-    "dnf": "python3-devel",
-    "zypper": "python3-devel",
-    "apk": "python3-dev",
-    "xbps": "python3-devel",
-    "brew": "python3"
-  },
-  "nodejs": {
-    "pacman": "nodejs",
-    "yay": "nodejs",
-    "dnf": "nodejs",
-    "zypper": "nodejs",
-    "apk": "nodejs",
-    "xbps": "nodejs",
-    "nix": "nodejs",
-    "brew": "node",
-    "winget": "OpenJS.NodeJS.LTS",
-    "choco": "nodejs-lts",
-    "scoop": "nodejs-lts",
-    "pkg": "nodejs"
-  },
-  "libssl-dev": {
-    "pacman": "openssl",
-    "yay": "openssl",
-    "dnf": "openssl-devel",
-    "zypper": "libopenssl-devel",
-    "apk": "openssl-dev",
-    "xbps": "openssl-devel",
-    "brew": "openssl@3"
-  },
-  "zlib1g-dev": {
-    "pacman": "zlib",
-    "yay": "zlib",
-    "dnf": "zlib-devel",
-    "zypper": "zlib-devel",
-    "apk": "zlib-dev",
-    "xbps": "zlib-devel",
-    "brew": "zlib"
-  },
-  "libffi-dev": {
-    "pacman": "libffi",
-    "yay": "libffi",
-    "dnf": "libffi-devel",
-    "zypper": "libffi-devel",
-    "apk": "libffi-dev",
-    "xbps": "libffi-devel",
-    "brew": "libffi"
-  },
-  "libsqlite3-dev": {
-    "pacman": "sqlite",
-    "yay": "sqlite",
-    "dnf": "sqlite-devel",
-    "zypper": "sqlite3-devel",
-    "apk": "sqlite-dev",
-    "xbps": "sqlite-devel",
-    "brew": "sqlite"
-  },
-  "libcurl4-openssl-dev": {
-    "pacman": "curl",
-    "yay": "curl",
-    "dnf": "libcurl-devel",
-    "zypper": "libcurl-devel",
-    "apk": "curl-dev",
-    "xbps": "libcurl-devel",
-    "brew": "curl"
-  },
-  "libusb-1.0-0-dev": {
-    "pacman": "libusb",
-    "yay": "libusb",
-    "dnf": "libusb1-devel",
-    "zypper": "libusb-1_0-devel",
-    "apk": "libusb-dev",
-    "xbps": "libusb-devel",
-    "brew": "libusb"
-  },
-  "openssh-server": {
-    "pacman": "openssh",
-    "yay": "openssh",
-    "dnf": "openssh-server",
-    "zypper": "openssh",
-    "apk": "openssh",
-    "xbps": "openssh",
-    "pkg": "openssh"
-  },
-  "network-manager": {
-    "pacman": "networkmanager",
-    "yay": "networkmanager",
-    "dnf": "NetworkManager",
-    "zypper": "NetworkManager",
-    "apk": "networkmanager",
-    "xbps": "NetworkManager"
-  },
-  "dnsutils": {
-    "pacman": "bind",
-    "yay": "bind",
-    "dnf": "bind-utils",
-    "zypper": "bind-utils",
-    "apk": "bind-tools",
-    "xbps": "bind-utils",
-    "brew": "bind"
-  },
-  "iputils-ping": {
-    "pacman": "iputils",
-    "yay": "iputils",
-    "dnf": "iputils",
-    "zypper": "iputils",
-    "apk": "iputils",
-    "xbps": "iputils"
-  },
-  "p7zip-full": {
-    "pacman": "p7zip",
-    "yay": "p7zip",
-    "dnf": "p7zip p7zip-plugins",
-    "zypper": "p7zip",
-    "apk": "p7zip",
-    "xbps": "p7zip",
-    "brew": "p7zip",
-    "winget": "7zip.7zip",
-    "choco": "7zip",
-    "scoop": "7zip",
-    "pkg": "p7zip"
-  },
-  "gpiod": {
-    "pacman": "libgpiod",
-    "yay": "libgpiod",
-    "dnf": "libgpiod-utils",
-    "zypper": "libgpiod-utils",
-    "apk": "libgpiod",
-    "xbps": "libgpiod"
-  },
-  "dbus-x11": {
-    "pacman": "dbus",
-    "yay": "dbus",
-    "dnf": "dbus-x11",
-    "zypper": "dbus-1",
-    "apk": "dbus-x11",
-    "xbps": "dbus-x11"
-  },
-  "mesa-utils": {
-    "pacman": "mesa-utils",
-    "yay": "mesa-utils",
-    "dnf": "mesa-demos",
-    "zypper": "Mesa-demo-x",
-    "apk": "mesa-demos",
-    "xbps": "mesa-demos"
-  },
-  "docker.io": {
-    "pacman": "docker",
-    "yay": "docker",
-    "dnf": "docker-cli",
-    "zypper": "docker",
-    "apk": "docker",
-    "xbps": "docker",
-    "brew": "docker",
-    "winget": "Docker.DockerDesktop"
-  },
-  "fonts-noto-core": {
-    "pacman": "noto-fonts",
-    "yay": "noto-fonts",
-    "dnf": "google-noto-sans-fonts",
-    "zypper": "google-noto-sans-fonts",
-    "apk": "font-noto",
-    "xbps": "noto-fonts-ttf"
-  },
-  "fonts-noto-color-emoji": {
-    "pacman": "noto-fonts-emoji",
-    "yay": "noto-fonts-emoji",
-    "dnf": "google-noto-emoji-color-fonts",
-    "zypper": "google-noto-coloremoji-fonts",
-    "apk": "font-noto-emoji",
-    "xbps": "noto-fonts-emoji"
+    "pacman": "base-devel",
+    "xbps": "base-devel",
+    "yay": "base-devel",
+    "zypper": "gcc gcc-c++ make"
   },
   "curl": {
-    "winget": "cURL.cURL",
     "choco": "curl",
-    "scoop": "curl"
+    "scoop": "curl",
+    "winget": "cURL.cURL"
+  },
+  "dbus-x11": {
+    "apk": "dbus-x11",
+    "dnf": "dbus-x11",
+    "pacman": "dbus",
+    "xbps": "dbus-x11",
+    "yay": "dbus",
+    "zypper": "dbus-1"
+  },
+  "dnsutils": {
+    "apk": "bind-tools",
+    "brew": "bind",
+    "dnf": "bind-utils",
+    "pacman": "bind",
+    "xbps": "bind-utils",
+    "yay": "bind",
+    "zypper": "bind-utils"
+  },
+  "docker.io": {
+    "apk": "docker",
+    "brew": "docker",
+    "dnf": "docker-cli",
+    "pacman": "docker",
+    "winget": "Docker.DockerDesktop",
+    "xbps": "docker",
+    "yay": "docker",
+    "zypper": "docker"
+  },
+  "fonts-noto-color-emoji": {
+    "apk": "font-noto-emoji",
+    "dnf": "google-noto-emoji-color-fonts",
+    "pacman": "noto-fonts-emoji",
+    "xbps": "noto-fonts-emoji",
+    "yay": "noto-fonts-emoji",
+    "zypper": "google-noto-coloremoji-fonts"
+  },
+  "fonts-noto-core": {
+    "apk": "font-noto",
+    "dnf": "google-noto-sans-fonts",
+    "pacman": "noto-fonts",
+    "xbps": "noto-fonts-ttf",
+    "yay": "noto-fonts",
+    "zypper": "google-noto-sans-fonts"
+  },
+  "g++": {
+    "apk": "g++",
+    "brew": "gcc",
+    "dnf": "gcc-c++",
+    "pacman": "gcc",
+    "xbps": "gcc",
+    "yay": "gcc",
+    "zypper": "gcc-c++"
   },
   "git": {
-    "winget": "Git.Git",
     "choco": "git",
-    "scoop": "git"
+    "scoop": "git",
+    "winget": "Git.Git"
+  },
+  "gpiod": {
+    "apk": "libgpiod",
+    "dnf": "libgpiod-utils",
+    "pacman": "libgpiod",
+    "xbps": "libgpiod",
+    "yay": "libgpiod",
+    "zypper": "libgpiod-utils"
+  },
+  "iputils-ping": {
+    "apk": "iputils",
+    "dnf": "iputils",
+    "pacman": "iputils",
+    "xbps": "iputils",
+    "yay": "iputils",
+    "zypper": "iputils"
+  },
+  "libcurl4-openssl-dev": {
+    "apk": "curl-dev",
+    "brew": "curl",
+    "dnf": "libcurl-devel",
+    "pacman": "curl",
+    "xbps": "libcurl-devel",
+    "yay": "curl",
+    "zypper": "libcurl-devel"
+  },
+  "libffi-dev": {
+    "apk": "libffi-dev",
+    "brew": "libffi",
+    "dnf": "libffi-devel",
+    "pacman": "libffi",
+    "xbps": "libffi-devel",
+    "yay": "libffi",
+    "zypper": "libffi-devel"
+  },
+  "libsqlite3-dev": {
+    "apk": "sqlite-dev",
+    "brew": "sqlite",
+    "dnf": "sqlite-devel",
+    "pacman": "sqlite",
+    "xbps": "sqlite-devel",
+    "yay": "sqlite",
+    "zypper": "sqlite3-devel"
+  },
+  "libssl-dev": {
+    "apk": "openssl-dev",
+    "brew": "openssl@3",
+    "dnf": "openssl-devel",
+    "pacman": "openssl",
+    "xbps": "openssl-devel",
+    "yay": "openssl",
+    "zypper": "libopenssl-devel"
+  },
+  "libusb-1.0-0-dev": {
+    "apk": "libusb-dev",
+    "brew": "libusb",
+    "dnf": "libusb1-devel",
+    "pacman": "libusb",
+    "xbps": "libusb-devel",
+    "yay": "libusb",
+    "zypper": "libusb-1_0-devel"
+  },
+  "mesa-utils": {
+    "apk": "mesa-demos",
+    "dnf": "mesa-demos",
+    "pacman": "mesa-utils",
+    "xbps": "mesa-demos",
+    "yay": "mesa-utils",
+    "zypper": "Mesa-demo-x"
   },
   "neofetch": {
-    "pacman": "fastfetch",
-    "yay": "fastfetch",
-    "dnf": "fastfetch",
-    "zypper": "fastfetch",
     "apk": "fastfetch",
-    "xbps": "fastfetch",
     "brew": "fastfetch",
+    "dnf": "fastfetch",
+    "pacman": "fastfetch",
+    "pkg": "fastfetch",
     "winget": "Fastfetch-cli.Fastfetch",
-    "pkg": "fastfetch"
+    "xbps": "fastfetch",
+    "yay": "fastfetch",
+    "zypper": "fastfetch"
+  },
+  "network-manager": {
+    "apk": "networkmanager",
+    "dnf": "NetworkManager",
+    "pacman": "networkmanager",
+    "xbps": "NetworkManager",
+    "yay": "networkmanager",
+    "zypper": "NetworkManager"
+  },
+  "ninja-build": {
+    "apk": "samurai",
+    "brew": "ninja",
+    "dnf": "ninja-build",
+    "pacman": "ninja",
+    "xbps": "ninja",
+    "yay": "ninja",
+    "zypper": "ninja"
+  },
+  "nodejs": {
+    "apk": "nodejs",
+    "brew": "node",
+    "choco": "nodejs-lts",
+    "dnf": "nodejs",
+    "nix": "nodejs",
+    "pacman": "nodejs",
+    "pkg": "nodejs",
+    "scoop": "nodejs-lts",
+    "winget": "OpenJS.NodeJS.LTS",
+    "xbps": "nodejs",
+    "yay": "nodejs",
+    "zypper": "nodejs"
+  },
+  "openssh-server": {
+    "apk": "openssh",
+    "dnf": "openssh-server",
+    "pacman": "openssh",
+    "pkg": "openssh",
+    "xbps": "openssh",
+    "yay": "openssh",
+    "zypper": "openssh"
+  },
+  "p7zip-full": {
+    "apk": "p7zip",
+    "brew": "p7zip",
+    "choco": "7zip",
+    "dnf": "p7zip p7zip-plugins",
+    "pacman": "p7zip",
+    "pkg": "p7zip",
+    "scoop": "7zip",
+    "winget": "7zip.7zip",
+    "xbps": "p7zip",
+    "yay": "p7zip",
+    "zypper": "p7zip"
+  },
+  "pkg-config": {
+    "apk": "pkgconf",
+    "brew": "pkg-config",
+    "dnf": "pkgconf-pkg-config",
+    "pacman": "pkgconf",
+    "xbps": "pkg-config",
+    "yay": "pkgconf",
+    "zypper": "pkgconf-pkg-config"
+  },
+  "prometheus-alertmanager": {
+    "apk": "alertmanager",
+    "dnf": "golang-github-prometheus-alertmanager",
+    "pacman": "alertmanager",
+    "xbps": "alertmanager",
+    "zypper": "golang-github-prometheus-alertmanager"
+  },
+  "python3": {
+    "apk": "python3",
+    "brew": "python3",
+    "choco": "python",
+    "dnf": "python3",
+    "nix": "python3",
+    "pacman": "python",
+    "pkg": "python",
+    "scoop": "python",
+    "winget": "Python.Python.3.12",
+    "xbps": "python3",
+    "yay": "python",
+    "zypper": "python3-base"
+  },
+  "python3-dev": {
+    "apk": "python3-dev",
+    "brew": "python3",
+    "dnf": "python3-devel",
+    "pacman": "python",
+    "xbps": "python3-devel",
+    "yay": "python",
+    "zypper": "python3-devel"
+  },
+  "python3-full": {
+    "apk": "python3 py3-pip",
+    "brew": "python3",
+    "dnf": "python3 python3-pip",
+    "pacman": "python python-pip",
+    "pkg": "python",
+    "xbps": "python3 python3-pip",
+    "yay": "python python-pip",
+    "zypper": "python3-base python3-pip"
+  },
+  "python3-pip": {
+    "apk": "py3-pip",
+    "brew": "python3",
+    "dnf": "python3-pip",
+    "pacman": "python-pip",
+    "pkg": "python-pip",
+    "xbps": "python3-pip",
+    "yay": "python-pip",
+    "zypper": "python3-pip"
+  },
+  "python3-venv": {
+    "apk": "python3",
+    "brew": "python3",
+    "dnf": "python3",
+    "pacman": "python",
+    "xbps": "python3",
+    "yay": "python",
+    "zypper": "python3-base"
+  },
+  "rust-alacritty": {
+    "apk": "alacritty",
+    "pacman": "alacritty",
+    "xbps": "alacritty",
+    "zypper": "alacritty"
+  },
+  "tapecalc": {
+    "zypper": "add"
+  },
+  "zeroinstall-injector": {
+    "brew": "zero-install",
+    "dnf": "0install",
+    "xbps": "zeroinstall",
+    "zypper": "ocaml-0install-solver"
+  },
+  "zlib1g-dev": {
+    "apk": "zlib-dev",
+    "brew": "zlib",
+    "dnf": "zlib-devel",
+    "pacman": "zlib",
+    "xbps": "zlib-devel",
+    "yay": "zlib",
+    "zypper": "zlib-devel"
   }
 }
