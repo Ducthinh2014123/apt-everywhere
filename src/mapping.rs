@@ -2,20 +2,27 @@ use std::collections::HashMap;
 use std::env;
 use std::fs;
 use std::path::PathBuf;
+use std::process::Command;
 
 use crate::detect::BackendKind;
 
 const EMBEDDED_MAPPINGS: &str = include_str!("../mappings.json");
+pub const REMOTE_MAPPINGS_URL: &str =
+    "https://raw.githubusercontent.com/Ducthinh2014123/apt-everywhere/refs/heads/main/mappings.json";
 
 pub type MappingTable = HashMap<String, HashMap<String, String>>;
 
-/// Load Tier 1 embedded mappings and merge optional Tier 2 user/Repology JSON overrides
-/// from `~/.config/apt-everywhere/repology-mappings.json` and `mappings.json`.
+/// Load Tier 1 embedded mappings and merge optional Tier 2 caches
+/// (`remote-mappings.json`, `repology-mappings.json`, `mappings.json`) in append-only mode.
 pub fn load_mappings() -> MappingTable {
     let mut table: MappingTable =
         serde_json::from_str(EMBEDDED_MAPPINGS).unwrap_or_default();
 
-    for filename in ["repology-mappings.json", "mappings.json"] {
+    for filename in [
+        "remote-mappings.json",
+        "repology-mappings.json",
+        "mappings.json",
+    ] {
         if let Some(path) = config_file_path(filename) {
             if let Ok(raw) = fs::read_to_string(path) {
                 if let Ok(custom) = serde_json::from_str::<MappingTable>(&raw) {
@@ -31,6 +38,56 @@ pub fn load_mappings() -> MappingTable {
     }
 
     table
+}
+
+/// Fetch the latest `mappings.json` from GitHub into `~/.config/apt-everywhere/remote-mappings.json`.
+pub fn refresh_remote_mappings() -> Result<usize, String> {
+    let dest = config_file_path("remote-mappings.json")
+        .ok_or_else(|| "Could not determine HOME/USERPROFILE directory".to_string())?;
+    if let Some(parent) = dest.parent() {
+        fs::create_dir_all(parent)
+            .map_err(|e| format!("Failed to create config directory: {e}"))?;
+    }
+
+    let tmp = dest.with_extension("json.tmp");
+    let status = fetch_url_to_file(REMOTE_MAPPINGS_URL, &tmp)?;
+    if !status.success() {
+        let _ = fs::remove_file(&tmp);
+        return Err(format!("Download exited with status {status}"));
+    }
+
+    let raw = fs::read_to_string(&tmp)
+        .map_err(|e| format!("Failed to read downloaded mappings: {e}"))?;
+    let parsed: MappingTable = serde_json::from_str(&raw)
+        .map_err(|e| format!("Downloaded mappings JSON is invalid: {e}"))?;
+    let count = parsed.len();
+
+    fs::rename(&tmp, &dest)
+        .map_err(|e| format!("Failed to save {}: {e}", dest.display()))?;
+    Ok(count)
+}
+
+#[cfg(not(windows))]
+fn fetch_url_to_file(url: &str, dest: &std::path::Path) -> Result<std::process::ExitStatus, String> {
+    Command::new("curl")
+        .args(["-fsSL", "--max-time", "10", "-o"])
+        .arg(dest)
+        .arg(url)
+        .status()
+        .map_err(|e| format!("Failed to run curl: {e}"))
+}
+
+#[cfg(windows)]
+fn fetch_url_to_file(url: &str, dest: &std::path::Path) -> Result<std::process::ExitStatus, String> {
+    let ps = format!(
+        "Invoke-WebRequest -UseBasicParsing -TimeoutSec 10 -Uri '{}' -OutFile '{}'",
+        url,
+        dest.display()
+    );
+    Command::new("powershell")
+        .args(["-NoProfile", "-Command", &ps])
+        .status()
+        .map_err(|e| format!("Failed to run powershell: {e}"))
 }
 
 fn config_file_path(filename: &str) -> Option<PathBuf> {

@@ -10,7 +10,7 @@ use clap::{Parser, Subcommand};
 use backend::{translate, AptAction};
 use detect::detect_os;
 use humor::{print_debian_preamble, print_moo};
-use mapping::{load_mappings, map_packages};
+use mapping::{load_mappings, map_packages, refresh_remote_mappings, REMOTE_MAPPINGS_URL};
 
 #[derive(Parser)]
 #[command(
@@ -69,6 +69,8 @@ enum Commands {
     Show { package: String },
     /// Remove automatically installed unused packages
     Autoremove,
+    /// Fetch the latest cross-distro package mappings from GitHub
+    Sync,
     /// Print the legendary Debian Easter egg cow on any OS
     Moo,
 }
@@ -87,6 +89,24 @@ fn main() {
     if matches!(cli.command, Commands::Moo) {
         print_moo(cli.sarcasm, &os);
         return;
+    }
+
+    if matches!(cli.command, Commands::Sync) {
+        eprintln!("[apt-everywhere] Fetching mappings from {REMOTE_MAPPINGS_URL}...");
+        match refresh_remote_mappings() {
+            Ok(n) => println!("[apt-everywhere] Synced {n} mapped package entries."),
+            Err(err) => {
+                eprintln!("[apt-everywhere] Sync failed: {err}");
+                process::exit(1);
+            }
+        }
+        return;
+    }
+
+    if matches!(cli.command, Commands::Update) && !cli.dry_run {
+        if let Ok(n) = refresh_remote_mappings() {
+            eprintln!("[apt-everywhere] Refreshed {n} package mappings from GitHub.");
+        }
     }
 
     let table = load_mappings();
@@ -108,7 +128,7 @@ fn main() {
             AptAction::Show(mapped.remove(0))
         }
         Commands::Autoremove => AptAction::Autoremove,
-        Commands::Moo => unreachable!(),
+        Commands::Sync | Commands::Moo => unreachable!(),
     };
 
     let spec = match translate(&os, &action, cli.yes) {

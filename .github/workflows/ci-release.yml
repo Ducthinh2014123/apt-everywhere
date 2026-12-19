@@ -1,9 +1,10 @@
-name: CI & Multi-Platform Build
+name: CI & Auto-Release
 
 on:
   push:
     branches: [main]
-    tags: ["v*"]
+    paths-ignore:
+      - "mappings.json"
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -74,17 +75,45 @@ jobs:
           name: apt-everywhere-${{ matrix.target }}
           path: dist/*
 
-  release:
+  auto-release:
     needs: build
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     permissions:
       contents: write
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Compute next tag (0.1.0 .. 0.9.0 -> 1.0.0)
+        id: ver
+        shell: bash
+        run: |
+          git fetch --tags --force
+          LATEST=$(git tag -l "v*" --sort=-v:refname | head -n1 || true)
+          if [[ -z "$LATEST" ]]; then
+            NEXT="v0.1.0"
+          else
+            VER="${LATEST#v}"
+            IFS='.' read -r MAJOR MINOR PATCH <<< "$VER"
+            MAJOR=${MAJOR:-0}
+            MINOR=${MINOR:-0}
+            if (( MINOR >= 9 )); then
+              NEXT="v$((MAJOR + 1)).0.0"
+            else
+              NEXT="v${MAJOR}.$((MINOR + 1)).0"
+            fi
+          fi
+          echo "Latest tag: ${LATEST:-none} -> Next tag: $NEXT"
+          echo "next_tag=$NEXT" >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v4
         with:
           path: artifacts
           merge-multiple: true
       - uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ steps.ver.outputs.next_tag }}
+          name: ${{ steps.ver.outputs.next_tag }}
+          target_commitish: ${{ github.sha }}
+          generate_release_notes: true
           files: artifacts/*

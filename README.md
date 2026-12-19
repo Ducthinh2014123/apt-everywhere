@@ -23,12 +23,13 @@ A lightweight Rust CLI wrapper that translates standard `apt` commands and Debia
 | `search <term...>` | `zypper se <term...>`, `pacman -Ss <term...>`, `dnf search <term...>` |
 | `show <pkg>` | `zypper info <pkg>`, `pacman -Si <pkg>`, `dnf info <pkg>` |
 | `autoremove` | `sudo dnf autoremove`, `sudo apt autoremove`, `brew autoremove` |
+| `sync` | Fetches latest `mappings.json` from GitHub into `~/.config/apt-everywhere/remote-mappings.json` |
 | `moo` | Prints the classic Debian ASCII cow on any platform |
 
 ## Package Name Mapping (3-Tier Resolution)
 
 1. **Tier 1 (Embedded Exact Mappings)**: `mappings.json` embedded directly in the binary (`build-essential`, `libssl-dev`, `gpiod`, `python3-full`, etc.).
-2. **Tier 2 (Auto-Generated Repology Cache)**: Optional `~/.config/apt-everywhere/repology-mappings.json` generated via `scripts/sync_repology.py` (or overridden via `~/.config/apt-everywhere/mappings.json`).
+2. **Tier 2 (Auto-Updated Remote & Repology Cache)**: `apt update` (and `apt-everywhere sync`) pulls the latest community mappings from `https://raw.githubusercontent.com/Ducthinh2014123/apt-everywhere/refs/heads/main/mappings.json` into `~/.config/apt-everywhere/remote-mappings.json` in append-only mode. A weekly GitHub Actions job (`weekly-repology-sync.yml`) keeps `mappings.json` updated from Repology without creating unnecessary release tags.
 3. **Tier 3 (Heuristic Rules)**: Automatic suffix/prefix translation when no exact entry exists:
    - `python3-<pkg>` -> `python-<pkg>` (`pacman`/`yay`), `py3-<pkg>` (`apk`)
    - `lib<pkg>-dev` / `<pkg>-dev` -> `<pkg>` (`pacman`/`yay`), `*-devel` (`dnf`/`zypper`/`xbps`)
