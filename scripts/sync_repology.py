@@ -12,21 +12,156 @@ import os
 import time
 import urllib.request
 
-REPO_TO_BACKEND = {
+DEBIAN_PREFIXES = (
+    "debian_",
+    "ubuntu_",
+    "kali_",
+    "parrot",
+    "raspbian_",
+    "devuan_",
+    "pureos_",
+    "mx_",
+    "deepin_",
+    "openkylin_",
+    "pardus_",
+    "apertis_",
+    "kde_neon_",
+    "siduction",
+    "tails_",
+    "endless_",
+    "deb_multimedia_",
+)
+
+# Exact Repology repo -> apt-everywhere backend / canonical repo key
+EXACT_REPO_TO_BACKEND = {
     "arch": "pacman",
-    "fedora_41": "dnf",
-    "fedora_rawhide": "dnf",
-    "opensuse_tumbleweed": "zypper",
-    "alpine_3_20": "apk",
-    "alpine_edge": "apk",
-    "void_x86_64": "xbps",
+    "arch_testing": "pacman",
+    "aur": "pacman",
+    "blackarch": "pacman",
+    "bioarch": "pacman",
+    "solus": "eopkg",
+    "slackbuilds": "sbopkg",
+    "guix": "guix",
+    "gnu_guix": "guix",
+    "clear_linux": "swupd",
+    "flathub": "flatpak",
+    "snapcraft": "snap",
     "homebrew": "brew",
+    "homebrew_casks": "brew",
+    "pkgx": "pkgx",
+    "winget": "winget",
+    "chocolatey": "choco",
+    "scoop": "scoop",
+    "baulk": "scoop",
+    "termux": "pkg",
+    "termux_user_repository": "pkg",
+    "pclinuxos": "urpmi",
+    "freebsd": "freebsd",
+    "openbsd": "openbsd",
+    "macports": "macports",
+    "cygwin": "cygwin",
+    "vcpkg": "vcpkg",
+    "spack": "spack",
+    "conancenter": "conancenter",
+    "chromebrew": "chromebrew",
+    "aerynos": "aerynos",
+    "aosc": "aosc",
+    "exherbo": "exherbo",
+    "gobolinux": "gobolinux",
+    "openindiana": "openindiana",
+    "openmamba": "openmamba",
+    "pld": "pld",
+    "ptxdist": "ptxdist",
+    "t2": "t2",
+    "serenityos": "serenityos",
+    "ravenports": "ravenports",
+    "pacstall": "pacstall",
+    "glaucus": "glaucus",
+    "carbs": "carbs",
+    "distri": "distri",
+    "wakemeops": "wakemeops",
+    "xrepo": "xrepo",
+    "yacp": "yacp",
+    "pypi": "pypi",
+    "crates_io": "crates_io",
+    "rubygems": "rubygems",
+    "cpan": "cpan",
+    "metacpan": "cpan",
+    "cran": "cran",
+    "hackage": "hackage",
+    "luarocks": "luarocks",
+    "opam": "opam",
 }
 
-DEBIAN_REPOS = ("debian_13", "debian_12", "ubuntu_24_04")
+# Prefix Repology repo -> apt-everywhere backend / canonical repo key
+PREFIX_REPO_TO_BACKEND = (
+    ("manjaro_", "pacman"),
+    ("artix", "pacman"),
+    ("kaos", "pacman"),
+    ("fedora_", "dnf"),
+    ("epel_", "dnf"),
+    ("centos_", "dnf"),
+    ("almalinux_", "dnf"),
+    ("rocky_", "dnf"),
+    ("amazon_", "dnf"),
+    ("eurolinux_", "dnf"),
+    ("openeuler_", "dnf"),
+    ("rosa_", "dnf"),
+    ("terra_", "dnf"),
+    ("rpmfusion_", "dnf"),
+    ("rpm_sphere", "dnf"),
+    ("ubi_", "dnf"),
+    ("elrepo_", "dnf"),
+    ("opensuse_", "zypper"),
+    ("packman_", "zypper"),
+    ("alpine_", "apk"),
+    ("void_", "xbps"),
+    ("nixpkgs_", "nix"),
+    ("gentoo", "emerge"),
+    ("calculate", "emerge"),
+    ("liguros_", "emerge"),
+    ("slackware", "slackpkg"),
+    ("salix_", "slackpkg"),
+    ("mageia_", "urpmi"),
+    ("openmandriva_", "urpmi"),
+    ("crux_", "prt-get"),
+    ("kiss", "kiss"),
+    ("homebrew_", "brew"),
+    ("npackd", "winget"),
+    ("msys2_", "msys2"),
+    ("pkgsrc", "pkgsrc"),
+    ("alt_", "alt"),
+    ("adelie", "adelie"),
+    ("chimera", "chimera"),
+    ("haikuports", "haikuports"),
+    ("openwrt_", "openwrt"),
+    ("pisi", "pisi"),
+    ("slitaz_", "slitaz"),
+    ("f_droid", "fdroid"),
+    ("izzyondroid", "fdroid"),
+    ("melpa", "melpa"),
+    ("gnu_elpa", "elpa"),
+    ("stackage_", "stackage"),
+    ("sagemath_", "sagemath"),
+    ("stal_ix", "stalix"),
+    ("aix_", "aix"),
+)
 
 
-def fetch_projects(start_from: str, limit: int) -> dict:
+def is_debian_repo(repo: str) -> bool:
+    return repo.startswith(DEBIAN_PREFIXES)
+
+
+def map_repo_to_backend(repo: str) -> str | None:
+    if repo in EXACT_REPO_TO_BACKEND:
+        return EXACT_REPO_TO_BACKEND[repo]
+    for prefix, backend in PREFIX_REPO_TO_BACKEND:
+        if repo.startswith(prefix):
+            return backend
+    return None
+
+
+def fetch_projects(start_from: str, limit: int, retries: int = 5) -> dict:
     url = f"https://repology.org/api/v1/projects/{start_from}?limit={limit}"
     req = urllib.request.Request(
         url,
@@ -34,8 +169,17 @@ def fetch_projects(start_from: str, limit: int) -> dict:
             "User-Agent": "apt-everywhere/0.1.0 (+https://github.com/Ducthinh2014123/apt-everywhere)"
         },
     )
-    with urllib.request.urlopen(req, timeout=25) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+    for attempt in range(retries):
+        try:
+            with urllib.request.urlopen(req, timeout=25) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except Exception as exc:
+            if attempt + 1 >= retries:
+                raise exc
+            wait = 2 ** (attempt + 1)
+            print(f"Retrying after error ({exc}) in {wait}s...")
+            time.sleep(wait)
+    return {}
 
 
 def extract_mappings(projects: dict, table: dict) -> None:
@@ -43,14 +187,14 @@ def extract_mappings(projects: dict, table: dict) -> None:
         deb_names = {
             e.get("binname") or e.get("srcname")
             for e in entries
-            if e.get("repo") in DEBIAN_REPOS and (e.get("binname") or e.get("srcname"))
+            if is_debian_repo(e.get("repo", "")) and (e.get("binname") or e.get("srcname"))
         }
         if not deb_names:
             continue
 
         backend_names = {}
         for entry in entries:
-            backend = REPO_TO_BACKEND.get(entry.get("repo", ""))
+            backend = map_repo_to_backend(entry.get("repo", ""))
             pkg = entry.get("binname") or entry.get("srcname")
             if backend and pkg and backend not in backend_names:
                 backend_names[backend] = pkg
