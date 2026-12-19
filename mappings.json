@@ -1,191 +1,1751 @@
 {
   "0ad": {
-    "pacman": "0ad-data"
+    "brew": "0-ad",
+    "emerge": "games-strategy/0ad",
+    "exherbo": "games-strategy/0ad",
+    "haikuports": "games-strategy/0ad_data",
+    "pacman": "0ad-data",
+    "pisi": "game/strategy/0ad",
+    "sbopkg": "games/0ad",
+    "t2": "0ad-data",
+    "winget": "com.play0ad.0AD"
   },
   "0ad-data": {
+    "alt": "0ad",
+    "aosc": "0ad",
+    "brew": "0-ad",
+    "choco": "0ad",
     "dnf": "0ad",
+    "emerge": "games-strategy/0ad",
+    "eopkg": "0ad",
+    "exherbo": "games-strategy/0ad",
+    "freebsd": "0ad",
+    "haikuports": "games-strategy/0ad_data",
+    "openbsd": "0ad",
+    "openmamba": "0ad",
+    "pisi": "game/strategy/0ad",
+    "pkgsrc": "0ad",
+    "sbopkg": "games/0ad",
+    "scoop": "0ad",
+    "urpmi": "0ad",
+    "winget": "com.play0ad.0AD",
     "xbps": "0ad",
     "zypper": "0ad"
   },
   "0install-solver": {
+    "alt": "ocaml-0install-solver",
     "brew": "zero-install",
+    "choco": "0install.portable",
     "dnf": "0install",
+    "emerge": "dev-ml/0install",
+    "gobolinux": "Zero-Install",
+    "macports": "zeroinstall-injector",
+    "opam": "0install",
+    "pacman": "zeroinstall-injector",
+    "slitaz": "0install",
+    "t2": "0install",
+    "urpmi": "0install",
     "xbps": "zeroinstall",
     "zypper": "ocaml-0install-solver"
   },
   "0xffff": {
-    "dnf": "0xFFFF"
+    "dnf": "0xFFFF",
+    "emerge": "sys-apps/0xFFFF"
+  },
+  "1oom": {
+    "haikuports": "games-strategy/1oom",
+    "sbopkg": "games/1oom"
   },
   "2048": {
-    "brew": "c2048"
+    "brew": "c2048",
+    "macports": "2048.c",
+    "pacman": "2048.c",
+    "pkg": "2048-c"
+  },
+  "2048-qt": {
+    "exherbo": "games-puzzle/2048-qt"
   },
   "2ping": {
-    "brew": "twoping"
+    "brew": "twoping",
+    "emerge": "net-analyzer/2ping",
+    "sbopkg": "network/2ping"
+  },
+  "389-ds-base": {
+    "emerge": "net-nds/389-ds-base"
+  },
+  "3d-ascii-viewer-c": {
+    "freebsd": "3d-ascii-viewer"
+  },
+  "3dchess": {
+    "freebsd": "3dc"
+  },
+  "3depict": {
+    "dnf": "3Depict"
+  },
+  "4digits": {
+    "sbopkg": "games/4digits"
   },
   "4pane": {
-    "dnf": "4Pane"
+    "dnf": "4Pane",
+    "gobolinux": "4Pane"
+  },
+  "4store": {
+    "brew": "fourstore"
+  },
+  "4ti2": {
+    "cygwin": "lib4ti2-debuginfo",
+    "emerge": "sci-mathematics/4ti2",
+    "msys2": "mingw-w64-clang-x86_64-4ti2"
   },
   "64tass": {
-    "brew": "tass64"
+    "brew": "tass64",
+    "freebsd": "tass64",
+    "haikuports": "dev-lang/64tass",
+    "msys2": "mingw-w64-clang-x86_64-64tass"
   },
   "6tunnel": {
-    "brew": "sixtunnel"
+    "brew": "sixtunnel",
+    "emerge": "net-vpn/6tunnel"
   },
   "7kaa": {
-    "brew": "seven-kingdoms"
+    "brew": "seven-kingdoms",
+    "choco": "7KAA",
+    "emerge": "games-strategy/seven-kingdoms",
+    "haikuports": "games-strategy/7kaa",
+    "sbopkg": "games/7kaa"
+  },
+  "7kaa-data": {
+    "alt": "7kaa",
+    "brew": "seven-kingdoms",
+    "choco": "7KAA",
+    "dnf": "7kaa",
+    "emerge": "games-strategy/seven-kingdoms",
+    "freebsd": "7kaa",
+    "haikuports": "games-strategy/7kaa",
+    "pacman": "7kaa",
+    "pkgsrc": "7kaa",
+    "sbopkg": "games/7kaa",
+    "urpmi": "7kaa",
+    "xbps": "7kaa",
+    "zypper": "7kaa"
   },
   "7zip": {
+    "alt": "7-zip",
+    "aosc": "7-zip",
     "brew": "sevenzip",
-    "xbps": "7zip-unrar"
+    "emerge": "app-arch/7zip",
+    "exherbo": "app-arch/7zip",
+    "freebsd": "7-zip",
+    "gobolinux": "7Zip",
+    "msys2": "mingw-w64-clang-x86_64-7zip",
+    "openindiana": "compress/7zip",
+    "pisi": "util/archive/7zip",
+    "pkgsrc": "7-zip",
+    "sbopkg": "system/7zip",
+    "scoop": "7z",
+    "winget": "org.7-zip.SevenZIP",
+    "xbps": "7zip-unrar",
+    "xrepo": "7z"
   },
   "7zip-rar": {
+    "alt": "7-zip",
+    "aosc": "7-zip",
     "apk": "7zip",
     "brew": "sevenzip",
+    "chimera": "7zip",
+    "choco": "7zip",
+    "conancenter": "7zip",
     "dnf": "7zip",
+    "emerge": "app-arch/7zip",
+    "eopkg": "7zip",
+    "exherbo": "app-arch/7zip",
+    "freebsd": "7-zip",
+    "gobolinux": "7Zip",
+    "macports": "7zip",
+    "msys2": "mingw-w64-clang-x86_64-7zip",
+    "openbsd": "7zip",
+    "openindiana": "compress/7zip",
     "pacman": "7zip",
+    "pisi": "util/archive/7zip",
+    "pkg": "7zip",
+    "pkgsrc": "7-zip",
+    "sbopkg": "system/7zip",
+    "scoop": "7z",
+    "slitaz": "7zip",
+    "spack": "7zip",
+    "t2": "7zip",
+    "urpmi": "7zip",
+    "vcpkg": "7zip",
+    "winget": "org.7-zip.SevenZIP",
     "xbps": "7zip-unrar",
+    "xrepo": "7z",
     "zypper": "7zip"
   },
+  "9menu": {
+    "sbopkg": "desktop/9menu"
+  },
+  "9wm": {
+    "gobolinux": "9WM"
+  },
+  "a2jmidid": {
+    "emerge": "media-sound/a2jmidid",
+    "sbopkg": "audio/a2jmidid"
+  },
+  "a2ps": {
+    "emerge": "app-text/a2ps",
+    "gobolinux": "A2PS",
+    "haikuports": "app-text/a2ps",
+    "openindiana": "print/filter/a2ps"
+  },
+  "a52dec": {
+    "chromebrew": "liba52",
+    "emerge": "media-libs/a52dec",
+    "exherbo": "media-libs/a52dec",
+    "freebsd": "liba52",
+    "gobolinux": "A52Dec",
+    "haikuports": "media-libs/a52dec",
+    "msys2": "mingw-w64-clang-x86_64-a52dec",
+    "openbsd": "liba52",
+    "openindiana": "library/audio/liba52",
+    "openmamba": "liba52dec",
+    "pisi": "multimedia/sound/a52dec",
+    "pkg": "liba52",
+    "pkgsrc": "liba52",
+    "xrepo": "liba52"
+  },
+  "aacgain": {
+    "gobolinux": "AACGain",
+    "pacman": "aacgain-cvs",
+    "sbopkg": "audio/aacgain"
+  },
+  "aacgain-dmo": {
+    "choco": "aacgain",
+    "gobolinux": "AACGain",
+    "macports": "aacgain",
+    "pacman": "aacgain-cvs",
+    "sbopkg": "audio/aacgain",
+    "urpmi": "aacgain"
+  },
+  "aacplusenc-dmo": {
+    "macports": "aacplusenc",
+    "pacman": "aacplusenc",
+    "sbopkg": "audio/aacplusenc"
+  },
+  "aalib": {
+    "emerge": "media-libs/aalib",
+    "exherbo": "media-libs/aalib",
+    "gobolinux": "AALib",
+    "haikuports": "media-libs/aalib",
+    "msys2": "mingw-w64-clang-x86_64-aalib",
+    "openindiana": "library/aalib",
+    "openmamba": "libaa",
+    "pisi": "multimedia/graphics/aalib"
+  },
+  "aaphoto": {
+    "emerge": "media-gfx/aaphoto",
+    "sbopkg": "graphics/aaphoto"
+  },
+  "aardvark-dns": {
+    "emerge": "app-containers/aardvark-dns",
+    "exherbo": "app-virtualization/aardvark-dns",
+    "sbopkg": "network/aardvark-dns"
+  },
+  "abacas": {
+    "emerge": "sci-biology/abacas"
+  },
+  "abcde": {
+    "emerge": "media-sound/abcde",
+    "exherbo": "media-sound/abcde",
+    "sbopkg": "audio/abcde"
+  },
+  "abcl": {
+    "emerge": "dev-lisp/abcl",
+    "haikuports": "dev-java/abcl"
+  },
+  "abcm2ps": {
+    "emerge": "media-sound/abcm2ps",
+    "sbopkg": "graphics/abcm2ps"
+  },
   "abcmidi": {
-    "dnf": "abcMIDI"
+    "dnf": "abcMIDI",
+    "emerge": "media-sound/abcmidi",
+    "eopkg": "abcMIDI",
+    "macports": "abcMIDI",
+    "sbopkg": "multimedia/abcMIDI"
+  },
+  "abduco": {
+    "emerge": "app-misc/abduco",
+    "haikuports": "app-misc/abduco",
+    "sbopkg": "misc/abduco"
+  },
+  "abe": {
+    "emerge": "games-arcade/abe",
+    "haikuports": "games-kids/abe",
+    "pisi": "game/arcade/abe",
+    "sbopkg": "games/abe"
   },
   "abgate": {
     "dnf": "lv2-abGate",
+    "freebsd": "abGate-lv2",
+    "pacman": "abgate.lv2",
     "xbps": "abGate"
+  },
+  "abi-compliance-checker": {
+    "emerge": "dev-util/abi-compliance-checker",
+    "haikuports": "dev-util/abi_compliance_checker"
+  },
+  "abi-dumper": {
+    "emerge": "dev-util/abi-dumper"
+  },
+  "abiword": {
+    "cygwin": "abiword-docs",
+    "emerge": "app-office/abiword-docs",
+    "exherbo": "app-office/abiword",
+    "gobolinux": "AbiWord-Plugins",
+    "haikuports": "app-office/abiword",
+    "msys2": "mingw-w64-clang-x86_64-abiword",
+    "openindiana": "desktop/office/abiword",
+    "pacman": "abiword-git",
+    "pisi": "office/abiword",
+    "sbopkg": "office/abiword",
+    "winget": "com.abisource.AbiWord",
+    "zypper": "abiword-docs"
   },
   "ableton-link": {
     "pacman": "abletonlink"
   },
+  "abntex": {
+    "emerge": "dev-tex/abntex"
+  },
+  "abook": {
+    "emerge": "app-misc/abook",
+    "exherbo": "app-misc/abook",
+    "gobolinux": "Abook",
+    "openindiana": "mail/abook",
+    "sbopkg": "office/abook"
+  },
+  "aboot": {
+    "emerge": "sys-boot/aboot"
+  },
+  "abootimg": {
+    "emerge": "dev-util/abootimg"
+  },
+  "abpoa": {
+    "pypi": "pyabpoa"
+  },
+  "abs-guide": {
+    "emerge": "app-doc/abs-guide"
+  },
   "abseil": {
+    "aerynos": "abseil-cpp",
+    "alt": "libabseil-cpp",
+    "aosc": "abseil-cpp",
     "apk": "abseil-cpp",
+    "chimera": "abseil-cpp",
+    "chromebrew": "abseil_cpp",
     "dnf": "abseil-cpp",
+    "emerge": "dev-cpp/abseil-cpp",
+    "eopkg": "abseil-cpp",
+    "exherbo": "dev-cpp/abseil",
+    "haikuports": "dev-cpp/abseil-cpp",
+    "kiss": "abseil-cpp",
+    "msys2": "mingw-w64-clang-x86_64-abseil-cpp",
+    "openbsd": "abseil-cpp",
+    "openindiana": "library/c++/abseil-cpp",
+    "openmamba": "abseil-cpp",
     "pacman": "abseil-cpp",
+    "pisi": "programming/library/abseil-cpp",
+    "pkg": "abseil-cpp",
+    "pld": "abseil-cpp",
+    "prt-get": "abseil-cpp",
+    "ptxdist": "abseil-cpp",
+    "ravenports": "abseil-cpp",
+    "sbopkg": "development/abseil-cpp",
+    "slackpkg": "abseil-cpp",
+    "spack": "abseil-cpp",
+    "t2": "abseil-cpp",
+    "urpmi": "abseil-cpp",
     "xbps": "abseil-cpp",
+    "yacp": "abseil-cpp",
     "zypper": "abseil-cpp"
+  },
+  "abuse-sdl": {
+    "alt": "abuse",
+    "dnf": "abuse_sdl",
+    "emerge": "games-action/abuse",
+    "freebsd": "abuse_sdl",
+    "gobolinux": "Abuse_SDL",
+    "haikuports": "games-action/abuse",
+    "openbsd": "abuse",
+    "pacman": "abuse-git",
+    "pkgsrc": "abuse",
+    "pld": "abuse_sdl",
+    "sbopkg": "games/abuse",
+    "yacp": "abuse",
+    "zypper": "abuse-free"
+  },
+  "abyss": {
+    "emerge": "sci-biology/abyss"
+  },
+  "accelerate": {
+    "emerge": "sci-ml/accelerate"
+  },
+  "accerciser": {
+    "emerge": "app-accessibility/accerciser"
+  },
+  "accessibility-inspector": {
+    "exherbo": "kde/accessibility-inspector",
+    "pld": "ka6-accessibility-inspector"
+  },
+  "accessible-pygments": {
+    "sagemath": "accessible_pygments"
+  },
+  "accounts-qml-module": {
+    "emerge": "net-libs/accounts-qml",
+    "exherbo": "net-libs/accounts-qml-module",
+    "haikuports": "net-libs/accounts-qml",
+    "pisi": "programming/library/accounts-qml-module"
+  },
+  "accounts-qml6-module": {
+    "aerynos": "accounts-qml-module",
+    "alt": "accounts-qml-module",
+    "apk": "accounts-qml-module",
+    "chimera": "accounts-qml-module",
+    "dnf": "accounts-qml-module",
+    "emerge": "net-libs/accounts-qml",
+    "eopkg": "accounts-qml-module",
+    "exherbo": "net-libs/accounts-qml-module",
+    "freebsd": "accounts-qml-module",
+    "haikuports": "net-libs/accounts-qml",
+    "openbsd": "accounts-qml-module",
+    "openmamba": "accounts-qml-module",
+    "pacman": "accounts-qml-module",
+    "pisi": "programming/library/accounts-qml-module",
+    "pld": "accounts-qml-module",
+    "prt-get": "accounts-qml-module",
+    "urpmi": "accounts-qml-module",
+    "xbps": "accounts-qml-module",
+    "yacp": "accounts-qml-module",
+    "zypper": "accounts-qml-module"
+  },
+  "accountsservice": {
+    "adelie": "accountsservice-doc",
+    "emerge": "sys-apps/accountsservice",
+    "exherbo": "sys-apps/accountsservice",
+    "openindiana": "system/library/accountsservice",
+    "pisi": "desktop/gnome/base/accountsservice"
+  },
+  "acct": {
+    "emerge": "sys-process/acct",
+    "exherbo": "sys-process/acct",
+    "gobolinux": "ACCT"
+  },
+  "ace-of-penguins": {
+    "emerge": "games-board/ace",
+    "openbsd": "ace",
+    "sbopkg": "games/ace"
+  },
+  "acetoneiso": {
+    "alt": "AcetoneISO2",
+    "pacman": "acetoneiso2",
+    "sbopkg": "multimedia/acetoneiso"
+  },
+  "acidrip": {
+    "emerge": "media-video/acidrip"
+  },
+  "ack": {
+    "alt": "perl-ack",
+    "emerge": "sys-apps/ack",
+    "exherbo": "dev-util/ack",
+    "freebsd": "p5-ack",
+    "haikuports": "sys-apps/ack",
+    "openbsd": "p5-ack",
+    "pkg": "ack-grep",
+    "pkgsrc": "p5-ack",
+    "sbopkg": "system/ack"
+  },
+  "ack-grep": {
+    "aosc": "ack",
+    "apk": "ack",
+    "brew": "ack",
+    "choco": "ack",
+    "cpan": "ack",
+    "distri": "ack",
+    "dnf": "ack",
+    "emerge": "sys-apps/ack",
+    "eopkg": "ack",
+    "exherbo": "dev-util/ack",
+    "freebsd": "p5-ack",
+    "haikuports": "sys-apps/ack",
+    "macports": "ack",
+    "msys2": "ack",
+    "openbsd": "p5-ack",
+    "openwrt": "ack",
+    "pacman": "ack",
+    "pkgsrc": "p5-ack",
+    "sbopkg": "system/ack",
+    "scoop": "ack",
+    "spack": "ack",
+    "t2": "ack",
+    "urpmi": "ack",
+    "xbps": "ack",
+    "zypper": "ack"
+  },
+  "acl": {
+    "emerge": "sys-apps/acl",
+    "exherbo": "sys-apps/acl",
+    "gobolinux": "ACL",
+    "pisi": "system/base/acl",
+    "pkg": "libacl"
+  },
+  "acl2": {
+    "emerge": "sci-mathematics/acl2",
+    "sbopkg": "academic/acl2"
+  },
+  "acme": {
+    "haikuports": "dev-lang/acme",
+    "sbopkg": "development/acme"
+  },
+  "acme-tiny": {
+    "emerge": "app-crypt/acme-tiny",
+    "exherbo": "dev-python/acme-tiny",
+    "pkgsrc": "py313-acme-tiny",
+    "ravenports": "python-acme-tiny",
+    "spack": "py-acme-tiny"
+  },
+  "acme.sh": {
+    "choco": "acme-sh",
+    "emerge": "app-crypt/acme-sh",
+    "openwrt": "acme-acmesh-dnsapi",
+    "pkgsrc": "acmesh",
+    "sbopkg": "network/acme.sh"
+  },
+  "acovea": {
+    "gobolinux": "Acovea"
+  },
+  "acpi": {
+    "emerge": "sys-power/acpi",
+    "exherbo": "app-laptop/acpi",
+    "pisi": "hardware/powermanagement/acpi",
+    "sbopkg": "system/acpi"
   },
   "acpi-call": {
     "apk": "acpi_call-src",
+    "emerge": "sys-power/acpi_call",
+    "freebsd": "acpi_call",
     "pacman": "acpi_call-dkms",
+    "sbopkg": "system/acpi_call",
     "xbps": "acpi_call-dkms"
   },
   "acpica-unix": {
+    "aerynos": "acpica",
+    "alt": "acpica",
     "apk": "acpica",
     "brew": "acpica",
+    "chimera": "acpica",
+    "chromebrew": "acpica",
     "dnf": "acpica-tools",
+    "freebsd": "acpica-tools",
+    "gobolinux": "ACPICA",
+    "macports": "acpica",
+    "openbsd": "acpica",
+    "openmamba": "acpica",
     "pacman": "acpica",
+    "pisi": "hardware/powermanagement/acpica",
+    "pkgsrc": "acpica-utils",
+    "pld": "acpica",
+    "sbopkg": "development/acpica",
+    "serenityos": "acpica-tools",
+    "spack": "acpica-tools",
+    "t2": "acpica",
+    "urpmi": "acpica-tools",
     "xbps": "acpica-utils",
     "zypper": "acpica"
   },
+  "acpid": {
+    "emerge": "sys-power/acpid",
+    "eopkg": "acpid2",
+    "exherbo": "sys-power/acpid",
+    "gobolinux": "Acpid",
+    "pisi": "hardware/powermanagement/acpid"
+  },
+  "acpitool": {
+    "emerge": "sys-power/acpitool",
+    "exherbo": "app-laptop/acpitool",
+    "sbopkg": "system/acpitool"
+  },
+  "acr": {
+    "haikuports": "dev-util/acr",
+    "pacman": "acr-git"
+  },
+  "acr38": {
+    "dnf": "acr38u",
+    "emerge": "app-crypt/acr38u",
+    "urpmi": "acr38u",
+    "yacp": "acr38u",
+    "zypper": "pcsc-acr38"
+  },
   "acsccid": {
+    "alt": "pcsc-lite-acsccid",
     "dnf": "pcsc-lite-acsccid",
+    "emerge": "app-crypt/acsccid",
+    "exherbo": "app-crypt/acsccid",
+    "openmamba": "pcsclite-driver-acsccid",
+    "pld": "pcsc-driver-acsccid",
     "xbps": "pcsc-acsccid",
     "zypper": "pcsc-acsccid"
   },
+  "acstore": {
+    "sbopkg": "python/acstore"
+  },
   "actdiag": {
     "apk": "py3-actdiag",
+    "dnf": "python-actdiag",
+    "freebsd": "py312-actdiag",
+    "macports": "py-actdiag",
+    "pkgsrc": "py313-actdiag",
+    "pld": "python-actdiag",
     "zypper": "python-actdiag"
   },
+  "activemq": {
+    "choco": "ActiveMQ",
+    "sbopkg": "system/apache-activemq"
+  },
+  "ada-url": {
+    "alt": "libada",
+    "aosc": "ada",
+    "apk": "ada",
+    "chimera": "ada",
+    "conancenter": "ada",
+    "emerge": "dev-cpp/ada",
+    "eopkg": "ada",
+    "freebsd": "libada",
+    "haikuports": "dev-cpp/ada",
+    "msys2": "mingw-w64-clang-x86_64-ada-url",
+    "openbsd": "ada",
+    "openmamba": "ada",
+    "pacman": "ada",
+    "pisi": "programming/library/ada",
+    "pkg": "ada",
+    "urpmi": "ada",
+    "xbps": "ada",
+    "xrepo": "ada"
+  },
+  "adapta-gtk-theme": {
+    "emerge": "x11-themes/adapta-gtk-theme",
+    "pacstall": "adapta-gtk-theme-git",
+    "xbps": "Adapta"
+  },
+  "adapta-kde": {
+    "exherbo": "x11-themes/adapta-kde"
+  },
+  "adcli": {
+    "emerge": "app-crypt/adcli"
+  },
   "add64": {
-    "dnf": "Add64"
+    "dnf": "Add64",
+    "emerge": "media-sound/add64"
+  },
+  "addchain": {
+    "pacman": "addchain-git"
+  },
+  "address-standardizer": {
+    "exherbo": "dev-db/address_standardizer"
+  },
+  "adios": {
+    "zypper": "adios_1_13_1-gnu-mpich-hpc"
+  },
+  "adios2": {
+    "msys2": "mingw-w64-clang-x86_64-adios2"
+  },
+  "adjtimex": {
+    "emerge": "net-misc/adjtimex"
+  },
+  "admesh": {
+    "emerge": "media-libs/admesh",
+    "haikuports": "media-gfx/admesh"
   },
   "adms": {
+    "alt": "mot-adms",
     "dnf": "mot-adms",
+    "macports": "ADMS",
+    "pacman": "adms-git",
+    "sbopkg": "development/adms",
     "xbps": "ADMS-qucs"
   },
+  "adns": {
+    "gobolinux": "Adns",
+    "sbopkg": "libraries/adns"
+  },
+  "adolc": {
+    "emerge": "sci-libs/adolc",
+    "freebsd": "adol-c",
+    "macports": "ADOL-C",
+    "msys2": "mingw-w64-clang-x86_64-adol-c",
+    "pacman": "adol-c",
+    "spack": "adol-c"
+  },
   "adplug": {
+    "alt": "libadplug",
+    "freebsd": "libadplug",
+    "openmamba": "libadplug",
     "zypper": "libadplug"
   },
+  "advancecomp": {
+    "emerge": "app-arch/advancecomp",
+    "exherbo": "app-arch/advancecomp",
+    "msys2": "mingw-w64-clang-x86_64-advancecomp",
+    "sbopkg": "graphics/advancecomp"
+  },
+  "adw-gtk3-theme": {
+    "aerynos": "adw-gtk3",
+    "alt": "gtk3-theme-adw-gtk3",
+    "aosc": "adw-gtk3",
+    "apk": "adw-gtk3",
+    "chimera": "adw-gtk3",
+    "emerge": "x11-themes/adw-gtk3",
+    "pacman": "adw-gtk-theme",
+    "pacstall": "adw-gtk-theme",
+    "t2": "adw-gtk3",
+    "urpmi": "adw-gtk3"
+  },
   "adwaita-icon-theme": {
-    "pacman": "adwaita-cursors"
+    "alt": "icon-theme-adwaita",
+    "chromebrew": "adwaita_icon_theme",
+    "emerge": "x11-themes/adwaita-icon-theme",
+    "exherbo": "gnome-desktop/adwaita-icon-theme",
+    "gobolinux": "Adwaita-Icon-Theme",
+    "haikuports": "x11-themes/adwaita-icon-theme",
+    "msys2": "mingw-w64-clang-x86_64-adwaita-icon-theme",
+    "openindiana": "gnome/theme/adwaita-icon-theme",
+    "pacman": "adwaita-cursors",
+    "pisi": "desktop/lookandfeel/icon-theme-adwaita"
+  },
+  "adwaita-icon-theme-legacy": {
+    "emerge": "x11-themes/adwaita-icon-theme-legacy",
+    "gobolinux": "Adwaita-Icon-Theme-Legacy",
+    "haikuports": "x11-themes/adwaita-icon-theme-legacy",
+    "msys2": "mingw-w64-clang-x86_64-adwaita-icon-theme-legacy",
+    "openindiana": "gnome/theme/adwaita-icon-theme-legacy"
   },
   "adwaita-qt": {
+    "apk": "adwaita-qt5",
+    "cygwin": "adwaita-qt-common",
+    "emerge": "x11-themes/adwaita-qt",
+    "pacman": "adwaita-qt5",
+    "pisi": "desktop/lookandfeel/adwaita-qt",
+    "sbopkg": "desktop/adwaita-qt",
+    "urpmi": "adwaita-qt5",
     "zypper": "adwaita-qt-src"
   },
+  "adwsteamgtk": {
+    "zypper": "AdwSteamGtk"
+  },
+  "adzapper": {
+    "emerge": "net-proxy/adzapper",
+    "pkgsrc": "adzap"
+  },
+  "aegis": {
+    "gobolinux": "Aegis"
+  },
   "aegisub": {
+    "emerge": "media-video/aegisub",
+    "msys2": "mingw-w64-clang-x86_64-aegisub",
+    "sbopkg": "multimedia/aegisub",
     "xbps": "Aegisub"
   },
+  "aegisub-dmo": {
+    "alt": "aegisub",
+    "aosc": "aegisub",
+    "brew": "aegisub",
+    "choco": "aegisub",
+    "dnf": "aegisub",
+    "emerge": "media-video/aegisub",
+    "eopkg": "aegisub",
+    "msys2": "mingw-w64-clang-x86_64-aegisub",
+    "pacman": "aegisub",
+    "pld": "aegisub",
+    "sbopkg": "multimedia/aegisub",
+    "scoop": "aegisub",
+    "urpmi": "aegisub",
+    "xbps": "Aegisub",
+    "zypper": "aegisub"
+  },
+  "aeolus": {
+    "emerge": "media-sound/aeolus",
+    "sbopkg": "audio/aeolus"
+  },
+  "aerc": {
+    "emerge": "mail-client/aerc",
+    "exherbo": "mail-client/aerc",
+    "sbopkg": "network/aerc"
+  },
+  "aeskulap": {
+    "sbopkg": "academic/aeskulap"
+  },
+  "aespipe": {
+    "emerge": "app-crypt/aespipe",
+    "exherbo": "app-crypt/aespipe",
+    "sbopkg": "system/aespipe"
+  },
+  "aethersdr": {
+    "pacman": "aethersdr-bin"
+  },
+  "aewan": {
+    "emerge": "media-gfx/aewan",
+    "sbopkg": "graphics/aewan"
+  },
+  "aewm": {
+    "emerge": "x11-wm/aewm",
+    "gobolinux": "AEWM"
+  },
+  "aewm++": {
+    "emerge": "x11-wm/aewm++"
+  },
   "afdko": {
-    "dnf": "adobe-afdko"
+    "alt": "adobe-afdko",
+    "dnf": "adobe-afdko",
+    "exherbo": "media-gfx/afdko",
+    "pld": "adobe-afdko",
+    "ravenports": "python-afdko",
+    "sbopkg": "system/afdko",
+    "urpmi": "python-afdko"
+  },
+  "afew": {
+    "pacman": "afew-git"
+  },
+  "afflib": {
+    "alt": "libaff",
+    "cygwin": "afflib-debuginfo",
+    "emerge": "app-forensics/afflib",
+    "sbopkg": "libraries/afflib"
+  },
+  "afio": {
+    "emerge": "app-arch/afio",
+    "sbopkg": "system/afio"
+  },
+  "afl": {
+    "dnf": "american-fuzzy-lop",
+    "emerge": "app-forensics/afl",
+    "exherbo": "dev-util/afl"
   },
   "aflplusplus": {
+    "alt": "AFLplusplus",
     "apk": "afl++",
     "brew": "afl++",
+    "dnf": "AFLplusplus",
+    "emerge": "app-forensics/aflplusplus",
+    "freebsd": "afl++-llvm",
+    "haikuports": "app-forensics/aflplusplus",
+    "openbsd": "afl++",
     "pacman": "afl++",
+    "pkgsrc": "afl++",
+    "sbopkg": "development/aflplusplus",
     "xbps": "afl++"
   },
+  "afpfs-ng": {
+    "sbopkg": "system/afpfs-ng"
+  },
+  "aften": {
+    "alt": "libaften",
+    "emerge": "media-libs/aften",
+    "sbopkg": "audio/aften"
+  },
+  "afterstep": {
+    "gobolinux": "AfterStep",
+    "macports": "AfterStep",
+    "pld": "AfterStep",
+    "sbopkg": "desktop/afterstep"
+  },
+  "afuse": {
+    "sbopkg": "system/afuse"
+  },
   "agda": {
-    "dnf": "Agda"
+    "dnf": "Agda",
+    "freebsd": "hs-Agda",
+    "hackage": "Agda",
+    "stackage": "Agda"
   },
   "agda-stdlib": {
     "dnf": "Agda-stdlib"
   },
+  "age": {
+    "choco": "age.portable",
+    "emerge": "app-crypt/age",
+    "msys2": "mingw-w64-clang-x86_64-age",
+    "sbopkg": "development/age"
+  },
+  "agedu": {
+    "emerge": "sys-apps/agedu",
+    "sbopkg": "system/agedu"
+  },
+  "agenda": {
+    "pacman": "maui-agenda-git"
+  },
+  "agg": {
+    "brew": "libagg",
+    "emerge": "x11-libs/agg",
+    "gobolinux": "AGG",
+    "haikuports": "x11-libs/agg",
+    "macports": "antigraingeometry",
+    "pacman": "agg-2.6-git",
+    "sbopkg": "libraries/agg",
+    "urpmi": "libagg"
+  },
+  "aggregate": {
+    "emerge": "net-misc/aggregate"
+  },
+  "aghermann": {
+    "emerge": "sci-biology/aghermann"
+  },
+  "aha": {
+    "emerge": "app-text/aha",
+    "exherbo": "app-text/aha",
+    "pisi": "programming/misc/aha",
+    "sbopkg": "system/aha"
+  },
+  "ahven": {
+    "sbopkg": "libraries/ahven"
+  },
+  "aic8800": {
+    "emerge": "net-wireless/aic8800"
+  },
+  "aide": {
+    "brew": "aide-app",
+    "cygwin": "aide-debuginfo",
+    "emerge": "app-forensics/aide",
+    "exherbo": "app-forensics/aide",
+    "pacman": "aide-selinux",
+    "sbopkg": "system/aide"
+  },
+  "aiksaurus": {
+    "cygwin": "libAiksaurus1.2_0",
+    "emerge": "app-text/aiksaurus",
+    "haikuports": "app-text/aiksaurus",
+    "pisi": "office/misc/aiksaurus",
+    "sbopkg": "office/aiksaurus"
+  },
+  "aircrack-ng": {
+    "chromebrew": "aircrack_ng",
+    "emerge": "net-wireless/aircrack-ng",
+    "exherbo": "net-wireless/aircrack-ng",
+    "gobolinux": "Aircrack-ng",
+    "sbopkg": "network/aircrack-ng"
+  },
+  "airgeddon": {
+    "emerge": "net-wireless/airgeddon"
+  },
+  "airport-utils": {
+    "pacman": "airport-utils-bin"
+  },
+  "airspy-host": {
+    "apk": "airspyone-host",
+    "brew": "airspy",
+    "dnf": "airspyone_host",
+    "emerge": "net-wireless/airspy",
+    "freebsd": "airspy",
+    "macports": "airspy",
+    "pacman": "airspy",
+    "t2": "airspy",
+    "urpmi": "airspy",
+    "xbps": "airspy",
+    "yacp": "airspy",
+    "zypper": "airspy"
+  },
+  "airspyhf": {
+    "emerge": "net-wireless/airspyhf",
+    "pacman": "airspyhf-git"
+  },
   "airspyone-host": {
     "brew": "airspy",
     "dnf": "airspyone_host",
+    "emerge": "net-wireless/airspy",
+    "freebsd": "airspy",
+    "macports": "airspy",
     "pacman": "airspy",
+    "t2": "airspy",
+    "urpmi": "airspy",
     "xbps": "airspy",
+    "yacp": "airspy",
     "zypper": "airspy"
   },
+  "airstrike": {
+    "haikuports": "games-arcade/airstrike"
+  },
+  "aisleriot": {
+    "alt": "gnome-games-aisleriot",
+    "exherbo": "games-board/aisleriot",
+    "sbopkg": "games/aisleriot"
+  },
+  "aj-snapshot": {
+    "sbopkg": "audio/aj-snapshot"
+  },
+  "akira": {
+    "msys2": "mingw-w64-clang-x86_64-akira"
+  },
   "akonadi": {
+    "adelie": "akonadi-dev",
+    "cygwin": "libakonadiprotocolinternals-devel",
+    "emerge": "kde-apps/akonadi",
+    "exherbo": "server-pim/akonadi",
+    "gobolinux": "Akonadi",
+    "haikuports": "kde-apps/akonadi",
+    "pisi": "desktop/kde/applications/akonadi",
+    "pld": "ka6-akonadi",
     "xbps": "kf6-akonadi"
   },
   "akonadi-calendar": {
-    "apk": "akonadi-calendar-lang"
+    "apk": "akonadi-calendar-lang",
+    "cygwin": "libKF5AkonadiCalendar5",
+    "dnf": "kf5-akonadi-calendar",
+    "emerge": "kde-apps/akonadi-calendar",
+    "exherbo": "kde-frameworks/akonadi-calendar",
+    "haikuports": "kde-apps/akonadi-calendar",
+    "pisi": "desktop/kde/applications/akonadi-calendar",
+    "pld": "ka5-akonadi-calendar"
   },
   "akonadi-calendar-tools": {
-    "apk": "akonadi-calendar-tools-doc"
+    "apk": "akonadi-calendar-tools-doc",
+    "exherbo": "kde/akonadi-calendar-tools",
+    "pisi": "desktop/kde/applications/akonadi-calendar-tools",
+    "pld": "ka5-akonadi-calendar-tools"
+  },
+  "akonadi-contacts": {
+    "cygwin": "libKF5AkonadiContacts-devel",
+    "dnf": "kf5-akonadi-contacts",
+    "emerge": "kde-apps/akonadi-contacts",
+    "exherbo": "kde-frameworks/akonadi-contact",
+    "haikuports": "kde-apps/akonadi-contacts",
+    "pacman": "akonadi-contacts5",
+    "pisi": "desktop/kde/applications/akonadi-contacts",
+    "pld": "ka5-akonadi-contacts",
+    "zypper": "akonadi-contact"
+  },
+  "akonadi-import-wizard": {
+    "emerge": "kde-apps/akonadi-import-wizard",
+    "exherbo": "kde/akonadi-import-wizard",
+    "pisi": "desktop/kde/applications/akonadi-import-wizard",
+    "pld": "ka5-akonadi-import-wizard"
+  },
+  "akonadi-mime": {
+    "cygwin": "kf5-akonadi-mime-debuginfo",
+    "dnf": "kf5-akonadi-mime",
+    "emerge": "kde-apps/akonadi-mime",
+    "exherbo": "kde-frameworks/akonadi-mime",
+    "haikuports": "kde-apps/akonadi-mime",
+    "pisi": "desktop/kde/applications/akonadi-mime",
+    "pld": "ka5-akonadi-mime"
+  },
+  "akonadi-notes": {
+    "cygwin": "kf5-akonadi-notes-debuginfo",
+    "dnf": "kf5-akonadi-notes",
+    "haikuports": "kde-apps/akonadi-notes",
+    "pld": "ka6-akonadi-notes"
+  },
+  "akonadi-search": {
+    "cygwin": "libKF5AkonadiSearch5",
+    "dnf": "kf5-akonadi-search",
+    "emerge": "kde-apps/akonadi-search",
+    "exherbo": "kde-frameworks/akonadi-search",
+    "haikuports": "kde-apps/akonadi-search",
+    "pisi": "desktop/kde/applications/akonadi-search",
+    "pld": "ka5-akonadi-search"
+  },
+  "akonadi1": {
+    "adelie": "akonadi-dev",
+    "aerynos": "akonadi",
+    "alt": "akonadi",
+    "aosc": "akonadi",
+    "apk": "akonadi",
+    "chimera": "akonadi",
+    "cygwin": "libakonadiprotocolinternals-devel",
+    "dnf": "akonadi",
+    "emerge": "kde-apps/akonadi",
+    "eopkg": "akonadi",
+    "exherbo": "server-pim/akonadi",
+    "freebsd": "akonadi",
+    "gobolinux": "Akonadi",
+    "haikuports": "kde-apps/akonadi",
+    "macports": "akonadi",
+    "openbsd": "akonadi",
+    "openmamba": "akonadi",
+    "pacman": "akonadi",
+    "pisi": "desktop/kde/applications/akonadi",
+    "pkg": "akonadi",
+    "pkgsrc": "akonadi",
+    "pld": "ka6-akonadi",
+    "prt-get": "akonadi",
+    "slackpkg": "akonadi",
+    "t2": "akonadi",
+    "urpmi": "akonadi",
+    "xbps": "kf6-akonadi",
+    "zypper": "akonadi"
+  },
+  "akonadi4": {
+    "adelie": "akonadi-dev",
+    "aerynos": "akonadi",
+    "alt": "akonadi",
+    "aosc": "akonadi",
+    "apk": "akonadi",
+    "chimera": "akonadi",
+    "cygwin": "libakonadiprotocolinternals-devel",
+    "dnf": "akonadi",
+    "emerge": "kde-apps/akonadi",
+    "eopkg": "akonadi",
+    "exherbo": "server-pim/akonadi",
+    "freebsd": "akonadi",
+    "gobolinux": "Akonadi",
+    "haikuports": "kde-apps/akonadi",
+    "macports": "akonadi",
+    "openbsd": "akonadi",
+    "openmamba": "akonadi",
+    "pacman": "akonadi",
+    "pisi": "desktop/kde/applications/akonadi",
+    "pkg": "akonadi",
+    "pkgsrc": "akonadi",
+    "pld": "ka6-akonadi",
+    "prt-get": "akonadi",
+    "slackpkg": "akonadi",
+    "t2": "akonadi",
+    "urpmi": "akonadi",
+    "xbps": "kf6-akonadi",
+    "zypper": "akonadi"
+  },
+  "akonadiconsole": {
+    "emerge": "kde-apps/akonadiconsole",
+    "exherbo": "kde/akonadiconsole",
+    "pacman": "akonadiconsole-git",
+    "pisi": "desktop/kde/applications/akonadiconsole",
+    "pld": "ka5-akonadiconsole"
+  },
+  "akregator": {
+    "emerge": "kde-apps/akregator",
+    "exherbo": "kde/akregator",
+    "haikuports": "kde-apps/akregator",
+    "pisi": "desktop/kde/applications/akregator",
+    "pld": "ka5-akregator"
+  },
+  "alac-decoder": {
+    "dnf": "alac_decoder",
+    "emerge": "media-sound/alac_decoder",
+    "macports": "alac_decoder",
+    "openbsd": "alac_decoder",
+    "pkgsrc": "alac",
+    "pld": "alac",
+    "yacp": "alac_decoder",
+    "zypper": "alac_decoder"
+  },
+  "alacarte": {
+    "emerge": "x11-misc/alacarte",
+    "exherbo": "gnome-desktop/alacarte",
+    "pisi": "desktop/gnome/apps/alacarte",
+    "sbopkg": "desktop/alacarte"
+  },
+  "albatross-gtk-theme": {
+    "apk": "albatross-themes",
+    "xbps": "albatross-themes"
+  },
+  "album": {
+    "emerge": "media-gfx/album",
+    "haikuports": "haiku-apps/album"
+  },
+  "aldo": {
+    "emerge": "app-misc/aldo",
+    "sbopkg": "ham/aldo"
+  },
+  "alembic": {
+    "haikuports": "media-libs/alembic"
+  },
+  "alembic-graphics": {
+    "alt": "alembic",
+    "aosc": "alembic",
+    "apk": "alembic",
+    "brew": "alembic",
+    "chimera": "alembic",
+    "conancenter": "alembic",
+    "dnf": "alembic",
+    "emerge": "media-gfx/alembic",
+    "eopkg": "alembic-dbginfo",
+    "freebsd": "alembic",
+    "haikuports": "media-libs/alembic",
+    "macports": "alembic",
+    "msys2": "mingw-w64-clang-x86_64-alembic",
+    "openbsd": "alembic",
+    "openmamba": "alembic",
+    "pacman": "alembic-git",
+    "pkg": "alembic",
+    "pkgsrc": "alembic",
+    "sbopkg": "graphics/alembic-framework",
+    "spack": "alembic",
+    "urpmi": "alembic",
+    "vcpkg": "alembic",
+    "xbps": "alembic",
+    "xrepo": "alembic",
+    "yacp": "alembic",
+    "zypper": "alembic"
+  },
+  "alertmanager-irc-relay": {
+    "emerge": "app-metrics/alertmanager-irc-relay"
+  },
+  "alevt": {
+    "emerge": "media-video/alevt"
+  },
+  "alex": {
+    "apk": "alex-doc",
+    "emerge": "dev-haskell/alex",
+    "exherbo": "dev-haskell/alex",
+    "freebsd": "hs-alex",
+    "gobolinux": "Alex",
+    "sbopkg": "development/alex"
+  },
+  "alex4": {
+    "haikuports": "games-arcade/alex4"
+  },
+  "alfred": {
+    "pacman": "batman-alfred"
+  },
+  "alglib": {
+    "emerge": "sci-libs/alglib",
+    "haikuports": "sci-libs/alglib"
   },
   "algol68g": {
+    "emerge": "dev-lang/algol68g",
+    "haikuports": "dev-lang/algol68g",
     "pacman": "algol68g-doc"
   },
+  "alien": {
+    "emerge": "app-arch/alien",
+    "gobolinux": "Alien",
+    "sbopkg": "system/alien"
+  },
   "alien-arena": {
-    "dnf": "alienarena"
+    "dnf": "alienarena",
+    "emerge": "games-fps/alienarena",
+    "freebsd": "alienarena",
+    "macports": "alienarena",
+    "pisi": "game/fps/alienarena",
+    "sbopkg": "games/alienarena",
+    "urpmi": "alienarena",
+    "zypper": "alienarena"
+  },
+  "alien-arena-data": {
+    "freebsd": "alienarena-data",
+    "macports": "alienarena-data",
+    "zypper": "alienarena-data"
+  },
+  "alienblaster": {
+    "haikuports": "games-arcade/alienblaster"
+  },
+  "alire": {
+    "sbopkg": "development/alire"
   },
   "alkimia": {
+    "cygwin": "libalkimia4",
     "dnf": "libalkimia",
-    "pacman": "libalkimia"
+    "emerge": "app-office/libalkimia",
+    "exherbo": "finance/libalkimia",
+    "haikuports": "app-office/libalkimia",
+    "macports": "libalkimia",
+    "openbsd": "libalkimia",
+    "openmamba": "libalkimia",
+    "pacman": "libalkimia",
+    "pld": "libalkimia",
+    "urpmi": "libalkimia",
+    "vcpkg": "libalkimia"
+  },
+  "allegro4.2": {
+    "alt": "allegro4.4",
+    "brew": "allegro",
+    "dnf": "allegro",
+    "emerge": "media-libs/allegro",
+    "freebsd": "allegro",
+    "gobolinux": "Allegro",
+    "haikuports": "media-libs/allegro",
+    "macports": "allegro",
+    "openbsd": "allegro",
+    "pacman": "allegro4",
+    "pkgsrc": "allegro",
+    "pld": "allegro",
+    "sbopkg": "libraries/allegro4",
+    "urpmi": "allegro4",
+    "xbps": "allegro4",
+    "zypper": "allegro44"
   },
   "allegro4.4": {
     "brew": "allegro",
     "dnf": "allegro",
+    "emerge": "media-libs/allegro",
+    "freebsd": "allegro",
+    "gobolinux": "Allegro",
+    "haikuports": "media-libs/allegro",
+    "macports": "allegro",
+    "openbsd": "allegro",
     "pacman": "allegro4",
+    "pkgsrc": "allegro",
+    "pld": "allegro",
+    "sbopkg": "libraries/allegro4",
+    "urpmi": "allegro4",
     "xbps": "allegro4",
     "zypper": "allegro44"
   },
   "allegro5": {
+    "alt": "liballegro5.2",
+    "aosc": "allegro",
     "apk": "allegro",
     "brew": "allegro",
+    "emerge": "media-libs/allegro",
+    "eopkg": "allegro",
+    "msys2": "mingw-w64-clang-x86_64-allegro",
+    "openmamba": "liballegro",
     "pacman": "allegro",
+    "sbopkg": "libraries/allegro",
+    "t2": "allegro",
+    "urpmi": "allegro",
+    "yacp": "allegro",
     "zypper": "allegro"
   },
+  "alligator": {
+    "emerge": "net-news/alligator",
+    "exherbo": "kde/alligator",
+    "haikuports": "net-news/alligator",
+    "pld": "ka5-alligator"
+  },
   "allure": {
-    "brew": "allureofthestars"
+    "brew": "allureofthestars",
+    "hackage": "Allure",
+    "stackage": "Allure"
+  },
+  "alogg": {
+    "alt": "libAllegroOGG",
+    "dnf": "AllegroOGG"
+  },
+  "alot": {
+    "emerge": "mail-client/alot",
+    "freebsd": "py312-alot"
+  },
+  "alpaka": {
+    "exherbo": "kde/alpaka",
+    "pacman": "alpaka-git"
+  },
+  "alpine": {
+    "emerge": "mail-client/alpine",
+    "gobolinux": "Alpine",
+    "openindiana": "mail/alpine"
+  },
+  "alsa-driver": {
+    "gobolinux": "ALSA-Driver"
   },
   "alsa-lib": {
+    "alt": "libalsa",
+    "chromebrew": "alsa_lib",
+    "conancenter": "libalsa",
+    "emerge": "media-libs/alsa-lib",
+    "exherbo": "sys-sound/alsa-lib",
+    "gobolinux": "ALSA-Lib",
+    "openmamba": "libalsa",
+    "openwrt": "aserver",
+    "pisi": "hardware/sound/alsa-lib",
+    "urpmi": "libalsa2",
+    "vcpkg": "alsa",
     "zypper": "alsa"
+  },
+  "alsa-oss": {
+    "emerge": "media-libs/alsa-oss",
+    "exherbo": "sys-sound/alsa-oss",
+    "gobolinux": "ALSA-OSS"
+  },
+  "alsa-plugins": {
+    "chromebrew": "alsa_plugins",
+    "emerge": "media-plugins/alsa-plugins",
+    "exherbo": "sys-sound/alsa-plugins",
+    "gobolinux": "ALSA-Plugins",
+    "pisi": "hardware/sound/alsa-plugins",
+    "pkgsrc": "alsa-plugins-oss"
+  },
+  "alsa-plugins-dmo": {
+    "adelie": "alsa-plugins",
+    "alt": "alsa-plugins",
+    "aosc": "alsa-plugins",
+    "apk": "alsa-plugins",
+    "chromebrew": "alsa_plugins",
+    "dnf": "alsa-plugins",
+    "emerge": "media-plugins/alsa-plugins",
+    "eopkg": "alsa-plugins",
+    "exherbo": "sys-sound/alsa-plugins",
+    "freebsd": "alsa-plugins",
+    "gobolinux": "ALSA-Plugins",
+    "openmamba": "alsa-plugins",
+    "pacman": "alsa-plugins",
+    "pisi": "hardware/sound/alsa-plugins",
+    "pkg": "alsa-plugins",
+    "pkgsrc": "alsa-plugins-oss",
+    "pld": "alsa-plugins",
+    "prt-get": "alsa-plugins",
+    "slackpkg": "alsa-plugins",
+    "slitaz": "alsa-plugins",
+    "spack": "alsa-plugins",
+    "t2": "alsa-plugins",
+    "urpmi": "alsa-plugins",
+    "xbps": "alsa-plugins",
+    "zypper": "alsa-plugins"
+  },
+  "alsa-scarlett-gui": {
+    "emerge": "media-sound/alsa-scarlett-gui"
+  },
+  "alsa-tools": {
+    "chromebrew": "alsa_tools",
+    "emerge": "media-sound/alsa-tools",
+    "gobolinux": "ALSA-Tools",
+    "pisi": "hardware/sound/alsa-tools",
+    "sbopkg": "audio/alsa-tools"
+  },
+  "alsa-topology-conf": {
+    "emerge": "media-libs/alsa-topology-conf",
+    "exherbo": "sys-sound/alsa-topology-conf"
+  },
+  "alsa-ucm-conf": {
+    "emerge": "media-libs/alsa-ucm-conf",
+    "exherbo": "sys-sound/alsa-ucm-conf",
+    "gobolinux": "ALSA-UCM-Conf"
+  },
+  "alsa-ucm-conf-asahi": {
+    "exherbo": "sys-sound/alsa-ucm-conf-asahi"
+  },
+  "alsa-utils": {
+    "chromebrew": "alsa_utils",
+    "emerge": "media-sound/alsa-utils",
+    "exherbo": "sys-sound/alsa-utils",
+    "gobolinux": "ALSA-Utils",
+    "openwrt": "alsa-utils-seq",
+    "pisi": "hardware/sound/alsa-utils"
+  },
+  "alsaequal": {
+    "alt": "alsa-plugins-equal",
+    "emerge": "media-plugins/alsaequal",
+    "gobolinux": "AlsaEqual",
+    "sbopkg": "audio/alsaequal"
+  },
+  "alsamixergui": {
+    "emerge": "media-sound/alsamixergui",
+    "sbopkg": "audio/alsamixergui"
+  },
+  "alsaplayer": {
+    "emerge": "media-sound/alsaplayer",
+    "gobolinux": "AlsaPlayer"
+  },
+  "alt-ergo": {
+    "emerge": "sci-mathematics/alt-ergo"
+  },
+  "altermime": {
+    "emerge": "net-mail/altermime",
+    "sbopkg": "misc/altermime"
+  },
+  "alure": {
+    "cygwin": "alure-debuginfo",
+    "emerge": "media-libs/alure",
+    "exherbo": "media-libs/alure",
+    "msys2": "mingw-w64-clang-x86_64-alure",
+    "sbopkg": "libraries/alure"
+  },
+  "amanda": {
+    "emerge": "app-backup/amanda",
+    "sbopkg": "system/amanda"
+  },
+  "amap": {
+    "sbopkg": "network/amap"
+  },
+  "amarok": {
+    "emerge": "media-sound/amarok",
+    "exherbo": "media-sound/amarok",
+    "gobolinux": "Amarok",
+    "haikuports": "media-sound/amarok",
+    "pisi": "multimedia/sound/amarok",
+    "sbopkg": "multimedia/amarok",
+    "winget": "org.kde.amarok.Amarok"
+  },
+  "amarok-dmo": {
+    "dnf": "amarok",
+    "emerge": "media-sound/amarok",
+    "eopkg": "amarok",
+    "exherbo": "media-sound/amarok",
+    "freebsd": "amarok",
+    "gobolinux": "Amarok",
+    "haikuports": "media-sound/amarok",
+    "macports": "amarok",
+    "openmamba": "amarok",
+    "pacman": "amarok",
+    "pisi": "multimedia/sound/amarok",
+    "pkgsrc": "amarok",
+    "pld": "amarok",
+    "sbopkg": "multimedia/amarok",
+    "slackpkg": "amarok",
+    "t2": "amarok",
+    "urpmi": "amarok",
+    "winget": "org.kde.amarok.Amarok",
+    "zypper": "amarok"
+  },
+  "amass": {
+    "emerge": "net-analyzer/amass",
+    "xbps": "Amass"
+  },
+  "amavisd-milter": {
+    "emerge": "mail-filter/amavisd-milter"
+  },
+  "amavisd-new": {
+    "emerge": "mail-filter/amavisd-new",
+    "sbopkg": "network/amavisd-new"
   },
   "amazon-ecr-credential-helper": {
     "apk": "docker-credential-ecr-login",
-    "brew": "docker-credential-helper-ecr"
+    "brew": "docker-credential-helper-ecr",
+    "emerge": "app-containers/amazon-ecr-credential-helper"
+  },
+  "amb-plugins": {
+    "emerge": "media-plugins/amb-plugins",
+    "exherbo": "media-plugins/amb-plugins"
+  },
+  "amber": {
+    "freebsd": "amber-language",
+    "macports": "amber-lang",
+    "pacman": "amber-bash-bin"
+  },
+  "amberol": {
+    "emerge": "media-sound/amberol"
+  },
+  "amd-debug-tools": {
+    "emerge": "sys-apps/amd-debug-tools"
+  },
+  "amdsmi": {
+    "emerge": "dev-util/amdsmi"
+  },
+  "amf-dmo": {
+    "alt": "AMF",
+    "conancenter": "amf-headers",
+    "cygwin": "AMF",
+    "dnf": "AMF",
+    "emerge": "media-libs/amf-headers",
+    "msys2": "mingw-w64-clang-x86_64-amf-headers",
+    "openmamba": "amf-headers",
+    "pacman": "amf-headers",
+    "pacstall": "amf-headers",
+    "pld": "amf-headers",
+    "prt-get": "amf-headers",
+    "slackpkg": "AMF-headers",
+    "t2": "amf-headers",
+    "urpmi": "AMF",
+    "vcpkg": "amd-amf",
+    "zypper": "AMF"
+  },
+  "amfora": {
+    "emerge": "net-client/amfora",
+    "pacstall": "amfora-bin"
+  },
+  "amgcl": {
+    "msys2": "mingw-w64-clang-x86_64-amgcl",
+    "pacman": "amgcl-git"
+  },
+  "amide": {
+    "sbopkg": "graphics/amide"
+  },
+  "amiwm": {
+    "emerge": "x11-wm/amiwm",
+    "sbopkg": "desktop/amiwm"
+  },
+  "aml": {
+    "emerge": "dev-libs/aml",
+    "pkg": "libaml",
+    "sbopkg": "libraries/aml"
+  },
+  "amoebax": {
+    "emerge": "games-puzzle/amoebax",
+    "haikuports": "games-puzzle/amoebax"
+  },
+  "amor": {
+    "gobolinux": "Amor"
+  },
+  "ampache": {
+    "freebsd": "ampache-php82"
+  },
+  "amphetamine": {
+    "emerge": "games-arcade/amphetamine"
+  },
+  "amqp-cpp": {
+    "emerge": "dev-cpp/amqp-cpp",
+    "msys2": "mingw-w64-clang-x86_64-amqp-cpp",
+    "vcpkg": "amqpcpp",
+    "yacp": "AMQP-CPP"
+  },
+  "amrenc-dmo": {
+    "pacman": "amrenc"
+  },
+  "ams": {
+    "sbopkg": "audio/alsamodularsynth"
+  },
+  "amsn": {
+    "gobolinux": "AMSN",
+    "winget": "net.amsn-project.AMSN"
   },
   "amsynth": {
-    "pacman": "amsynth-vst"
+    "emerge": "media-sound/amsynth",
+    "pacman": "amsynth-vst",
+    "sbopkg": "audio/amSynth"
+  },
+  "amtk": {
+    "alt": "libamtk",
+    "emerge": "gui-libs/amtk",
+    "exherbo": "dev-libs/amtk",
+    "gobolinux": "AMTK",
+    "pisi": "programming/library/amtk"
+  },
+  "amtterm": {
+    "emerge": "dev-util/amtterm"
+  },
+  "amule": {
+    "alt": "aMule",
+    "emerge": "net-p2p/amule",
+    "gobolinux": "AMule",
+    "haikuports": "net-p2p/amule",
+    "pld": "aMule",
+    "sbopkg": "network/aMule",
+    "zypper": "aMule"
+  },
+  "an": {
+    "emerge": "app-text/an",
+    "haikuports": "app-text/an",
+    "sbopkg": "games/an"
+  },
+  "anacron": {
+    "emerge": "sys-process/anacron"
+  },
+  "anagramarama": {
+    "emerge": "games-puzzle/anagramarama",
+    "haikuports": "games-puzzle/anagramarama"
+  },
+  "analitza": {
+    "emerge": "kde-apps/analitza",
+    "exherbo": "kde/analitza",
+    "gobolinux": "Analitza",
+    "haikuports": "kde-apps/analitza",
+    "pacman": "analitza5",
+    "pisi": "desktop/kde/applications/analitza",
+    "pld": "ka5-analitza"
+  },
+  "analitza4": {
+    "adelie": "analitza",
+    "alt": "analitza",
+    "aosc": "analitza",
+    "apk": "analitza",
+    "cygwin": "analitza",
+    "dnf": "analitza",
+    "emerge": "kde-apps/analitza",
+    "exherbo": "kde/analitza",
+    "freebsd": "analitza",
+    "gobolinux": "Analitza",
+    "haikuports": "kde-apps/analitza",
+    "macports": "analitza",
+    "openbsd": "analitza",
+    "openmamba": "analitza",
+    "pacman": "analitza5",
+    "pisi": "desktop/kde/applications/analitza",
+    "pkg": "analitza",
+    "pkgsrc": "analitza",
+    "pld": "ka5-analitza",
+    "prt-get": "analitza",
+    "slackpkg": "analitza",
+    "t2": "analitza",
+    "urpmi": "analitza",
+    "zypper": "analitza"
+  },
+  "analog": {
+    "emerge": "app-admin/analog"
+  },
+  "anarchism": {
+    "emerge": "app-doc/anarchism"
+  },
+  "anbox-modules": {
+    "emerge": "app-containers/anbox-modules"
+  },
+  "ancestris": {
+    "haikuports": "app-misc/ancestris"
+  },
+  "ancient": {
+    "haikuports": "app-arch/ancient",
+    "sbopkg": "system/ancient"
+  },
+  "androguard": {
+    "emerge": "dev-util/androguard"
   },
   "android-file-transfer": {
     "brew": "android-file-transfer-linux",
+    "emerge": "sys-fs/android-file-transfer-linux",
+    "freebsd": "android-file-transfer-cli",
+    "haikuports": "sys-fs/android_file_transfer",
+    "macports": "android-file-transfer-linux",
     "xbps": "android-file-transfer-linux",
     "zypper": "android-file-transfer-linux"
   },
-  "android-platform-system-extras": {
+  "android-platform-system-core": {
+    "alt": "android-tools",
+    "brew": "android-platform-tools",
+    "choco": "adb",
+    "eopkg": "android-tools-dbginfo",
+    "macports": "android-platform-tools",
+    "openbsd": "adb",
     "pacman": "android-tools",
+    "pkgsrc": "android-tools-adb",
+    "scoop": "adb",
+    "urpmi": "android-tools",
+    "xbps": "android-tools"
+  },
+  "android-platform-system-extras": {
+    "alt": "android-tools",
+    "brew": "android-platform-tools",
+    "choco": "adb",
+    "eopkg": "android-tools-dbginfo",
+    "macports": "android-platform-tools",
+    "openbsd": "adb",
+    "pacman": "android-tools",
+    "pkgsrc": "android-tools-adb",
+    "scoop": "adb",
+    "urpmi": "android-tools",
     "xbps": "android-tools"
   },
   "android-platform-tools": {
+    "alt": "android-tools",
+    "choco": "adb",
+    "eopkg": "android-tools-dbginfo",
+    "openbsd": "adb",
     "pacman": "android-tools",
+    "pkgsrc": "android-tools-adb",
+    "scoop": "adb",
+    "urpmi": "android-tools",
     "xbps": "android-tools"
   },
+  "android-studio": {
+    "choco": "AndroidStudio",
+    "chromebrew": "android_studio",
+    "emerge": "dev-util/android-studio",
+    "pisi": "development/android-studio",
+    "sbopkg": "development/android-studio"
+  },
+  "android-tools": {
+    "brew": "android-platform-tools",
+    "choco": "adb",
+    "eopkg": "android-tools-dbginfo",
+    "macports": "android-platform-tools",
+    "msys2": "mingw-w64-clang-x86_64-android-tools",
+    "openbsd": "adb",
+    "openwrt": "adb",
+    "pkgsrc": "android-tools-adb",
+    "scoop": "adb"
+  },
   "android-udev-rules": {
-    "pacman": "android-udev"
+    "alt": "udev-android",
+    "aosc": "android-udev",
+    "emerge": "dev-util/android-udev-rules",
+    "pacman": "android-udev",
+    "pisi": "hardware/misc/android-udev",
+    "sbopkg": "system/android-udev-rules"
   },
   "build-essential": {
     "apk": "build-base",
@@ -228,6 +1788,17 @@
     "xbps": "docker",
     "yay": "docker",
     "zypper": "docker"
+  },
+  "flashplugin-nonfree": {
+    "choco": "flashplayeractivex",
+    "dnf": "flash-player-plugin",
+    "gobolinux": "FlashPlayer",
+    "pacman": "flashplayer-standalone",
+    "pisi": "network/plugin/flashplugin",
+    "pkgsrc": "flashplayer",
+    "scoop": "flashplayer-sa-debug",
+    "winget": "com.adobe.FlashPlayer",
+    "zypper": "flash-player"
   },
   "fonts-noto-color-emoji": {
     "apk": "font-noto-emoji",
@@ -274,6 +1845,30 @@
     "xbps": "iputils",
     "yay": "iputils",
     "zypper": "iputils"
+  },
+  "libalberta2": {
+    "pacman": "alberta",
+    "zypper": "alberta"
+  },
+  "libalkimia": {
+    "adelie": "alkimia",
+    "alt": "alkimia",
+    "apk": "alkimia",
+    "cygwin": "libalkimia4",
+    "emerge": "app-office/libalkimia",
+    "eopkg": "alkimia",
+    "exherbo": "finance/libalkimia",
+    "freebsd": "alkimia",
+    "haikuports": "app-office/libalkimia",
+    "pacman": "libalkimia-git",
+    "pkgsrc": "alkimia",
+    "slackpkg": "alkimia",
+    "t2": "alkimia",
+    "xbps": "alkimia",
+    "zypper": "alkimia"
+  },
+  "libalog": {
+    "ravenports": "alog"
   },
   "libcurl4-openssl-dev": {
     "apk": "curl-dev",
@@ -327,6 +1922,9 @@
     "xbps": "mesa-demos",
     "yay": "mesa-utils",
     "zypper": "Mesa-demo-x"
+  },
+  "migraphx": {
+    "t2": "amdmigraphx"
   },
   "neofetch": {
     "apk": "fastfetch",
@@ -392,6 +1990,17 @@
     "yay": "p7zip",
     "zypper": "p7zip"
   },
+  "pepperflashplugin-nonfree": {
+    "choco": "flashplayeractivex",
+    "dnf": "flash-player-plugin",
+    "gobolinux": "FlashPlayer",
+    "pacman": "flashplayer-standalone",
+    "pisi": "network/plugin/flashplugin",
+    "pkgsrc": "flashplayer",
+    "scoop": "flashplayer-sa-debug",
+    "winget": "com.adobe.FlashPlayer",
+    "zypper": "flash-player"
+  },
   "pkg-config": {
     "apk": "pkgconf",
     "brew": "pkg-config",
@@ -403,8 +2012,15 @@
   },
   "prometheus-alertmanager": {
     "apk": "alertmanager",
+    "choco": "alertmanager",
     "dnf": "golang-github-prometheus-alertmanager",
+    "emerge": "app-metrics/alertmanager",
+    "freebsd": "alertmanager",
+    "macports": "alertmanager",
+    "openbsd": "alertmanager",
     "pacman": "alertmanager",
+    "pkgsrc": "alertmanager",
+    "urpmi": "golang-github-prometheus-alertmanager",
     "xbps": "alertmanager",
     "zypper": "golang-github-prometheus-alertmanager"
   },
@@ -461,17 +2077,57 @@
     "zypper": "python3-base"
   },
   "rust-alacritty": {
+    "aerynos": "alacritty",
+    "alt": "alacritty",
+    "aosc": "alacritty",
     "apk": "alacritty",
+    "brew": "alacritty",
+    "chimera": "alacritty",
+    "choco": "alacritty",
+    "chromebrew": "alacritty",
+    "crates_io": "alacritty",
+    "emerge": "gui-terms/alacritty",
+    "eopkg": "alacritty",
+    "exherbo": "x11-apps/alacritty",
+    "freebsd": "alacritty",
+    "macports": "alacritty",
+    "msys2": "mingw-w64-clang-x86_64-alacritty",
+    "openbsd": "alacritty",
     "pacman": "alacritty",
+    "pacstall": "alacritty",
+    "pkg": "alacritty",
+    "pkgsrc": "alacritty",
+    "pld": "alacritty",
+    "prt-get": "alacritty",
+    "ravenports": "alacritty",
+    "sbopkg": "system/alacritty",
+    "scoop": "alacritty",
+    "t2": "alacritty",
+    "urpmi": "alacritty",
     "xbps": "alacritty",
     "zypper": "alacritty"
   },
+  "rust-threecpio": {
+    "crates_io": "threecpio",
+    "pacman": "3cpio"
+  },
   "tapecalc": {
+    "freebsd": "add",
+    "macports": "add",
+    "sbopkg": "office/tapecalc",
     "zypper": "add"
   },
   "zeroinstall-injector": {
+    "alt": "ocaml-0install-solver",
     "brew": "zero-install",
+    "choco": "0install.portable",
     "dnf": "0install",
+    "emerge": "dev-ml/0install",
+    "gobolinux": "Zero-Install",
+    "opam": "0install",
+    "slitaz": "0install",
+    "t2": "0install",
+    "urpmi": "0install",
     "xbps": "zeroinstall",
     "zypper": "ocaml-0install-solver"
   },
