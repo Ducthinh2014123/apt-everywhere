@@ -26,27 +26,49 @@ jobs:
         include:
           - os: ubuntu-latest
             target: linux-x86_64
+            rust_target: ""
             bin: apt-everywhere
           - os: ubuntu-24.04-arm
             target: linux-arm64
+            rust_target: ""
             bin: apt-everywhere
-          - os: macos-14
+          - os: macos-15
             target: macos-arm64
+            rust_target: aarch64-apple-darwin
+            bin: apt-everywhere
+          - os: macos-15
+            target: macos-x86_64
+            rust_target: x86_64-apple-darwin
             bin: apt-everywhere
           - os: windows-latest
             target: windows-x86_64
+            rust_target: ""
             bin: apt-everywhere.exe
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.rust_target }}
       - name: Build release binary
-        run: cargo build --release
+        shell: bash
+        run: |
+          if [[ -n "${{ matrix.rust_target }}" ]]; then
+            cargo build --release --target "${{ matrix.rust_target }}"
+          else
+            cargo build --release
+          fi
       - name: Package binary
         shell: bash
         run: |
           mkdir -p dist
-          cp "target/release/${{ matrix.bin }}" "dist/apt-everywhere-${{ matrix.target }}$([[ "${{ matrix.bin }}" == *.exe ]] && echo .exe || true)"
+          if [[ -n "${{ matrix.rust_target }}" ]]; then
+            SRC="target/${{ matrix.rust_target }}/release/${{ matrix.bin }}"
+          else
+            SRC="target/release/${{ matrix.bin }}"
+          fi
+          OUT="dist/apt-everywhere-${{ matrix.target }}$([[ "${{ matrix.bin }}" == *.exe ]] && echo .exe || true)"
+          cp "$SRC" "$OUT"
       - uses: actions/upload-artifact@v4
         with:
           name: apt-everywhere-${{ matrix.target }}
