@@ -34,11 +34,11 @@ jobs:
             target: linux-arm64
             rust_target: ""
             bin: apt-everywhere
-          - os: macos-15
+          - os: macos-latest
             target: macos-arm64
             rust_target: aarch64-apple-darwin
             bin: apt-everywhere
-          - os: macos-15
+          - os: macos-latest
             target: macos-x86_64
             rust_target: x86_64-apple-darwin
             bin: apt-everywhere
