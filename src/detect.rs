@@ -96,18 +96,19 @@ pub fn binary_exists(bin: &str) -> bool {
     let path_var = env::var_os("PATH").unwrap_or_default();
     env::split_paths(&path_var).any(|dir| {
         let candidate = dir.join(bin);
-        if candidate.is_file() {
-            return true;
-        }
         #[cfg(windows)]
         {
-            for ext in ["exe", "cmd", "bat"] {
-                if dir.join(format!("{bin}.{ext}")).is_file() {
-                    return true;
-                }
+            if candidate.is_file() {
+                return true;
             }
+            ["exe", "cmd", "bat"]
+                .iter()
+                .any(|ext| dir.join(format!("{bin}.{ext}")).is_file())
         }
-        false
+        #[cfg(not(windows))]
+        {
+            candidate.is_file()
+        }
     })
 }
 
