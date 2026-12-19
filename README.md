@@ -44,6 +44,27 @@ Yes, `apt-everywhere moo` works.
 python3 scripts/sync_repology.py --pages 10
 ```
 
+## Installation
+
+### openSUSE (Tumbleweed)
+
+Install via [opi](https://github.com/openSUSE/opi):
+
+```bash
+opi apt-everywhere
+```
+
+Or add the [OBS repository](https://build.opensuse.org/package/show/home:Ducthinh2014123/apt-everywhere) directly:
+
+```bash
+sudo zypper ar -f https://download.opensuse.org/repositories/home:/Ducthinh2014123/openSUSE_Tumbleweed/home:Ducthinh2014123.repo
+sudo zypper refresh && sudo zypper install apt-everywhere
+```
+
+### Prebuilt Binaries
+
+Download prebuilt binaries for Linux (`x86_64`, `arm64`), macOS (`arm64`, `x86_64`), and Windows (`x86_64`) from [GitHub Releases](https://github.com/Ducthinh2014123/apt-everywhere/releases).
+
 ## Build and Usage
 
 ```bash
