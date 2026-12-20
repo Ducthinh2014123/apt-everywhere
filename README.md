@@ -46,6 +46,14 @@ python3 scripts/sync_repology.py --pages 10
 
 ## Installation
 
+### Cargo (crates.io)
+
+```bash
+cargo install apt-everywhere
+```
+
+Available on [crates.io](https://crates.io/crates/apt-everywhere).
+
 ### openSUSE (Tumbleweed)
 
 Install via [opi](https://github.com/openSUSE/opi):
