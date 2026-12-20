@@ -11,11 +11,12 @@ permissions:
 jobs:
   sync-mappings:
     runs-on: ubuntu-latest
+    timeout-minutes: 358
     steps:
       - uses: actions/checkout@v4
 
-      - name: Sync all remaining Repology mappings (resumable A-Z, skips scanned pages)
-        run: python3 scripts/sync_repology.py --pages 0 --max-minutes 300 --cursor-file .repology-cursor --output mappings.json
+      - name: Sync all remaining Repology mappings (stops gracefully at 5h45m)
+        run: python3 scripts/sync_repology.py --pages 0 --max-minutes 345 --cursor-file .repology-cursor --output mappings.json
 
       - name: Commit updated mappings.json without triggering release
         run: |
@@ -27,4 +28,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add mappings.json .repology-cursor
           git commit -m "chore(mappings): weekly Repology sync [skip ci]"
+          git pull --rebase origin main || true
           git push origin main
