@@ -69,6 +69,15 @@ sudo zypper ar -f https://download.opensuse.org/repositories/home:/Ducthinh20141
 sudo zypper refresh && sudo zypper install apt-everywhere
 ```
 
+### Fedora / RHEL / AlmaLinux / CentOS Stream (Copr)
+
+```bash
+sudo dnf copr enable ducthinh2005/apt-everywhere
+sudo dnf install apt-everywhere
+```
+
+Available on [Fedora Copr](https://copr.fedorainfracloud.org/coprs/ducthinh2005/apt-everywhere/).
+
 ### Prebuilt Binaries
 
 Download prebuilt binaries for Linux (`x86_64`, `arm64`), macOS (`arm64`, `x86_64`), and Windows (`x86_64`) from [GitHub Releases](https://github.com/Ducthinh2014123/apt-everywhere/releases).
