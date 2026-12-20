@@ -78,6 +78,15 @@ sudo dnf install apt-everywhere
 
 Available on [Fedora Copr](https://copr.fedorainfracloud.org/coprs/ducthinh2005/apt-everywhere/).
 
+### Ubuntu (PPA)
+
+```bash
+sudo add-apt-repository ppa:ducthinh2005/apt-everywhere
+sudo apt update && sudo apt install apt-everywhere
+```
+
+Available on [Launchpad PPA](https://launchpad.net/~ducthinh2005/+archive/ubuntu/apt-everywhere) (`22.04`, `24.04`, `26.04`).
+
 ### Prebuilt Binaries
 
 Download prebuilt binaries for Linux (`x86_64`, `arm64`), macOS (`arm64`, `x86_64`), and Windows (`x86_64`) from [GitHub Releases](https://github.com/Ducthinh2014123/apt-everywhere/releases).
