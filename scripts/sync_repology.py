@@ -10,6 +10,7 @@ import argparse
 import json
 import os
 import time
+import urllib.parse
 import urllib.request
 
 DEBIAN_PREFIXES = (
@@ -162,7 +163,8 @@ def map_repo_to_backend(repo: str) -> str | None:
 
 
 def fetch_projects(start_from: str, limit: int, retries: int = 5) -> dict:
-    url = f"https://repology.org/api/v1/projects/{start_from}?limit={limit}"
+    encoded = urllib.parse.quote(start_from.lstrip("\ufeff"), safe="/:")
+    url = f"https://repology.org/api/v1/projects/{encoded}?limit={limit}"
     req = urllib.request.Request(
         url,
         headers={
@@ -258,8 +260,8 @@ def main() -> None:
 
     cursor = ""
     if args.cursor_file and os.path.exists(args.cursor_file):
-        with open(args.cursor_file, "r", encoding="utf-8") as cf:
-            cursor = cf.read().strip()
+        with open(args.cursor_file, "r", encoding="utf-8-sig") as cf:
+            cursor = cf.read().strip().lstrip("\ufeff")
 
     start_ts = time.monotonic()
     page = 0
