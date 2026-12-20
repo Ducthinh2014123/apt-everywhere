@@ -87,6 +87,16 @@ sudo apt update && sudo apt install apt-everywhere
 
 Available on [Launchpad PPA](https://launchpad.net/~ducthinh2005/+archive/ubuntu/apt-everywhere) (`22.04`, `24.04`, `26.04`).
 
+### Nix / NixOS (Flake)
+
+```bash
+# Run without installing
+nix run github:Ducthinh2014123/apt-everywhere -- moo
+
+# Install into your profile
+nix profile install github:Ducthinh2014123/apt-everywhere
+```
+
 ### Prebuilt Binaries
 
 Download prebuilt binaries for Linux (`x86_64`, `arm64`), macOS (`arm64`, `x86_64`), and Windows (`x86_64`) from [GitHub Releases](https://github.com/Ducthinh2014123/apt-everywhere/releases).
