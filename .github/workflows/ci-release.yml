@@ -7,6 +7,7 @@ on:
       - "mappings.json"
       - ".repology-cursor"
       - "README.md"
+      - "docs/**"
       - ".github/workflows/weekly-repology-sync.yml"
   pull_request:
     branches: [main]

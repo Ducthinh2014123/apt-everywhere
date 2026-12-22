@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>apt-everywhere — Use apt commands everywhere</title>
+  <meta name="description" content="A lightweight Rust CLI wrapper that translates standard apt commands and 32,539 Debian/Ubuntu package names to native package managers across Linux, macOS, Windows, and Termux.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #0f0f10;
+      --bg: #141415;
+      --surface: #19191b;
+      --raised: #232325;
+      --hairline: rgba(237, 237, 237, 0.08);
+      --hairline-strong: rgba(237, 237, 237, 0.14);
+      --text: #ededed;
+      --text-secondary: #a1a1a6;
+      --text-muted: #85858b;
+      --accent: #4cc38a;
+      --accent-dim: rgba(76, 195, 138, 0.12);
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 60px;
+      background: rgba(20, 20, 21, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--raised);
+      border: 1px solid var(--hairline-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a {
+      transition: color 150ms var(--ease);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-link-quiet {
+      font-size: 14px;
+      color: var(--text-secondary);
+      transition: color 150ms var(--ease);
+    }
+
+    .nav-link-quiet:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease), transform 120ms var(--ease);
+    }
+
+    .btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn-sm {
+      height: 34px;
+      padding: 0 14px;
+    }
+
+    .btn-lg {
+      height: 44px;
+      padding: 0 18px;
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: var(--bg);
+    }
+
+    .btn-primary:hover {
+      background: #ffffff;
+    }
+
+    .btn-secondary {
+      background: var(--raised);
+      color: var(--text);
+      border: 1px solid var(--hairline-strong);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .btn-secondary:hover {
+      background: #2a2a2d;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 80px 0 88px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: 56px;
+      line-height: 1.04;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-sub {
+      margin: 0 0 28px;
+      font-size: 18px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      max-width: 34rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-value {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Interactive Terminal Workbench */
+    .terminal-window {
+      background: var(--bg-deep);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .terminal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .terminal-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--raised);
+      border: 1px solid var(--hairline-strong);
+    }
+
+    .terminal-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+      background: var(--bg-deep);
+      border: 1px solid var(--hairline);
+      transition: color 150ms var(--ease), border-color 150ms var(--ease), background-color 150ms var(--ease);
+    }
+
+    .toggle-btn[aria-pressed="true"] {
+      color: var(--accent);
+      border-color: rgba(76, 195, 138, 0.35);
+      background: var(--accent-dim);
+    }
+
+    .terminal-controls {
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+      transition: background-color 150ms var(--ease), color 150ms var(--ease);
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      background: rgba(237, 237, 237, 0.04);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--raised);
+      color: var(--text);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .terminal-body {
+      padding: 20px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.65;
+      min-height: 236px;
+      overflow-x: auto;
+    }
+
+    .term-prompt {
+      color: var(--text-muted);
+      user-select: none;
+    }
+
+    .term-cmd {
+      color: var(--text);
+    }
+
+    .term-apt-line {
+      color: var(--text-secondary);
+    }
+
+    .term-sarcasm {
+      color: #d8b467;
+    }
+
+    .term-exec {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .term-cow {
+      color: var(--text);
+      white-space: pre;
+      margin: 8px 0 0;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    /* Sections */
+    .section {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: 32px;
+      line-height: 1.15;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      margin: 0;
+      font-size: 15px;
+      color: var(--text-secondary);
+      max-width: 40rem;
+    }
+
+    /* 3-Tier Cards */
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .card-body {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .code-inline {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--raised);
+      border: 1px solid var(--hairline);
+      color: var(--text);
+    }
+
+    /* Command Translation Table */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13.5px;
+    }
+
+    th {
+      padding: 12px 16px;
+      font-weight: 500;
+      font-size: 12px;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--hairline);
+      background: var(--bg-deep);
+    }
+
+    td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--hairline);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    td.col-apt {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* Backends Strip */
+    .backend-groups {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .backend-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .keycap {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 4px;
+      background: var(--bg-deep);
+      border: 1px solid var(--hairline);
+      color: var(--text-secondary);
+    }
+
+    /* Installation Box */
+    .install-panel {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .install-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 12px 16px;
+      background: var(--bg-deep);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .install-content {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .code-block {
+      position: relative;
+      background: var(--bg-deep);
+      border: 1px solid var(--hairline);
+      border-radius: 8px;
+      padding: 16px 88px 16px 16px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text);
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 6px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--raised);
+      border: 1px solid var(--hairline);
+      transition: color 150ms var(--ease), border-color 150ms var(--ease);
+    }
+
+    .copy-btn:hover {
+      color: var(--text);
+      border-color: var(--hairline-strong);
+    }
+
+    .install-note {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .install-note a {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--hairline-strong);
+    }
+
+    /* Footer */
+    .footer {
+      padding: 40px 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 960px) {
+      .hero {
+        padding: 48px 0 64px;
+      }
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      h1 {
+        font-size: 40px;
+      }
+      .tier-grid,
+      .backend-groups {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark" aria-hidden="true">$</span>
+        <span>apt-everywhere</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#commands">Commands</a>
+        <a href="#mapping">Mapping</a>
+        <a href="#backends">Backends</a>
+        <a href="#install">Install</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-link-quiet" href="https://github.com/Ducthinh2014123/apt-everywhere" target="_blank" rel="noreferrer">GitHub</a>
+        <a class="btn btn-sm btn-primary" href="#install">Install</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-meta">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>v0.2.0 · Rust CLI · MIT</span>
+          </div>
+          <h1>Use apt commands everywhere</h1>
+          <p class="hero-sub">
+            A lightweight Rust wrapper that translates standard apt commands and Debian/Ubuntu package names into native package managers across Linux, macOS, Windows, and Termux.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-lg btn-primary" href="#install">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+              <span>Install v0.2.0</span>
+            </a>
+            <a class="btn btn-lg btn-secondary" href="https://github.com/Ducthinh2014123/apt-everywhere" target="_blank" rel="noreferrer">
+              <span>View source</span>
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-value">32,539</span>
+              <span class="stat-label">Mapped packages</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">40+</span>
+              <span class="stat-label">Supported backends</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">3 tiers</span>
+              <span class="stat-label">Offline + Repology + heuristics</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="terminal-window" aria-label="Interactive command translator">
+          <div class="terminal-bar">
+            <div class="terminal-dots" aria-hidden="true">
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+            </div>
+            <span class="terminal-title" id="term-os-label">openSUSE Tumbleweed · zypper</span>
+            <button type="button" class="toggle-btn" id="sarcasm-toggle" aria-pressed="true">--sarcasm</button>
+          </div>
+          <div class="terminal-controls">
+            <div class="tab-row" role="tablist" aria-label="Target backend" id="backend-tabs">
+              <button type="button" class="tab-btn" role="tab" aria-selected="true" data-backend="zypper">zypper</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-backend="pacman">pacman</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-backend="dnf">dnf</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-backend="apk">apk</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-backend="brew">brew</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-backend="winget">winget</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-backend="apt">apt (Debian/Deepin)</button>
+            </div>
+            <div class="tab-row" role="tablist" aria-label="apt command" id="cmd-tabs">
+              <button type="button" class="tab-btn" role="tab" aria-selected="true" data-cmd="install">install build-essential gpiod</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cmd="upgrade">upgrade</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cmd="list">list --installed</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cmd="clean">clean</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cmd="moo">moo</button>
+            </div>
+          </div>
+          <div class="terminal-body" id="terminal-output" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="mapping">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Three-tier package resolution</h2>
+            <p class="section-sub">
+              Debian package names differ across distributions. Every install, remove, purge, and show command resolves names in three deterministic layers.
+            </p>
+          </div>
+        </div>
+        <div class="tier-grid">
+          <article class="card">
+            <span class="card-kicker">Tier 01 · Embedded</span>
+            <h3 class="card-title">32,539 static mappings</h3>
+            <p class="card-body">
+              <span class="code-inline">mappings.json</span> is embedded directly in the binary. Common stacks like <span class="code-inline">build-essential</span>, <span class="code-inline">libssl-dev</span>, and <span class="code-inline">gpiod</span> work offline immediately.
+            </p>
+          </article>
+          <article class="card">
+            <span class="card-kicker">Tier 02 · Repology sync</span>
+            <h3 class="card-title">Auto-updated remote cache</h3>
+            <p class="card-body">
+              Running <span class="code-inline">apt update</span> or <span class="code-inline">apt-everywhere sync</span> pulls fresh cross-distro mappings into <span class="code-inline">~/.config/apt-everywhere</span>, refreshing automatically every 7 days.
+            </p>
+          </article>
+          <article class="card">
+            <span class="card-kicker">Tier 03 · Heuristics</span>
+            <h3 class="card-title">Suffix and prefix rules</h3>
+            <p class="card-body">
+              Unlisted libraries fall back cleanly: <span class="code-inline">python3-*</span> becomes <span class="code-inline">python-*</span> on Arch or <span class="code-inline">py3-*</span> on Alpine, and <span class="code-inline">*-dev</span> maps to <span class="code-inline">*-devel</span> on RPM and openSUSE.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="commands">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Command translation</h2>
+            <p class="section-sub">
+              Standard apt verbs map to native flags, including <span class="code-inline">zypper dup</span> on openSUSE Tumbleweed and direct <span class="code-inline">/usr/bin/apt</span> passthrough on Debian, Ubuntu, and Deepin.
+            </p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>apt-everywhere</th>
+                <th>openSUSE (zypper)</th>
+                <th>Arch (pacman)</th>
+                <th>Fedora (dnf)</th>
+                <th>macOS (brew)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-apt">apt update</td>
+                <td>sudo zypper refresh</td>
+                <td>sudo pacman -Sy</td>
+                <td>dnf check-update</td>
+                <td>brew update</td>
+              </tr>
+              <tr>
+                <td class="col-apt">apt upgrade</td>
+                <td>sudo zypper dup</td>
+                <td>sudo pacman -Syu</td>
+                <td>sudo dnf upgrade</td>
+                <td>brew upgrade</td>
+              </tr>
+              <tr>
+                <td class="col-apt">apt full-upgrade</td>
+                <td>sudo zypper dup</td>
+                <td>sudo pacman -Syu</td>
+                <td>sudo dnf upgrade</td>
+                <td>brew upgrade</td>
+              </tr>
+              <tr>
+                <td class="col-apt">apt install &lt;pkg&gt;</td>
+                <td>sudo zypper in &lt;pkg&gt;</td>
+                <td>sudo pacman -S &lt;pkg&gt;</td>
+                <td>sudo dnf install &lt;pkg&gt;</td>
+                <td>brew install &lt;pkg&gt;</td>
+              </tr>
+              <tr>
+                <td class="col-apt">apt remove &lt;pkg&gt;</td>
+                <td>sudo zypper rm &lt;pkg&gt;</td>
+                <td>sudo pacman -R &lt;pkg&gt;</td>
+                <td>sudo dnf remove &lt;pkg&gt;</td>
+                <td>brew uninstall &lt;pkg&gt;</td>
+              </tr>
+              <tr>
+                <td class="col-apt">apt purge &lt;pkg&gt;</td>
+                <td>sudo zypper rm --clean-deps</td>
+                <td>sudo pacman -Rns &lt;pkg&gt;</td>
+                <td>sudo dnf remove &lt;pkg&gt;</td>
+                <td>brew uninstall --zap</td>
+              </tr>
+              <tr>
+                <td class="col-apt">apt list --installed</td>
+                <td>zypper se -i</td>
+                <td>pacman -Q</td>
+                <td>dnf list --installed</td>
+                <td>brew list</td>
+              </tr>
+              <tr>
+                <td class="col-apt">apt clean</td>
+                <td>sudo zypper clean</td>
+                <td>sudo pacman -Sc</td>
+                <td>sudo dnf clean all</td>
+                <td>brew cleanup</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="backends">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Supported package managers</h2>
+            <p class="section-sub">
+              Auto-detected via <span class="code-inline">/etc/os-release</span> and binary lookup, or overridden explicitly with <span class="code-inline">--backend &lt;name&gt;</span>.
+            </p>
+          </div>
+        </div>
+        <div class="backend-groups">
+          <div class="card">
+            <span class="card-kicker">Linux native &amp; immutable</span>
+            <div class="backend-list">
+              <span class="keycap">apt</span>
+              <span class="keycap">nala</span>
+              <span class="keycap">aptitude</span>
+              <span class="keycap">dpkg</span>
+              <span class="keycap">zypper</span>
+              <span class="keycap">transactional-update</span>
+              <span class="keycap">pacman</span>
+              <span class="keycap">yay</span>
+              <span class="keycap">paru</span>
+              <span class="keycap">pikaur</span>
+              <span class="keycap">trizen</span>
+              <span class="keycap">pamac</span>
+              <span class="keycap">dnf</span>
+              <span class="keycap">dnf5</span>
+              <span class="keycap">yum</span>
+              <span class="keycap">microdnf</span>
+              <span class="keycap">rpm</span>
+              <span class="keycap">rpm-ostree</span>
+              <span class="keycap">apk</span>
+              <span class="keycap">xbps</span>
+              <span class="keycap">nix-env</span>
+              <span class="keycap">nix</span>
+              <span class="keycap">emerge</span>
+              <span class="keycap">eopkg</span>
+              <span class="keycap">slackpkg</span>
+              <span class="keycap">sbopkg</span>
+              <span class="keycap">slapt-get</span>
+              <span class="keycap">swupd</span>
+              <span class="keycap">guix</span>
+              <span class="keycap">prt-get</span>
+              <span class="keycap">kiss</span>
+              <span class="keycap">urpmi</span>
+              <span class="keycap">pkcon</span>
+              <span class="keycap">apx</span>
+            </div>
+          </div>
+          <div class="card">
+            <span class="card-kicker">Universal, macOS, Windows &amp; Android</span>
+            <div class="backend-list">
+              <span class="keycap">flatpak</span>
+              <span class="keycap">snap</span>
+              <span class="keycap">brew</span>
+              <span class="keycap">pkgx</span>
+              <span class="keycap">mise</span>
+              <span class="keycap">winget</span>
+              <span class="keycap">choco</span>
+              <span class="keycap">scoop</span>
+              <span class="keycap">pkg (Termux)</span>
+            </div>
+            <p class="card-body" style="margin-top: 8px;">
+              On Debian, Ubuntu, and Deepin, setting <span class="code-inline">alias apt='apt-everywhere'</span> invokes <span class="code-inline">/usr/bin/apt</span> directly so it never recurses.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="install">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Install</h2>
+            <p class="section-sub">
+              Choose the repository for your platform or install directly with Cargo.
+            </p>
+          </div>
+        </div>
+        <div class="install-panel">
+          <div class="install-tabs" role="tablist" aria-label="Installation method" id="install-tabs">
+            <button type="button" class="tab-btn" role="tab" aria-selected="true" data-install="cargo">Cargo (crates.io)</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-install="opensuse">openSUSE Tumbleweed</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-install="fedora">Fedora / RHEL (Copr)</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-install="ubuntu">Ubuntu (PPA)</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-install="nix">Nix / NixOS</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-install="alias">Shell alias</button>
+          </div>
+          <div class="install-content">
+            <div class="code-block">
+              <code id="install-code">cargo install apt-everywhere</code>
+              <button type="button" class="copy-btn" id="copy-install">Copy</button>
+            </div>
+            <p class="install-note" id="install-note"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>apt-everywhere · MIT License</span>
+      <div class="footer-links">
+        <a href="https://github.com/Ducthinh2014123/apt-everywhere" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://crates.io/crates/apt-everywhere" target="_blank" rel="noreferrer">crates.io</a>
+        <a href="https://build.opensuse.org/package/show/home:Ducthinh2014123/apt-everywhere" target="_blank" rel="noreferrer">openSUSE OBS</a>
+        <a href="https://copr.fedorainfracloud.org/coprs/ducthinh2005/apt-everywhere/" target="_blank" rel="noreferrer">Fedora Copr</a>
+        <a href="https://launchpad.net/~ducthinh2005/+archive/ubuntu/apt-everywhere" target="_blank" rel="noreferrer">Ubuntu PPA</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const BACKENDS = {
+      zypper: {
+        label: "openSUSE Tumbleweed · zypper",
+        sarcasm: "Sneaking 'zypper' behind your back on openSUSE Tumbleweed — we won't tell Debian.",
+        cmds: {
+          install: "sudo zypper in gcc gcc-c++ make libgpiod-utils",
+          upgrade: "sudo zypper dup",
+          list: "zypper se -i",
+          clean: "sudo zypper clean"
+        }
+      },
+      pacman: {
+        label: "Arch Linux · pacman",
+        sarcasm: "BTW, you use Arch ('pacman'), yet here you are typing 'apt'.",
+        cmds: {
+          install: "sudo pacman -S base-devel libgpiod",
+          upgrade: "sudo pacman -Syu",
+          list: "pacman -Q",
+          clean: "sudo pacman -Sc"
+        }
+      },
+      dnf: {
+        label: "Fedora Linux · dnf",
+        sarcasm: "Translating 'apt' into 'dnf' on Fedora Linux. Fedora forgives you.",
+        cmds: {
+          install: "sudo dnf install @development-tools libgpiod-utils",
+          upgrade: "sudo dnf upgrade",
+          list: "dnf list --installed",
+          clean: "sudo dnf clean all"
+        }
+      },
+      apk: {
+        label: "Alpine Linux · apk",
+        sarcasm: "Secretly invoking 'apk' on Alpine Linux so your muscle memory can rest.",
+        cmds: {
+          install: "sudo apk add build-base libgpiod",
+          upgrade: "sudo apk upgrade",
+          list: "apk info",
+          clean: "sudo apk cache clean"
+        }
+      },
+      brew: {
+        label: "macOS · brew",
+        sarcasm: "Pretending macOS is Debian. Calling Homebrew instead.",
+        cmds: {
+          install: "brew install gcc libgpiod",
+          upgrade: "brew upgrade",
+          list: "brew list",
+          clean: "brew cleanup"
+        }
+      },
+      winget: {
+        label: "Windows · winget",
+        sarcasm: "Running 'apt' on Windows via 'winget'. Somewhere, a penguin is confused.",
+        cmds: {
+          install: "winget install --id Microsoft.VisualStudio.2022.BuildTools",
+          upgrade: "winget upgrade --all",
+          list: "winget list",
+          clean: "Error: winget does not support 'clean'"
+        }
+      },
+      apt: {
+        label: "Deepin 25 / Debian · /usr/bin/apt",
+        sarcasm: "You are literally on Deepin 25; running /usr/bin/apt directly.",
+        cmds: {
+          install: "sudo /usr/bin/apt install build-essential gpiod",
+          upgrade: "sudo /usr/bin/apt upgrade",
+          list: "/usr/bin/apt list --installed",
+          clean: "sudo /usr/bin/apt clean"
+        }
+      }
+    };
+
+    const CMD_INPUT = {
+      install: "apt install build-essential gpiod",
+      upgrade: "apt upgrade",
+      list: "apt list --installed",
+      clean: "apt clean",
+      moo: "apt moo"
+    };
+
+    const INSTALLS = {
+      cargo: {
+        code: "cargo install apt-everywhere",
+        note: 'Published on <a href="https://crates.io/crates/apt-everywhere" target="_blank" rel="noreferrer">crates.io</a>.'
+      },
+      opensuse: {
+        code: "opi apt-everywhere\n\n# Or add the OBS repository directly:\nsudo zypper ar -f https://download.opensuse.org/repositories/home:/Ducthinh2014123/openSUSE_Tumbleweed/home:Ducthinh2014123.repo\nsudo zypper refresh && sudo zypper install apt-everywhere",
+        note: 'Built from vendored Rust sources on <a href="https://build.opensuse.org/package/show/home:Ducthinh2014123/apt-everywhere" target="_blank" rel="noreferrer">openSUSE Build Service</a>.'
+      },
+      fedora: {
+        code: "sudo dnf copr enable ducthinh2005/apt-everywhere\nsudo dnf install apt-everywhere",
+        note: 'Available for Fedora 43–45, Rawhide, AlmaLinux 9, CentOS Stream 9, and EPEL 10 via <a href="https://copr.fedorainfracloud.org/coprs/ducthinh2005/apt-everywhere/" target="_blank" rel="noreferrer">Fedora Copr</a>.'
+      },
+      ubuntu: {
+        code: "sudo add-apt-repository ppa:ducthinh2005/apt-everywhere\nsudo apt update && sudo apt install apt-everywhere",
+        note: 'Available for Ubuntu 22.04, 24.04, and 26.04 on <a href="https://launchpad.net/~ducthinh2005/+archive/ubuntu/apt-everywhere" target="_blank" rel="noreferrer">Launchpad PPA</a>.'
+      },
+      nix: {
+        code: "nix run github:Ducthinh2014123/apt-everywhere -- moo\n\n# Or install into your Nix profile:\nnix profile install github:Ducthinh2014123/apt-everywhere",
+        note: "Requires Nix with flakes enabled."
+      },
+      alias: {
+        code: "alias apt='apt-everywhere'",
+        note: "Add to ~/.bashrc or ~/.zshrc. Safe on Debian, Ubuntu, and Deepin because apt-everywhere executes /usr/bin/apt directly."
+      }
+    };
+
+    let currentBackend = "zypper";
+    let currentCmd = "install";
+    let sarcasmOn = true;
+
+    const termOutput = document.getElementById("terminal-output");
+    const termLabel = document.getElementById("term-os-label");
+    const sarcasmBtn = document.getElementById("sarcasm-toggle");
+
+    function esc(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function renderTerminal() {
+      const info = BACKENDS[currentBackend];
+      termLabel.textContent = info.label;
+      const flags = sarcasmOn ? " --sarcasm" : "";
+      const cmdLine = CMD_INPUT[currentCmd].replace("apt ", "apt" + flags + " ");
+
+      let html = `<div><span class="term-prompt">$ </span><span class="term-cmd">${esc(cmdLine)}</span></div>`;
+
+      if (currentCmd === "moo") {
+        html += `<pre class="term-cow">                 (__)
+                 (oo)
+           /------\\/
+          / |    ||
+         *  /\\---/\\
+            ~~   ~~
+..."Have you mooed today?"...</pre>`;
+        if (sarcasmOn && currentBackend !== "apt") {
+          html += `<div class="term-sarcasm" style="margin-top:8px;">[apt-everywhere] Super Cow Powers ported to ${esc(info.label)}.</div>`;
+        }
+        termOutput.innerHTML = html;
+        return;
+      }
+
+      if (currentBackend !== "apt") {
+        html += `<div class="term-apt-line">Reading package lists... Done</div>`;
+        html += `<div class="term-apt-line">Building dependency tree... Done</div>`;
+        html += `<div class="term-apt-line">Reading state information... Done</div>`;
+      }
+
+      if (sarcasmOn) {
+        html += `<div class="term-sarcasm">[apt-everywhere] ${esc(info.sarcasm)}</div>`;
+      }
+
+      const translated = info.cmds[currentCmd];
+      html += `<div class="term-exec">[apt-everywhere] -&gt; executing: ${esc(translated)}</div>`;
+      termOutput.innerHTML = html;
+    }
+
+    document.getElementById("backend-tabs").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-backend]");
+      if (!btn) return;
+      currentBackend = btn.dataset.backend;
+      document.querySelectorAll("#backend-tabs .tab-btn").forEach((b) => {
+        b.setAttribute("aria-selected", b === btn ? "true" : "false");
+      });
+      renderTerminal();
+    });
+
+    document.getElementById("cmd-tabs").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-cmd]");
+      if (!btn) return;
+      currentCmd = btn.dataset.cmd;
+      document.querySelectorAll("#cmd-tabs .tab-btn").forEach((b) => {
+        b.setAttribute("aria-selected", b === btn ? "true" : "false");
+      });
+      renderTerminal();
+    });
+
+    sarcasmBtn.addEventListener("click", () => {
+      sarcasmOn = !sarcasmOn;
+      sarcasmBtn.setAttribute("aria-pressed", sarcasmOn ? "true" : "false");
+      renderTerminal();
+    });
+
+    const installCode = document.getElementById("install-code");
+    const installNote = document.getElementById("install-note");
+    const copyBtn = document.getElementById("copy-install");
+
+    function renderInstall(key) {
+      const item = INSTALLS[key];
+      installCode.textContent = item.code;
+      installNote.innerHTML = item.note;
+      copyBtn.textContent = "Copy";
+    }
+
+    document.getElementById("install-tabs").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-install]");
+      if (!btn) return;
+      document.querySelectorAll("#install-tabs .tab-btn").forEach((b) => {
+        b.setAttribute("aria-selected", b === btn ? "true" : "false");
+      });
+      renderInstall(btn.dataset.install);
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(installCode.textContent);
+        copyBtn.textContent = "Copied";
+        setTimeout(() => { copyBtn.textContent = "Copy"; }, 1500);
+      } catch (_) {}
+    });
+
+    renderTerminal();
+    renderInstall("cargo");
+  </script>
+</body>
+</html>
