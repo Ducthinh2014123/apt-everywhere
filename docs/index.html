@@ -852,6 +852,93 @@
       gap: 10px;
     }
 
+    .contribute-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .guidelines-panel {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .guidelines-head {
+      padding: 14px 20px;
+      background: var(--bg-deep);
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .guidelines-head h3 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .guidelines-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .guideline-item {
+      width: 100%;
+      text-align: left;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: background-color 150ms var(--ease);
+    }
+
+    .guideline-item:last-child {
+      border-bottom: 0;
+    }
+
+    .guideline-item:hover {
+      background: rgba(237, 237, 237, 0.03);
+    }
+
+    .guideline-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .guideline-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .guideline-tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--accent);
+    }
+
+    .guideline-desc {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .guideline-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
     /* Footer */
     .footer {
       padding: 40px 0;
@@ -889,7 +976,8 @@
         font-size: 40px;
       }
       .tier-grid,
-      .backend-groups {
+      .backend-groups,
+      .contribute-grid {
         grid-template-columns: 1fr;
       }
       .nav-links {
@@ -1220,70 +1308,121 @@
             </p>
           </div>
         </div>
-        <div class="composer-panel">
-          <div class="composer-bar">
-            <div class="tab-row" role="tablist" aria-label="Contribution type" id="composer-mode-tabs">
-              <button type="button" class="tab-btn" role="tab" aria-selected="true" data-mode="pr">Pull request</button>
-              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-mode="issue">Issue</button>
+        <div class="contribute-grid">
+          <div class="composer-panel">
+            <div class="composer-bar">
+              <div class="tab-row" role="tablist" aria-label="Contribution type" id="composer-mode-tabs">
+                <button type="button" class="tab-btn" role="tab" aria-selected="true" data-mode="pr">Pull request</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-mode="issue">Issue</button>
+              </div>
+              <div class="composer-ext">
+                <a href="https://github.com/Ducthinh2014123/apt-everywhere/issues" target="_blank" rel="noreferrer">Browse issues</a>
+                <a href="https://github.com/Ducthinh2014123/apt-everywhere/pulls" target="_blank" rel="noreferrer">View pull requests</a>
+              </div>
             </div>
-            <div class="composer-ext">
-              <a href="https://github.com/Ducthinh2014123/apt-everywhere/issues" target="_blank" rel="noreferrer">Browse issues</a>
-              <a href="https://github.com/Ducthinh2014123/apt-everywhere/pulls" target="_blank" rel="noreferrer">View pull requests</a>
-            </div>
-          </div>
-          <div class="composer-body">
-            <div class="field-group">
-              <label class="field-label" for="composer-title">
-                <span>Title</span>
-                <span class="field-hint" id="composer-branch-hint">base: main</span>
-              </label>
-              <input class="text-input" id="composer-title" type="text" placeholder="feat(mapping): add package mapping for ...">
-            </div>
-
-            <div class="field-group" id="pr-code-group">
-              <label class="field-label" for="composer-filepath">
-                <span>Target file &amp; code / patch</span>
-                <span class="field-hint" id="composer-filename-hint">No file uploaded</span>
-              </label>
-              <div class="field-row">
-                <input class="text-input is-mono" id="composer-filepath" type="text" value="mappings.json" placeholder="e.g. mappings.json or src/backend.rs">
-                <label class="file-upload-btn" for="composer-file-input">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-                  <span>Upload file</span>
+            <div class="composer-body">
+              <div class="field-group">
+                <label class="field-label" for="composer-title">
+                  <span>Title</span>
+                  <span class="field-hint" id="composer-branch-hint">base: main</span>
                 </label>
-                <input type="file" id="composer-file-input" hidden accept=".json,.rs,.py,.toml,.md,.txt,.patch,.diff,.nix,.spec">
+                <input class="text-input" id="composer-title" type="text" placeholder="feat(mapping): add package mapping for ...">
               </div>
-              <div class="editor-box">
-                <textarea class="editor-textarea is-code" id="composer-code" placeholder="Paste code, JSON mapping, or git diff here, or upload a file above..."></textarea>
-              </div>
-            </div>
 
-            <div class="field-group">
-              <span class="field-label">
-                <span>Description</span>
-                <span class="field-hint">Markdown supported</span>
-              </span>
-              <div class="editor-box">
-                <div class="editor-tabs">
-                  <div class="tab-row" role="tablist" aria-label="Editor view" id="editor-view-tabs">
-                    <button type="button" class="tab-btn" role="tab" aria-selected="true" data-view="write">Write</button>
-                    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-view="preview">Preview</button>
-                  </div>
-                  <span class="field-hint" id="composer-char-count">0 chars</span>
+              <div class="field-group" id="pr-code-group">
+                <label class="field-label" for="composer-filepath">
+                  <span>Target file &amp; code / patch</span>
+                  <span class="field-hint" id="composer-filename-hint">No file uploaded</span>
+                </label>
+                <div class="field-row">
+                  <input class="text-input is-mono" id="composer-filepath" type="text" value="mappings.json" placeholder="e.g. mappings.json or src/backend.rs">
+                  <label class="file-upload-btn" for="composer-file-input">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                    <span>Upload file</span>
+                  </label>
+                  <input type="file" id="composer-file-input" hidden accept=".json,.rs,.py,.toml,.md,.txt,.patch,.diff,.nix,.spec">
                 </div>
-                <textarea class="editor-textarea" id="composer-desc" placeholder="Describe what changed, which distro/backend you tested on, and why it is needed..."></textarea>
-                <div class="editor-preview" id="composer-preview" hidden></div>
+                <div class="editor-box">
+                  <textarea class="editor-textarea is-code" id="composer-code" placeholder="Paste code, JSON mapping, or git diff here, or upload a file above..."></textarea>
+                </div>
               </div>
-            </div>
 
-            <div class="composer-footer">
-              <span class="composer-status" id="composer-status">Ready to export or open on GitHub</span>
-              <div class="composer-actions">
-                <button type="button" class="btn btn-sm btn-secondary" id="composer-copy">Copy Markdown</button>
-                <button type="button" class="btn btn-sm btn-primary" id="composer-submit">Submit on GitHub</button>
+              <div class="field-group">
+                <span class="field-label">
+                  <span>Description</span>
+                  <span class="field-hint">Markdown supported</span>
+                </span>
+                <div class="editor-box">
+                  <div class="editor-tabs">
+                    <div class="tab-row" role="tablist" aria-label="Editor view" id="editor-view-tabs">
+                      <button type="button" class="tab-btn" role="tab" aria-selected="true" data-view="write">Write</button>
+                      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-view="preview">Preview</button>
+                    </div>
+                    <span class="field-hint" id="composer-char-count">0 chars</span>
+                  </div>
+                  <textarea class="editor-textarea" id="composer-desc" placeholder="Describe what changed, which distro/backend you tested on, and why it is needed..."></textarea>
+                  <div class="editor-preview" id="composer-preview" hidden></div>
+                </div>
+              </div>
+
+              <div class="composer-footer">
+                <span class="composer-status" id="composer-status">Ready to export or open on GitHub</span>
+                <div class="composer-actions">
+                  <button type="button" class="btn btn-sm btn-secondary" id="composer-copy">Copy Markdown</button>
+                  <button type="button" class="btn btn-sm btn-primary" id="composer-submit">Open PR on GitHub</button>
+                </div>
               </div>
             </div>
           </div>
+
+          <aside class="guidelines-panel" aria-label="Contribution guidelines">
+            <div class="guidelines-head">
+              <h3>Contribution guidelines</h3>
+              <span class="field-hint">Click to load template</span>
+            </div>
+            <div class="guidelines-list" id="guideline-templates">
+              <button type="button" class="guideline-item" data-template="mapping">
+                <div class="guideline-top">
+                  <span class="guideline-title">Mapping contribution</span>
+                  <span class="guideline-tag">PR</span>
+                </div>
+                <p class="guideline-desc">
+                  Add or fix cross-distro package names in <span class="code-inline">mappings.json</span> in append-only order, keyed by Debian/Ubuntu package name.
+                </p>
+                <span class="guideline-meta">File: mappings.json</span>
+              </button>
+              <button type="button" class="guideline-item" data-template="backend">
+                <div class="guideline-top">
+                  <span class="guideline-title">Backend support</span>
+                  <span class="guideline-tag">PR</span>
+                </div>
+                <p class="guideline-desc">
+                  Wire a new package manager into <span class="code-inline">BackendKind</span>, add command translation + unit tests, and pass <span class="code-inline">cargo clippy</span>.
+                </p>
+                <span class="guideline-meta">Files: src/detect.rs, src/backend.rs</span>
+              </button>
+              <button type="button" class="guideline-item" data-template="bug">
+                <div class="guideline-top">
+                  <span class="guideline-title">Bug report</span>
+                  <span class="guideline-tag">Issue</span>
+                </div>
+                <p class="guideline-desc">
+                  Include your OS (<span class="code-inline">/etc/os-release</span>), detected backend, exact <span class="code-inline">apt</span> command, and <span class="code-inline">--dry-run</span> output.
+                </p>
+                <span class="guideline-meta">Includes --dry-run reproduction</span>
+              </button>
+              <button type="button" class="guideline-item" data-template="feature">
+                <div class="guideline-top">
+                  <span class="guideline-title">Feature request</span>
+                  <span class="guideline-tag">Issue</span>
+                </div>
+                <p class="guideline-desc">
+                  Propose new <span class="code-inline">apt</span> subcommands, flags, or Tier 3 heuristic rules with concrete before/after examples.
+                </p>
+                <span class="guideline-meta">Subcommands, flags, or heuristics</span>
+              </button>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
@@ -1587,12 +1726,10 @@
       }
     }
 
-    document.getElementById("composer-mode-tabs").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-mode]");
-      if (!btn) return;
-      composerMode = btn.dataset.mode;
+    function setComposerMode(mode) {
+      composerMode = mode;
       document.querySelectorAll("#composer-mode-tabs .tab-btn").forEach((b) => {
-        b.setAttribute("aria-selected", b === btn ? "true" : "false");
+        b.setAttribute("aria-selected", b.dataset.mode === mode ? "true" : "false");
       });
       const isPr = composerMode === "pr";
       prCodeGroup.hidden = !isPr;
@@ -1601,6 +1738,57 @@
         ? "feat(mapping): add package mapping for ..."
         : "bug: untranslated package or flag on ...";
       composerSubmit.textContent = isPr ? "Open PR on GitHub" : "Submit issue on GitHub";
+      updatePreviewAndCount();
+    }
+
+    document.getElementById("composer-mode-tabs").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-mode]");
+      if (!btn) return;
+      setComposerMode(btn.dataset.mode);
+    });
+
+    const TEMPLATES = {
+      mapping: {
+        mode: "pr",
+        title: "feat(mapping): add package mapping for <pkg>",
+        filepath: "mappings.json",
+        code: '{\n  "example-deb-pkg": {\n    "pacman": "example-arch-pkg",\n    "dnf": "example-fedora-pkg",\n    "zypper": "example-suse-pkg"\n  }\n}',
+        desc: "### Summary\n- Add cross-distro mapping for `<pkg>`.\n\n### Verification\n- Tested with `apt-everywhere --dry-run install <pkg>`."
+      },
+      backend: {
+        mode: "pr",
+        title: "feat(backend): add support for <backend>",
+        filepath: "src/backend.rs",
+        code: "",
+        desc: "### Summary\n- Add `<backend>` to `BackendKind` in `src/detect.rs` and `translate()` in `src/backend.rs`.\n\n### Checklist\n- [ ] `cargo test` passes\n- [ ] `cargo clippy --all-targets -- -D warnings` passes"
+      },
+      bug: {
+        mode: "issue",
+        title: "bug: <short description>",
+        filepath: "",
+        code: "",
+        desc: "### Environment\n- OS (`/etc/os-release`): \n- Detected backend: \n- `apt-everywhere` version: `0.2.0`\n\n### Steps to reproduce\n```\napt-everywhere --dry-run ...\n```\n\n### Expected vs actual behavior\n"
+      },
+      feature: {
+        mode: "issue",
+        title: "feat: <short description>",
+        filepath: "",
+        code: "",
+        desc: "### Proposed command or rule\nDescribe the apt flag, subcommand, or heuristic rule.\n\n### Example\n- Input: `apt ...`\n- Expected native command: `...`"
+      }
+    };
+
+    document.getElementById("guideline-templates").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-template]");
+      if (!btn) return;
+      const tpl = TEMPLATES[btn.dataset.template];
+      if (!tpl) return;
+      setComposerMode(tpl.mode);
+      composerTitle.value = tpl.title;
+      if (tpl.filepath) composerFilepath.value = tpl.filepath;
+      composerCode.value = tpl.code;
+      composerDesc.value = tpl.desc;
+      composerStatus.textContent = `Loaded ${btn.dataset.template} template`;
       updatePreviewAndCount();
     });
 
