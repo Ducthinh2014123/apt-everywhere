@@ -68,12 +68,14 @@ pub fn translate(os: &OsInfo, action: &AptAction, yes: bool) -> Result<CommandSp
                     needs_sudo = true;
                 }
                 AptAction::Upgrade => {
-                    args.push(if matches!(os.backend, BackendKind::Aptitude) {
-                        "safe-upgrade"
-                    } else {
-                        "upgrade"
-                    }
-                    .into());
+                    args.push(
+                        if matches!(os.backend, BackendKind::Aptitude) {
+                            "safe-upgrade"
+                        } else {
+                            "upgrade"
+                        }
+                        .into(),
+                    );
                     if yes {
                         args.push("-y".into());
                     }
@@ -223,7 +225,10 @@ pub fn translate(os: &OsInfo, action: &AptAction, yes: bool) -> Result<CommandSp
                     needs_sudo = true;
                 }
                 AptAction::Autoremove => {
-                    return Err("zypper has no direct 'autoremove'; try 'zypper packages --unneeded'".into());
+                    return Err(
+                        "zypper has no direct 'autoremove'; try 'zypper packages --unneeded'"
+                            .into(),
+                    );
                 }
             }
             "zypper"
@@ -274,10 +279,17 @@ pub fn translate(os: &OsInfo, action: &AptAction, yes: bool) -> Result<CommandSp
                     needs_sudo = root;
                 }
                 AptAction::Autoremove => {
-                    return Err("On Arch, remove orphans with: pacman -Qtdq | sudo pacman -Rns -".into());
+                    return Err(
+                        "On Arch, remove orphans with: pacman -Qtdq | sudo pacman -Rns -".into(),
+                    );
                 }
             }
-            if yes && !matches!(action, AptAction::Search(_) | AptAction::Show(_) | AptAction::List { .. }) {
+            if yes
+                && !matches!(
+                    action,
+                    AptAction::Search(_) | AptAction::Show(_) | AptAction::List { .. }
+                )
+            {
                 args.push("--noconfirm".into());
             }
             bin
@@ -308,7 +320,15 @@ pub fn translate(os: &OsInfo, action: &AptAction, yes: bool) -> Result<CommandSp
                 AptAction::Clean => args.push("clean".into()),
                 AptAction::Autoremove => args.extend(s(&["remove", "-o"])),
             }
-            if yes && !matches!(action, AptAction::Update | AptAction::Search(_) | AptAction::Show(_) | AptAction::List { .. }) {
+            if yes
+                && !matches!(
+                    action,
+                    AptAction::Update
+                        | AptAction::Search(_)
+                        | AptAction::Show(_)
+                        | AptAction::List { .. }
+                )
+            {
                 args.push("--no-confirm".into());
             }
             "pamac"
@@ -316,12 +336,14 @@ pub fn translate(os: &OsInfo, action: &AptAction, yes: bool) -> Result<CommandSp
         BackendKind::Dnf | BackendKind::Dnf5 | BackendKind::Yum | BackendKind::Microdnf => {
             match action {
                 AptAction::Update => {
-                    args.push(if matches!(os.backend, BackendKind::Microdnf) {
-                        "makecache"
-                    } else {
-                        "check-update"
-                    }
-                    .into());
+                    args.push(
+                        if matches!(os.backend, BackendKind::Microdnf) {
+                            "makecache"
+                        } else {
+                            "check-update"
+                        }
+                        .into(),
+                    );
                 }
                 AptAction::Upgrade | AptAction::FullUpgrade => {
                     args.push("upgrade".into());
@@ -352,7 +374,14 @@ pub fn translate(os: &OsInfo, action: &AptAction, yes: bool) -> Result<CommandSp
                         }
                     } else {
                         args.push("list".into());
-                        args.push(if *installed { "--installed" } else { "--available" }.into());
+                        args.push(
+                            if *installed {
+                                "--installed"
+                            } else {
+                                "--available"
+                            }
+                            .into(),
+                        );
                     }
                 }
                 AptAction::Clean => {
@@ -414,53 +443,51 @@ pub fn translate(os: &OsInfo, action: &AptAction, yes: bool) -> Result<CommandSp
             }
             "rpm-ostree"
         }
-        BackendKind::TransactionalUpdate => {
-            match action {
-                AptAction::Update => {
-                    args.push("refresh".into());
-                    needs_sudo = true;
-                    "zypper"
-                }
-                AptAction::Upgrade | AptAction::FullUpgrade => {
-                    args.push("dup".into());
-                    needs_sudo = true;
-                    "transactional-update"
-                }
-                AptAction::Install(pkgs) => {
-                    args.extend(s(&["pkg", "install"]));
-                    args.extend(pkgs.clone());
-                    needs_sudo = true;
-                    "transactional-update"
-                }
-                AptAction::Remove(pkgs) | AptAction::Purge(pkgs) => {
-                    args.extend(s(&["pkg", "remove"]));
-                    args.extend(pkgs.clone());
-                    needs_sudo = true;
-                    "transactional-update"
-                }
-                AptAction::Search(terms) => {
-                    args.push("se".into());
-                    args.extend(terms.clone());
-                    "zypper"
-                }
-                AptAction::Show(pkg) => {
-                    args.extend(s(&["info", pkg]));
-                    "zypper"
-                }
-                AptAction::List { installed } => {
-                    args.push("se".into());
-                    if *installed {
-                        args.push("-i".into());
-                    }
-                    "zypper"
-                }
-                AptAction::Clean | AptAction::Autoremove => {
-                    args.extend(s(&["cleanup"]));
-                    needs_sudo = true;
-                    "transactional-update"
-                }
+        BackendKind::TransactionalUpdate => match action {
+            AptAction::Update => {
+                args.push("refresh".into());
+                needs_sudo = true;
+                "zypper"
             }
-        }
+            AptAction::Upgrade | AptAction::FullUpgrade => {
+                args.push("dup".into());
+                needs_sudo = true;
+                "transactional-update"
+            }
+            AptAction::Install(pkgs) => {
+                args.extend(s(&["pkg", "install"]));
+                args.extend(pkgs.clone());
+                needs_sudo = true;
+                "transactional-update"
+            }
+            AptAction::Remove(pkgs) | AptAction::Purge(pkgs) => {
+                args.extend(s(&["pkg", "remove"]));
+                args.extend(pkgs.clone());
+                needs_sudo = true;
+                "transactional-update"
+            }
+            AptAction::Search(terms) => {
+                args.push("se".into());
+                args.extend(terms.clone());
+                "zypper"
+            }
+            AptAction::Show(pkg) => {
+                args.extend(s(&["info", pkg]));
+                "zypper"
+            }
+            AptAction::List { installed } => {
+                args.push("se".into());
+                if *installed {
+                    args.push("-i".into());
+                }
+                "zypper"
+            }
+            AptAction::Clean | AptAction::Autoremove => {
+                args.extend(s(&["cleanup"]));
+                needs_sudo = true;
+                "transactional-update"
+            }
+        },
         BackendKind::Apk => {
             match action {
                 AptAction::Update => {
@@ -600,9 +627,7 @@ pub fn translate(os: &OsInfo, action: &AptAction, yes: bool) -> Result<CommandSp
                     }
                 }
                 AptAction::Clean => {
-                    return Err(
-                        "Use 'nix-collect-garbage' to clean unused Nix store paths".into(),
-                    );
+                    return Err("Use 'nix-collect-garbage' to clean unused Nix store paths".into());
                 }
                 AptAction::Autoremove => {
                     return Err(
@@ -866,7 +891,10 @@ pub fn translate(os: &OsInfo, action: &AptAction, yes: bool) -> Result<CommandSp
                 AptAction::List { .. } => args.extend(s(&["--search", ""])),
                 AptAction::Clean | AptAction::Autoremove => args.push("--depclean".into()),
             }
-            if !matches!(action, AptAction::Search(_) | AptAction::Show(_) | AptAction::List { .. }) {
+            if !matches!(
+                action,
+                AptAction::Search(_) | AptAction::Show(_) | AptAction::List { .. }
+            ) {
                 needs_sudo = true;
             }
             "emerge"
@@ -897,7 +925,14 @@ pub fn translate(os: &OsInfo, action: &AptAction, yes: bool) -> Result<CommandSp
                 }
                 AptAction::Show(pkg) => args.extend(s(&["info", pkg])),
                 AptAction::List { installed } => {
-                    args.push(if *installed { "list-installed" } else { "list-available" }.into());
+                    args.push(
+                        if *installed {
+                            "list-installed"
+                        } else {
+                            "list-available"
+                        }
+                        .into(),
+                    );
                 }
                 AptAction::Clean => {
                     args.push("delete-cache".into());
@@ -969,7 +1004,12 @@ pub fn translate(os: &OsInfo, action: &AptAction, yes: bool) -> Result<CommandSp
                     args.extend(terms.clone());
                 }
                 AptAction::Show(pkg) => args.extend(s(&["-g", pkg])),
-                _ => return Err("sbopkg supports update (-r), upgrade (-c), install (-i), and search (-g)".into()),
+                _ => {
+                    return Err(
+                        "sbopkg supports update (-r), upgrade (-c), install (-i), and search (-g)"
+                            .into(),
+                    )
+                }
             }
             if yes && needs_sudo {
                 args.push("-B".into());
@@ -1002,7 +1042,14 @@ pub fn translate(os: &OsInfo, action: &AptAction, yes: bool) -> Result<CommandSp
                 }
                 AptAction::Show(pkg) => args.extend(s(&["--show", pkg])),
                 AptAction::List { installed } => {
-                    args.push(if *installed { "--installed" } else { "--available" }.into());
+                    args.push(
+                        if *installed {
+                            "--installed"
+                        } else {
+                            "--available"
+                        }
+                        .into(),
+                    );
                 }
                 AptAction::Clean => {
                     args.push("--clean".into());
@@ -1227,7 +1274,12 @@ pub fn translate(os: &OsInfo, action: &AptAction, yes: bool) -> Result<CommandSp
                     return Err("pkcon does not expose 'clean' or 'autoremove'".into());
                 }
             }
-            if yes && !matches!(action, AptAction::Search(_) | AptAction::Show(_) | AptAction::List { .. }) {
+            if yes
+                && !matches!(
+                    action,
+                    AptAction::Search(_) | AptAction::Show(_) | AptAction::List { .. }
+                )
+            {
                 args.push("-y".into());
             }
             "pkcon"
@@ -1277,7 +1329,12 @@ pub fn translate(os: &OsInfo, action: &AptAction, yes: bool) -> Result<CommandSp
                     args.extend(s(&["uninstall", "--unused"]))
                 }
             }
-            if yes && !matches!(action, AptAction::Search(_) | AptAction::Show(_) | AptAction::List { .. }) {
+            if yes
+                && !matches!(
+                    action,
+                    AptAction::Search(_) | AptAction::Show(_) | AptAction::List { .. }
+                )
+            {
                 args.push("-y".into());
             }
             "flatpak"
@@ -1356,7 +1413,15 @@ pub fn translate(os: &OsInfo, action: &AptAction, yes: bool) -> Result<CommandSp
                 AptAction::List { .. } => args.push("ls".into()),
                 AptAction::Clean | AptAction::Autoremove => args.push("prune".into()),
             }
-            if yes && matches!(action, AptAction::Upgrade | AptAction::FullUpgrade | AptAction::Clean | AptAction::Autoremove) {
+            if yes
+                && matches!(
+                    action,
+                    AptAction::Upgrade
+                        | AptAction::FullUpgrade
+                        | AptAction::Clean
+                        | AptAction::Autoremove
+                )
+            {
                 args.push("--yes".into());
             }
             "mise"

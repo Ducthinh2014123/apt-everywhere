@@ -314,9 +314,13 @@ mod tests {
         };
 
         assert_eq!(
-            translate(&mk(BackendKind::Nala), &AptAction::Install(vec!["curl".into()]), true)
-                .unwrap()
-                .render(),
+            translate(
+                &mk(BackendKind::Nala),
+                &AptAction::Install(vec!["curl".into()]),
+                true
+            )
+            .unwrap()
+            .render(),
             "sudo nala install -y curl"
         );
         assert_eq!(
@@ -326,27 +330,43 @@ mod tests {
             "paru -Syu --noconfirm"
         );
         assert_eq!(
-            translate(&mk(BackendKind::Dnf5), &AptAction::Install(vec!["git".into()]), true)
-                .unwrap()
-                .render(),
+            translate(
+                &mk(BackendKind::Dnf5),
+                &AptAction::Install(vec!["git".into()]),
+                true
+            )
+            .unwrap()
+            .render(),
             "sudo dnf5 install git -y"
         );
         assert_eq!(
-            translate(&mk(BackendKind::Emerge), &AptAction::Install(vec!["git".into()]), false)
-                .unwrap()
-                .render(),
+            translate(
+                &mk(BackendKind::Emerge),
+                &AptAction::Install(vec!["git".into()]),
+                false
+            )
+            .unwrap()
+            .render(),
             "sudo emerge git"
         );
         assert_eq!(
-            translate(&mk(BackendKind::Flatpak), &AptAction::Install(vec!["org.gimp.GIMP".into()]), true)
-                .unwrap()
-                .render(),
+            translate(
+                &mk(BackendKind::Flatpak),
+                &AptAction::Install(vec!["org.gimp.GIMP".into()]),
+                true
+            )
+            .unwrap()
+            .render(),
             "flatpak install org.gimp.GIMP -y"
         );
         assert_eq!(
-            translate(&mk(BackendKind::Snap), &AptAction::Install(vec!["vlc".into()]), false)
-                .unwrap()
-                .render(),
+            translate(
+                &mk(BackendKind::Snap),
+                &AptAction::Install(vec!["vlc".into()]),
+                false
+            )
+            .unwrap()
+            .render(),
             "sudo snap install vlc"
         );
         assert_eq!(
@@ -356,27 +376,36 @@ mod tests {
             "rpm-ostree upgrade"
         );
         assert_eq!(
-            translate(&mk(BackendKind::TransactionalUpdate), &AptAction::Upgrade, false)
-                .unwrap()
-                .render(),
+            translate(
+                &mk(BackendKind::TransactionalUpdate),
+                &AptAction::Upgrade,
+                false
+            )
+            .unwrap()
+            .render(),
             "sudo transactional-update dup"
         );
         assert_eq!(
-            translate(&mk(BackendKind::NixProfile), &AptAction::Install(vec!["ripgrep".into()]), false)
-                .unwrap()
-                .render(),
+            translate(
+                &mk(BackendKind::NixProfile),
+                &AptAction::Install(vec!["ripgrep".into()]),
+                false
+            )
+            .unwrap()
+            .render(),
             "nix profile install nixpkgs#ripgrep"
         );
         assert_eq!(
-            translate(&mk(BackendKind::Mise), &AptAction::Install(vec!["node".into()]), false)
-                .unwrap()
-                .render(),
+            translate(
+                &mk(BackendKind::Mise),
+                &AptAction::Install(vec!["node".into()]),
+                false
+            )
+            .unwrap()
+            .render(),
             "mise use -g node"
         );
-        assert_eq!(
-            BackendKind::from_name("portage"),
-            Some(BackendKind::Emerge)
-        );
+        assert_eq!(BackendKind::from_name("portage"), Some(BackendKind::Emerge));
         assert_eq!(
             BackendKind::from_name("xbps-query"),
             Some(BackendKind::Xbps)

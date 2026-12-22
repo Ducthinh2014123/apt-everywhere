@@ -9,34 +9,109 @@ permissions:
   contents: read
 
 jobs:
-  validate:
+  prepare:
+    name: Prepare
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Validate mappings.json and sync script
+      - name: Verify repository layout
         run: |
-          python3 -c "import json; data = json.load(open('mappings.json', encoding='utf-8')); assert isinstance(data, dict) and len(data) > 0"
-          python3 -m py_compile scripts/sync_repology.py
+          test -f Cargo.toml
+          test -f mappings.json
+          test -f docs/index.html
+
+  lint-rust:
+    name: Lint / rustfmt & clippy
+    needs: prepare
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
         with:
-          components: clippy
-      - run: cargo test
-      - run: cargo clippy --all-targets -- -D warnings
+          components: rustfmt, clippy
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+      - name: Run clippy
+        run: cargo clippy --all-targets -- -D warnings
 
-  build-check:
-    needs: validate
+  lint-mappings:
+    name: Lint / mappings & python
+    needs: prepare
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate mappings.json schema
+        run: |
+          python3 - << 'EOF'
+          import json
+          with open("mappings.json", encoding="utf-8") as f:
+              data = json.load(f)
+          assert isinstance(data, dict) and len(data) > 0, "mappings.json must be non-empty object"
+          for k, v in data.items():
+              assert isinstance(k, str) and isinstance(v, dict), f"Invalid entry: {k}"
+          print(f"Validated {len(data)} package mappings")
+          EOF
+      - name: Check sync_repology.py syntax
+        run: python3 -m py_compile scripts/sync_repology.py
+
+  lint-web:
+    name: Lint / web & functions
+    needs: prepare
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Syntax check Cloudflare Pages Functions
+        run: |
+          find functions -type f -name '*.js' -print0 | xargs -0 -n1 node --check
+
+  test-unit:
+    name: Test / cargo test
+    needs: prepare
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --all-targets
+
+  test-smoke:
+    name: Test / CLI smoke (--dry-run)
+    needs: prepare
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Run CLI translation smoke tests
+        run: |
+          cargo run -- --backend zypper --dry-run -y install build-essential gpiod
+          cargo run -- --backend pacman --dry-run --sarcasm upgrade
+          cargo run -- --backend dnf --dry-run list --installed
+          cargo run -- --backend apt --dry-run full-upgrade
+          cargo run -- moo
+
+  build:
+    name: Build
+    needs: [lint-rust, lint-mappings, lint-web, test-unit, test-smoke]
     strategy:
+      fail-fast: false
       matrix:
         include:
           - os: ubuntu-latest
+            target: linux-x86_64
             rust_target: ""
           - os: ubuntu-24.04-arm
+            target: linux-arm64
             rust_target: ""
           - os: macos-latest
+            target: macos-arm64
             rust_target: aarch64-apple-darwin
           - os: macos-latest
+            target: macos-x86_64
             rust_target: x86_64-apple-darwin
           - os: windows-latest
+            target: windows-x86_64
             rust_target: ""
     runs-on: ${{ matrix.os }}
     steps:
@@ -44,7 +119,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.rust_target }}
-      - name: Verify release build
+      - name: Build release binary (${{ matrix.target }})
         shell: bash
         env:
           MACOSX_DEPLOYMENT_TARGET: "11.0"
@@ -54,3 +129,30 @@ jobs:
           else
             cargo build --release
           fi
+
+  summary:
+    name: Summary / ready-to-merge
+    needs: [lint-rust, lint-mappings, lint-web, test-unit, test-smoke, build]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check all PR gates
+        run: |
+          echo "lint-rust:     ${{ needs.lint-rust.result }}"
+          echo "lint-mappings: ${{ needs.lint-mappings.result }}"
+          echo "lint-web:      ${{ needs.lint-web.result }}"
+          echo "test-unit:     ${{ needs.test-unit.result }}"
+          echo "test-smoke:    ${{ needs.test-smoke.result }}"
+          echo "build:         ${{ needs.build.result }}"
+          for r in \
+            "${{ needs.lint-rust.result }}" \
+            "${{ needs.lint-mappings.result }}" \
+            "${{ needs.lint-web.result }}" \
+            "${{ needs.test-unit.result }}" \
+            "${{ needs.test-smoke.result }}" \
+            "${{ needs.build.result }}"; do
+            if [[ "$r" != "success" ]]; then
+              echo "One or more PR checks failed."
+              exit 1
+            fi
+          done

@@ -18,8 +18,7 @@ pub type MappingTable = HashMap<String, HashMap<String, String>>;
 /// Load Tier 1 embedded mappings and merge optional Tier 2 caches
 /// (`remote-mappings.json`, `repology-mappings.json`, `mappings.json`) in append-only mode.
 pub fn load_mappings() -> MappingTable {
-    let mut table: MappingTable =
-        serde_json::from_str(EMBEDDED_MAPPINGS).unwrap_or_default();
+    let mut table: MappingTable = serde_json::from_str(EMBEDDED_MAPPINGS).unwrap_or_default();
 
     for filename in [
         "remote-mappings.json",
@@ -59,14 +58,13 @@ pub fn refresh_remote_mappings() -> Result<usize, String> {
         return Err(format!("Download exited with status {status}"));
     }
 
-    let raw = fs::read_to_string(&tmp)
-        .map_err(|e| format!("Failed to read downloaded mappings: {e}"))?;
+    let raw =
+        fs::read_to_string(&tmp).map_err(|e| format!("Failed to read downloaded mappings: {e}"))?;
     let parsed: MappingTable = serde_json::from_str(&raw)
         .map_err(|e| format!("Downloaded mappings JSON is invalid: {e}"))?;
     let count = parsed.len();
 
-    fs::rename(&tmp, &dest)
-        .map_err(|e| format!("Failed to save {}: {e}", dest.display()))?;
+    fs::rename(&tmp, &dest).map_err(|e| format!("Failed to save {}: {e}", dest.display()))?;
     Ok(count)
 }
 
@@ -84,7 +82,10 @@ pub fn ensure_remote_mappings_fresh() {
 }
 
 #[cfg(not(windows))]
-fn fetch_url_to_file(url: &str, dest: &std::path::Path) -> Result<std::process::ExitStatus, String> {
+fn fetch_url_to_file(
+    url: &str,
+    dest: &std::path::Path,
+) -> Result<std::process::ExitStatus, String> {
     Command::new("curl")
         .args(["-fsSL", "--max-time", "10", "-o"])
         .arg(dest)
@@ -94,7 +95,10 @@ fn fetch_url_to_file(url: &str, dest: &std::path::Path) -> Result<std::process::
 }
 
 #[cfg(windows)]
-fn fetch_url_to_file(url: &str, dest: &std::path::Path) -> Result<std::process::ExitStatus, String> {
+fn fetch_url_to_file(
+    url: &str,
+    dest: &std::path::Path,
+) -> Result<std::process::ExitStatus, String> {
     let ps = format!(
         "Invoke-WebRequest -UseBasicParsing -TimeoutSec 10 -Uri '{}' -OutFile '{}'",
         url,
@@ -109,7 +113,11 @@ fn fetch_url_to_file(url: &str, dest: &std::path::Path) -> Result<std::process::
 fn config_file_path(filename: &str) -> Option<PathBuf> {
     env::var_os("HOME")
         .or_else(|| env::var_os("USERPROFILE"))
-        .map(|home| PathBuf::from(home).join(".config/apt-everywhere").join(filename))
+        .map(|home| {
+            PathBuf::from(home)
+                .join(".config/apt-everywhere")
+                .join(filename)
+        })
 }
 
 /// Apply Tier 3 heuristic suffix/prefix rules when no exact mapping exists.
@@ -149,7 +157,11 @@ pub fn apply_heuristic(pkg: &str, backend: BackendKind) -> String {
 
 /// Translate Debian/Ubuntu package names into native package names for `backend`.
 /// Tier 1/2 exact/Repology mappings take precedence over Tier 3 heuristics.
-pub fn map_packages(packages: &[String], backend: BackendKind, table: &MappingTable) -> Vec<String> {
+pub fn map_packages(
+    packages: &[String],
+    backend: BackendKind,
+    table: &MappingTable,
+) -> Vec<String> {
     let key = backend.mapping_key();
     let mut out = Vec::new();
 
