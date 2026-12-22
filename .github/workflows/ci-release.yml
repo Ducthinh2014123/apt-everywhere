@@ -11,9 +11,8 @@ on:
       - ".dev.vars.example"
       - "docs/**"
       - "functions/**"
+      - ".github/workflows/pr-check.yml"
       - ".github/workflows/weekly-repology-sync.yml"
-  pull_request:
-    branches: [main]
   workflow_dispatch:
 
 jobs:

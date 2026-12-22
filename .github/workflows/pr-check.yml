@@ -1,0 +1,56 @@
+name: PR Check
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate mappings.json and sync script
+        run: |
+          python3 -c "import json; data = json.load(open('mappings.json', encoding='utf-8')); assert isinstance(data, dict) and len(data) > 0"
+          python3 -m py_compile scripts/sync_repology.py
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - run: cargo test
+      - run: cargo clippy --all-targets -- -D warnings
+
+  build-check:
+    needs: validate
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            rust_target: ""
+          - os: ubuntu-24.04-arm
+            rust_target: ""
+          - os: macos-latest
+            rust_target: aarch64-apple-darwin
+          - os: macos-latest
+            rust_target: x86_64-apple-darwin
+          - os: windows-latest
+            rust_target: ""
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.rust_target }}
+      - name: Verify release build
+        shell: bash
+        env:
+          MACOSX_DEPLOYMENT_TARGET: "11.0"
+        run: |
+          if [[ -n "${{ matrix.rust_target }}" ]]; then
+            cargo build --release --target "${{ matrix.rust_target }}"
+          else
+            cargo build --release
+          fi
