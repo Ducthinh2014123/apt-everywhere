@@ -574,11 +574,18 @@
     }
 
     .code-block {
-      position: relative;
+      display: flex;
+      align-items: stretch;
       background: var(--bg-deep);
-      border: 1px solid var(--hairline);
+      border: 1px solid var(--hairline-strong);
       border-radius: 8px;
-      padding: 16px 88px 16px 16px;
+      overflow: hidden;
+    }
+
+    .code-block code {
+      flex: 1;
+      min-width: 0;
+      padding: 14px 18px;
       font-family: var(--font-mono);
       font-size: 13px;
       line-height: 1.6;
@@ -588,24 +595,24 @@
     }
 
     .copy-btn {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      height: 28px;
-      padding: 0 10px;
-      border-radius: 6px;
-      font-family: var(--font-sans);
-      font-size: 12px;
-      font-weight: 500;
+      flex-shrink: 0;
+      width: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       color: var(--text-secondary);
-      background: var(--raised);
-      border: 1px solid var(--hairline);
-      transition: color 150ms var(--ease), border-color 150ms var(--ease);
+      background: transparent;
+      border-left: 1px solid var(--hairline-strong);
+      transition: background-color 150ms var(--ease), color 150ms var(--ease);
     }
 
     .copy-btn:hover {
       color: var(--text);
-      border-color: var(--hairline-strong);
+      background: rgba(237, 237, 237, 0.04);
+    }
+
+    .copy-btn.is-copied {
+      color: var(--accent);
     }
 
     .install-note {
@@ -970,7 +977,7 @@
           <div class="install-content">
             <div class="code-block">
               <code id="install-code">cargo install apt-everywhere</code>
-              <button type="button" class="copy-btn" id="copy-install">Copy</button>
+              <button type="button" class="copy-btn" id="copy-install" aria-label="Copy command" title="Copy command"></button>
             </div>
             <p class="install-note" id="install-note"></p>
           </div>
@@ -1181,11 +1188,20 @@
     const installNote = document.getElementById("install-note");
     const copyBtn = document.getElementById("copy-install");
 
+    const ICON_COPY = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>`;
+    const ICON_CHECK = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+
+    function resetCopyIcon() {
+      copyBtn.classList.remove("is-copied");
+      copyBtn.innerHTML = ICON_COPY;
+      copyBtn.setAttribute("aria-label", "Copy command");
+    }
+
     function renderInstall(key) {
       const item = INSTALLS[key];
       installCode.textContent = item.code;
       installNote.innerHTML = item.note;
-      copyBtn.textContent = "Copy";
+      resetCopyIcon();
     }
 
     document.getElementById("install-tabs").addEventListener("click", (e) => {
@@ -1200,8 +1216,10 @@
     copyBtn.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(installCode.textContent);
-        copyBtn.textContent = "Copied";
-        setTimeout(() => { copyBtn.textContent = "Copy"; }, 1500);
+        copyBtn.classList.add("is-copied");
+        copyBtn.innerHTML = ICON_CHECK;
+        copyBtn.setAttribute("aria-label", "Copied");
+        setTimeout(resetCopyIcon, 1500);
       } catch (_) {}
     });
 
