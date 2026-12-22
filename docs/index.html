@@ -628,6 +628,230 @@
       text-decoration-color: var(--hairline-strong);
     }
 
+    /* GitHub-style Issue & PR Composer */
+    .composer-panel {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .composer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--bg-deep);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .composer-ext {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .composer-ext a:hover {
+      color: var(--text);
+    }
+
+    .composer-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .field-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .field-hint {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .text-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 8px;
+      background: var(--bg-deep);
+      border: 1px solid var(--hairline-strong);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      transition: border-color 150ms var(--ease);
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .text-input.is-mono {
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+
+    .file-upload-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 8px;
+      background: var(--raised);
+      border: 1px solid var(--hairline-strong);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 150ms var(--ease);
+    }
+
+    .file-upload-btn:hover {
+      background: #2a2a2d;
+    }
+
+    .editor-box {
+      background: var(--bg-deep);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .editor-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .editor-textarea {
+      width: 100%;
+      min-height: 168px;
+      padding: 14px 16px;
+      background: transparent;
+      border: 0;
+      resize: vertical;
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .editor-textarea.is-code {
+      min-height: 136px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+
+    .editor-textarea:focus {
+      outline: none;
+    }
+
+    .editor-preview {
+      min-height: 168px;
+      padding: 16px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+
+    .editor-preview h1,
+    .editor-preview h2,
+    .editor-preview h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .editor-preview p {
+      margin: 0 0 10px;
+    }
+
+    .editor-preview ul {
+      margin: 0 0 10px;
+      padding-left: 20px;
+    }
+
+    .editor-preview pre {
+      margin: 8px 0 12px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--text);
+      overflow-x: auto;
+    }
+
+    .editor-preview code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: var(--raised);
+      color: var(--text);
+    }
+
+    .editor-preview pre code {
+      padding: 0;
+      background: transparent;
+    }
+
+    .composer-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 4px;
+    }
+
+    .composer-status {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .composer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
     /* Footer */
     .footer {
       padding: 40px 0;
@@ -992,33 +1216,74 @@
           <div>
             <h2>Issues and pull requests</h2>
             <p class="section-sub">
-              Report missing package mappings, request a new backend, or contribute directly on GitHub.
+              Draft an issue or pull request directly here with Markdown Write/Preview and file upload, then submit straight to GitHub.
             </p>
           </div>
         </div>
-        <div class="backend-groups" style="margin-top: 0;">
-          <article class="card">
-            <span class="card-kicker">GitHub Issues</span>
-            <h3 class="card-title">Report a bug or missing mapping</h3>
-            <p class="card-body">
-              Found an untranslated Debian package name or a flag mismatch on your distribution? Open an issue with your OS and target backend.
-            </p>
-            <div class="hero-actions" style="margin: 4px 0 0;">
-              <a class="btn btn-sm btn-primary" href="https://github.com/Ducthinh2014123/apt-everywhere/issues/new" target="_blank" rel="noreferrer">Open an issue</a>
-              <a class="btn btn-sm btn-secondary" href="https://github.com/Ducthinh2014123/apt-everywhere/issues" target="_blank" rel="noreferrer">Browse issues</a>
+        <div class="composer-panel">
+          <div class="composer-bar">
+            <div class="tab-row" role="tablist" aria-label="Contribution type" id="composer-mode-tabs">
+              <button type="button" class="tab-btn" role="tab" aria-selected="true" data-mode="pr">Pull request</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-mode="issue">Issue</button>
             </div>
-          </article>
-          <article class="card">
-            <span class="card-kicker">GitHub Pull Requests</span>
-            <h3 class="card-title">Submit mappings or backend adapters</h3>
-            <p class="card-body">
-              Add entries to <span class="code-inline">mappings.json</span>, extend heuristic rules in <span class="code-inline">src/mapping.rs</span>, or wire up a new package manager in <span class="code-inline">src/backend.rs</span>.
-            </p>
-            <div class="hero-actions" style="margin: 4px 0 0;">
-              <a class="btn btn-sm btn-primary" href="https://github.com/Ducthinh2014123/apt-everywhere/compare" target="_blank" rel="noreferrer">New pull request</a>
-              <a class="btn btn-sm btn-secondary" href="https://github.com/Ducthinh2014123/apt-everywhere/pulls" target="_blank" rel="noreferrer">View pull requests</a>
+            <div class="composer-ext">
+              <a href="https://github.com/Ducthinh2014123/apt-everywhere/issues" target="_blank" rel="noreferrer">Browse issues</a>
+              <a href="https://github.com/Ducthinh2014123/apt-everywhere/pulls" target="_blank" rel="noreferrer">View pull requests</a>
             </div>
-          </article>
+          </div>
+          <div class="composer-body">
+            <div class="field-group">
+              <label class="field-label" for="composer-title">
+                <span>Title</span>
+                <span class="field-hint" id="composer-branch-hint">base: main</span>
+              </label>
+              <input class="text-input" id="composer-title" type="text" placeholder="feat(mapping): add package mapping for ...">
+            </div>
+
+            <div class="field-group" id="pr-code-group">
+              <label class="field-label" for="composer-filepath">
+                <span>Target file &amp; code / patch</span>
+                <span class="field-hint" id="composer-filename-hint">No file uploaded</span>
+              </label>
+              <div class="field-row">
+                <input class="text-input is-mono" id="composer-filepath" type="text" value="mappings.json" placeholder="e.g. mappings.json or src/backend.rs">
+                <label class="file-upload-btn" for="composer-file-input">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                  <span>Upload file</span>
+                </label>
+                <input type="file" id="composer-file-input" hidden accept=".json,.rs,.py,.toml,.md,.txt,.patch,.diff,.nix,.spec">
+              </div>
+              <div class="editor-box">
+                <textarea class="editor-textarea is-code" id="composer-code" placeholder="Paste code, JSON mapping, or git diff here, or upload a file above..."></textarea>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">
+                <span>Description</span>
+                <span class="field-hint">Markdown supported</span>
+              </span>
+              <div class="editor-box">
+                <div class="editor-tabs">
+                  <div class="tab-row" role="tablist" aria-label="Editor view" id="editor-view-tabs">
+                    <button type="button" class="tab-btn" role="tab" aria-selected="true" data-view="write">Write</button>
+                    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-view="preview">Preview</button>
+                  </div>
+                  <span class="field-hint" id="composer-char-count">0 chars</span>
+                </div>
+                <textarea class="editor-textarea" id="composer-desc" placeholder="Describe what changed, which distro/backend you tested on, and why it is needed..."></textarea>
+                <div class="editor-preview" id="composer-preview" hidden></div>
+              </div>
+            </div>
+
+            <div class="composer-footer">
+              <span class="composer-status" id="composer-status">Ready to export or open on GitHub</span>
+              <div class="composer-actions">
+                <button type="button" class="btn btn-sm btn-secondary" id="composer-copy">Copy Markdown</button>
+                <button type="button" class="btn btn-sm btn-primary" id="composer-submit">Submit on GitHub</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1265,6 +1530,138 @@
 
     renderTerminal();
     renderInstall("cargo");
+
+    // Interactive Issue & Pull Request composer
+    let composerMode = "pr";
+    let editorView = "write";
+
+    const composerTitle = document.getElementById("composer-title");
+    const composerBranchHint = document.getElementById("composer-branch-hint");
+    const prCodeGroup = document.getElementById("pr-code-group");
+    const composerFilepath = document.getElementById("composer-filepath");
+    const composerFileInput = document.getElementById("composer-file-input");
+    const composerFilenameHint = document.getElementById("composer-filename-hint");
+    const composerCode = document.getElementById("composer-code");
+    const composerDesc = document.getElementById("composer-desc");
+    const composerPreview = document.getElementById("composer-preview");
+    const composerCharCount = document.getElementById("composer-char-count");
+    const composerStatus = document.getElementById("composer-status");
+    const composerCopy = document.getElementById("composer-copy");
+    const composerSubmit = document.getElementById("composer-submit");
+
+    function buildMarkdownBody() {
+      const desc = composerDesc.value.trim();
+      const code = composerCode.value.trim();
+      const path = composerFilepath.value.trim() || "snippet";
+      const ext = path.includes(".") ? path.split(".").pop() : "";
+      let parts = [];
+      if (desc) parts.push(desc);
+      if (composerMode === "pr" && code) {
+        parts.push("### Proposed changes (`" + path + "`)\n\n```" + ext + "\n" + code + "\n```");
+      }
+      return parts.join("\n\n");
+    }
+
+    function renderMarkdownPreview(md) {
+      if (!md.trim()) {
+        return '<p style="color: var(--text-muted);">Nothing to preview.</p>';
+      }
+      let out = esc(md);
+      out = out.replace(/```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/g, (_, _lang, code) => `<pre><code>${code}</code></pre>`);
+      out = out.replace(/`([^`\n]+)`/g, "<code>$1</code>");
+      out = out.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+      out = out.replace(/^### (.+)$/gm, "<h3>$1</h3>");
+      out = out.replace(/^## (.+)$/gm, "<h2>$1</h2>");
+      out = out.replace(/^# (.+)$/gm, "<h1>$1</h1>");
+      out = out.replace(/^- (.+)$/gm, "<li>$1</li>");
+      out = out.replace(/(<li>.*<\/li>\n?)+/g, (m) => `<ul>${m}</ul>`);
+      out = out.replace(/\n{2,}/g, "</p><p>");
+      return "<p>" + out + "</p>";
+    }
+
+    function updatePreviewAndCount() {
+      const body = buildMarkdownBody();
+      composerCharCount.textContent = `${body.length} chars`;
+      if (editorView === "preview") {
+        composerPreview.innerHTML = renderMarkdownPreview(body);
+      }
+    }
+
+    document.getElementById("composer-mode-tabs").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-mode]");
+      if (!btn) return;
+      composerMode = btn.dataset.mode;
+      document.querySelectorAll("#composer-mode-tabs .tab-btn").forEach((b) => {
+        b.setAttribute("aria-selected", b === btn ? "true" : "false");
+      });
+      const isPr = composerMode === "pr";
+      prCodeGroup.hidden = !isPr;
+      composerBranchHint.textContent = isPr ? "base: main" : "GitHub Issue";
+      composerTitle.placeholder = isPr
+        ? "feat(mapping): add package mapping for ..."
+        : "bug: untranslated package or flag on ...";
+      composerSubmit.textContent = isPr ? "Open PR on GitHub" : "Submit issue on GitHub";
+      updatePreviewAndCount();
+    });
+
+    document.getElementById("editor-view-tabs").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-view]");
+      if (!btn) return;
+      editorView = btn.dataset.view;
+      document.querySelectorAll("#editor-view-tabs .tab-btn").forEach((b) => {
+        b.setAttribute("aria-selected", b === btn ? "true" : "false");
+      });
+      const isPreview = editorView === "preview";
+      composerDesc.hidden = isPreview;
+      composerPreview.hidden = !isPreview;
+      updatePreviewAndCount();
+    });
+
+    composerFileInput.addEventListener("change", () => {
+      const file = composerFileInput.files && composerFileInput.files[0];
+      if (!file) return;
+      composerFilepath.value = file.name;
+      composerFilenameHint.textContent = `${file.name} (${file.size} B)`;
+      const reader = new FileReader();
+      reader.onload = () => {
+        composerCode.value = String(reader.result || "");
+        updatePreviewAndCount();
+      };
+      reader.readAsText(file);
+    });
+
+    [composerDesc, composerCode, composerFilepath].forEach((el) => {
+      el.addEventListener("input", updatePreviewAndCount);
+    });
+
+    composerCopy.addEventListener("click", async () => {
+      const title = composerTitle.value.trim();
+      const body = buildMarkdownBody();
+      const full = title ? `# ${title}\n\n${body}` : body;
+      try {
+        await navigator.clipboard.writeText(full);
+        composerStatus.textContent = "Copied formatted Markdown to clipboard";
+        setTimeout(() => {
+          composerStatus.textContent = "Ready to export or open on GitHub";
+        }, 2000);
+      } catch (_) {}
+    });
+
+    composerSubmit.addEventListener("click", async () => {
+      const title = encodeURIComponent(composerTitle.value.trim());
+      const bodyText = buildMarkdownBody();
+      const body = encodeURIComponent(bodyText);
+      const repo = "https://github.com/Ducthinh2014123/apt-everywhere";
+      if (composerMode === "issue") {
+        window.open(`${repo}/issues/new?title=${title}&body=${body}`, "_blank", "noopener,noreferrer");
+      } else {
+        if (bodyText) {
+          try { await navigator.clipboard.writeText(bodyText); } catch (_) {}
+        }
+        composerStatus.textContent = "PR description copied — opening GitHub compare";
+        window.open(`${repo}/compare`, "_blank", "noopener,noreferrer");
+      }
+    });
   </script>
 </body>
 </html>
