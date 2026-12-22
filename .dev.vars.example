@@ -1,0 +1,6 @@
+# Copy to .dev.vars for local `wrangler pages dev` testing (never commit .dev.vars).
+# On Cloudflare Pages, set these in Settings -> Environment variables (encrypt Secrets).
+
+GITHUB_CLIENT_ID=your_github_oauth_app_client_id
+GITHUB_CLIENT_SECRET=your_github_oauth_app_client_secret
+SESSION_SECRET=replace_with_32_plus_byte_random_hex_string

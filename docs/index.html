@@ -852,6 +852,99 @@
       gap: 10px;
     }
 
+    .auth-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 24px;
+      background: var(--bg-deep);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .auth-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .auth-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid var(--hairline-strong);
+      object-fit: cover;
+    }
+
+    .auth-handle {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .review-box {
+      padding: 12px 16px;
+      border-radius: 8px;
+      background: var(--bg-deep);
+      border: 1px solid var(--hairline);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .review-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .result-banner {
+      padding: 14px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg-deep);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13.5px;
+    }
+
+    .result-banner.is-success {
+      border-color: rgba(76, 195, 138, 0.35);
+      background: var(--accent-dim);
+      color: var(--text);
+    }
+
+    .result-banner.is-error {
+      border-color: rgba(229, 72, 77, 0.4);
+      background: rgba(229, 72, 77, 0.1);
+      color: #f3b0b2;
+    }
+
+    .result-link {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .btn[disabled] {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
     .contribute-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
@@ -1320,6 +1413,14 @@
                 <a href="https://github.com/Ducthinh2014123/apt-everywhere/pulls" target="_blank" rel="noreferrer">View pull requests</a>
               </div>
             </div>
+            <div class="auth-bar" id="auth-bar">
+              <div class="auth-user" id="auth-user-info">
+                <span>Sign in with GitHub to submit issues or pull requests directly to <span class="code-inline">Ducthinh2014123/apt-everywhere</span>.</span>
+              </div>
+              <div id="auth-actions">
+                <a class="btn btn-sm btn-primary" href="/api/auth/login" id="github-login-btn">Sign in with GitHub</a>
+              </div>
+            </div>
             <div class="composer-body">
               <div class="field-group">
                 <label class="field-label" for="composer-title">
@@ -1329,10 +1430,22 @@
                 <input class="text-input" id="composer-title" type="text" placeholder="feat(mapping): add package mapping for ...">
               </div>
 
+              <div class="field-group" id="issue-category-group" hidden>
+                <label class="field-label" for="issue-category">
+                  <span>Category</span>
+                </label>
+                <select class="text-input" id="issue-category">
+                  <option value="bug">Bug report</option>
+                  <option value="feature">Feature request</option>
+                  <option value="mapping">Mapping contribution</option>
+                  <option value="backend">Backend support</option>
+                </select>
+              </div>
+
               <div class="field-group" id="pr-code-group">
                 <label class="field-label" for="composer-filepath">
                   <span>Target file &amp; code / patch</span>
-                  <span class="field-hint" id="composer-filename-hint">No file uploaded</span>
+                  <span class="field-hint" id="composer-filename-hint">Max 256 KB</span>
                 </label>
                 <div class="field-row">
                   <input class="text-input is-mono" id="composer-filepath" type="text" value="mappings.json" placeholder="e.g. mappings.json or src/backend.rs">
@@ -1340,10 +1453,14 @@
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
                     <span>Upload file</span>
                   </label>
-                  <input type="file" id="composer-file-input" hidden accept=".json,.rs,.py,.toml,.md,.txt,.patch,.diff,.nix,.spec">
+                  <input type="file" id="composer-file-input" hidden accept=".json,.rs,.py,.toml,.md,.txt,.nix,.spec,.yml,.yaml,.patch,.diff">
                 </div>
                 <div class="editor-box">
-                  <textarea class="editor-textarea is-code" id="composer-code" placeholder="Paste code, JSON mapping, or git diff here, or upload a file above..."></textarea>
+                  <textarea class="editor-textarea is-code" id="composer-code" placeholder="Paste file contents to commit on a fork branch, or upload a file above..."></textarea>
+                </div>
+                <div class="review-box" id="pr-review-box" hidden>
+                  <span>Ready to commit on your fork and open a PR against <span class="code-inline">main</span></span>
+                  <span class="review-meta" id="pr-review-meta"></span>
                 </div>
               </div>
 
@@ -1365,11 +1482,13 @@
                 </div>
               </div>
 
+              <div class="result-banner" id="composer-result" hidden aria-live="polite"></div>
+
               <div class="composer-footer">
-                <span class="composer-status" id="composer-status">Ready to export or open on GitHub</span>
+                <span class="composer-status" id="composer-status">Sign in with GitHub or copy Markdown</span>
                 <div class="composer-actions">
                   <button type="button" class="btn btn-sm btn-secondary" id="composer-copy">Copy Markdown</button>
-                  <button type="button" class="btn btn-sm btn-primary" id="composer-submit">Open PR on GitHub</button>
+                  <button type="button" class="btn btn-sm btn-primary" id="composer-submit">Submit PR via GitHub</button>
                 </div>
               </div>
             </div>
@@ -1670,23 +1789,80 @@
     renderTerminal();
     renderInstall("cargo");
 
-    // Interactive Issue & Pull Request composer
+    // Interactive Issue & Pull Request composer with GitHub OAuth
     let composerMode = "pr";
     let editorView = "write";
+    let currentUser = null;
+    let isSubmitting = false;
 
+    const MAX_UPLOAD_BYTES = 256 * 1024;
+    const ALLOWED_EXTS = new Set(["json", "rs", "py", "toml", "md", "txt", "nix", "spec", "yml", "yaml", "patch", "diff"]);
+    const ALLOWED_NAMES = new Set(["Cargo.toml", "flake.nix", "LICENSE", "README.md"]);
+
+    const authUserInfo = document.getElementById("auth-user-info");
+    const authActions = document.getElementById("auth-actions");
     const composerTitle = document.getElementById("composer-title");
     const composerBranchHint = document.getElementById("composer-branch-hint");
+    const issueCategoryGroup = document.getElementById("issue-category-group");
+    const issueCategory = document.getElementById("issue-category");
     const prCodeGroup = document.getElementById("pr-code-group");
     const composerFilepath = document.getElementById("composer-filepath");
     const composerFileInput = document.getElementById("composer-file-input");
     const composerFilenameHint = document.getElementById("composer-filename-hint");
     const composerCode = document.getElementById("composer-code");
+    const prReviewBox = document.getElementById("pr-review-box");
+    const prReviewMeta = document.getElementById("pr-review-meta");
     const composerDesc = document.getElementById("composer-desc");
     const composerPreview = document.getElementById("composer-preview");
     const composerCharCount = document.getElementById("composer-char-count");
+    const composerResult = document.getElementById("composer-result");
     const composerStatus = document.getElementById("composer-status");
     const composerCopy = document.getElementById("composer-copy");
     const composerSubmit = document.getElementById("composer-submit");
+
+    function showResult(kind, html) {
+      composerResult.className = `result-banner is-${kind}`;
+      composerResult.innerHTML = html;
+      composerResult.hidden = false;
+    }
+
+    function clearResult() {
+      composerResult.hidden = true;
+      composerResult.innerHTML = "";
+    }
+
+    function renderAuthState() {
+      if (currentUser) {
+        const avatar = currentUser.avatar_url
+          ? `<img class="auth-avatar" src="${esc(currentUser.avatar_url)}" alt="${esc(currentUser.login)}">`
+          : "";
+        authUserInfo.innerHTML = `${avatar}<span>Signed in as</span><span class="auth-handle">@${esc(currentUser.login)}</span>`;
+        authActions.innerHTML = `<button type="button" class="btn btn-sm btn-secondary" id="github-logout-btn">Sign out</button>`;
+        document.getElementById("github-logout-btn").addEventListener("click", async () => {
+          await fetch("/api/auth/logout", { method: "POST" }).catch(() => {});
+          currentUser = null;
+          renderAuthState();
+          composerStatus.textContent = "Signed out";
+        });
+        composerStatus.textContent = `Authenticated as @${currentUser.login}`;
+      } else {
+        authUserInfo.innerHTML = `<span>Sign in with GitHub to submit issues or pull requests directly to <span class="code-inline">Ducthinh2014123/apt-everywhere</span>.</span>`;
+        authActions.innerHTML = `<a class="btn btn-sm btn-primary" href="/api/auth/login" id="github-login-btn">Sign in with GitHub</a>`;
+        composerStatus.textContent = "Sign in with GitHub or copy Markdown";
+      }
+    }
+
+    async function loadSession() {
+      try {
+        const res = await fetch("/api/auth/session", { headers: { Accept: "application/json" } });
+        if (!res.ok) return;
+        const data = await res.json();
+        currentUser = data.authenticated ? data.user : null;
+      } catch {
+        currentUser = null;
+      }
+      renderAuthState();
+    }
 
     function buildMarkdownBody() {
       const desc = composerDesc.value.trim();
@@ -1724,6 +1900,15 @@
       if (editorView === "preview") {
         composerPreview.innerHTML = renderMarkdownPreview(body);
       }
+      const codeVal = composerCode.value;
+      if (composerMode === "pr" && codeVal.trim()) {
+        const bytes = new TextEncoder().encode(codeVal).length;
+        const lines = codeVal.split(/\r?\n/).length;
+        prReviewMeta.textContent = `${composerFilepath.value.trim() || "file"} · ${lines} lines · ${bytes} B`;
+        prReviewBox.hidden = false;
+      } else {
+        prReviewBox.hidden = true;
+      }
     }
 
     function setComposerMode(mode) {
@@ -1733,11 +1918,13 @@
       });
       const isPr = composerMode === "pr";
       prCodeGroup.hidden = !isPr;
+      issueCategoryGroup.hidden = isPr;
       composerBranchHint.textContent = isPr ? "base: main" : "GitHub Issue";
       composerTitle.placeholder = isPr
         ? "feat(mapping): add package mapping for ..."
         : "bug: untranslated package or flag on ...";
-      composerSubmit.textContent = isPr ? "Open PR on GitHub" : "Submit issue on GitHub";
+      composerSubmit.textContent = isPr ? "Submit PR via GitHub" : "Submit issue via GitHub";
+      clearResult();
       updatePreviewAndCount();
     }
 
@@ -1750,6 +1937,7 @@
     const TEMPLATES = {
       mapping: {
         mode: "pr",
+        category: "mapping",
         title: "feat(mapping): add package mapping for <pkg>",
         filepath: "mappings.json",
         code: '{\n  "example-deb-pkg": {\n    "pacman": "example-arch-pkg",\n    "dnf": "example-fedora-pkg",\n    "zypper": "example-suse-pkg"\n  }\n}',
@@ -1757,6 +1945,7 @@
       },
       backend: {
         mode: "pr",
+        category: "backend",
         title: "feat(backend): add support for <backend>",
         filepath: "src/backend.rs",
         code: "",
@@ -1764,6 +1953,7 @@
       },
       bug: {
         mode: "issue",
+        category: "bug",
         title: "bug: <short description>",
         filepath: "",
         code: "",
@@ -1771,6 +1961,7 @@
       },
       feature: {
         mode: "issue",
+        category: "feature",
         title: "feat: <short description>",
         filepath: "",
         code: "",
@@ -1784,6 +1975,7 @@
       const tpl = TEMPLATES[btn.dataset.template];
       if (!tpl) return;
       setComposerMode(tpl.mode);
+      issueCategory.value = tpl.category;
       composerTitle.value = tpl.title;
       if (tpl.filepath) composerFilepath.value = tpl.filepath;
       composerCode.value = tpl.code;
@@ -1808,6 +2000,18 @@
     composerFileInput.addEventListener("change", () => {
       const file = composerFileInput.files && composerFileInput.files[0];
       if (!file) return;
+      clearResult();
+      if (file.size > MAX_UPLOAD_BYTES) {
+        showResult("error", `<span>File exceeds the 256 KB upload limit (${Math.ceil(file.size / 1024)} KB).</span>`);
+        composerFileInput.value = "";
+        return;
+      }
+      const ext = file.name.includes(".") ? file.name.split(".").pop().toLowerCase() : "";
+      if (!ALLOWED_NAMES.has(file.name) && !ALLOWED_EXTS.has(ext)) {
+        showResult("error", `<span>Unsupported file type for <span class="code-inline">${esc(file.name)}</span>.</span>`);
+        composerFileInput.value = "";
+        return;
+      }
       composerFilepath.value = file.name;
       composerFilenameHint.textContent = `${file.name} (${file.size} B)`;
       const reader = new FileReader();
@@ -1830,26 +2034,98 @@
         await navigator.clipboard.writeText(full);
         composerStatus.textContent = "Copied formatted Markdown to clipboard";
         setTimeout(() => {
-          composerStatus.textContent = "Ready to export or open on GitHub";
+          composerStatus.textContent = currentUser
+            ? `Authenticated as @${currentUser.login}`
+            : "Sign in with GitHub or copy Markdown";
         }, 2000);
       } catch (_) {}
     });
 
     composerSubmit.addEventListener("click", async () => {
-      const title = encodeURIComponent(composerTitle.value.trim());
-      const bodyText = buildMarkdownBody();
-      const body = encodeURIComponent(bodyText);
-      const repo = "https://github.com/Ducthinh2014123/apt-everywhere";
-      if (composerMode === "issue") {
-        window.open(`${repo}/issues/new?title=${title}&body=${body}`, "_blank", "noopener,noreferrer");
-      } else {
-        if (bodyText) {
-          try { await navigator.clipboard.writeText(bodyText); } catch (_) {}
+      if (isSubmitting) return;
+      clearResult();
+
+      if (!currentUser) {
+        showResult("error", `<span>Sign in with GitHub first to submit directly, or use Copy Markdown.</span><a class="btn btn-sm btn-primary" href="/api/auth/login">Sign in with GitHub</a>`);
+        return;
+      }
+
+      const title = composerTitle.value.trim();
+      if (!title) {
+        showResult("error", "<span>Title is required before submitting.</span>");
+        composerTitle.focus();
+        return;
+      }
+
+      isSubmitting = true;
+      composerSubmit.disabled = true;
+      const prevLabel = composerSubmit.textContent;
+      composerSubmit.textContent = composerMode === "pr" ? "Creating fork & PR..." : "Submitting issue...";
+
+      try {
+        if (composerMode === "issue") {
+          const body = composerDesc.value.trim();
+          if (!body) {
+            showResult("error", "<span>Description is required for an issue.</span>");
+            return;
+          }
+          const res = await fetch("/api/issue", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              title,
+              body,
+              category: issueCategory.value,
+            }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.url) {
+            showResult("error", `<span>${esc(data.error || `Request failed (${res.status}).`)}</span>`);
+            return;
+          }
+          showResult(
+            "success",
+            `<div><div>Issue #${esc(String(data.number))} created</div><a class="result-link" href="${esc(data.url)}" target="_blank" rel="noreferrer">${esc(data.url)}</a></div><a class="btn btn-sm btn-primary" href="${esc(data.url)}" target="_blank" rel="noreferrer">Open issue</a>`
+          );
+          composerStatus.textContent = `Submitted issue #${data.number}`;
+        } else {
+          const filepath = composerFilepath.value.trim();
+          const content = composerCode.value;
+          if (!filepath || !content.trim()) {
+            showResult("error", "<span>Target file path and file content are required for a Pull Request.</span>");
+            return;
+          }
+          const res = await fetch("/api/pr", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              title,
+              body: composerDesc.value.trim(),
+              filepath,
+              content,
+            }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.url) {
+            showResult("error", `<span>${esc(data.error || `Request failed (${res.status}).`)}</span>`);
+            return;
+          }
+          showResult(
+            "success",
+            `<div><div>Pull request #${esc(String(data.number))} opened</div><a class="result-link" href="${esc(data.url)}" target="_blank" rel="noreferrer">${esc(data.url)}</a></div><a class="btn btn-sm btn-primary" href="${esc(data.url)}" target="_blank" rel="noreferrer">Open pull request</a>`
+          );
+          composerStatus.textContent = `Opened PR #${data.number}`;
         }
-        composerStatus.textContent = "PR description copied — opening GitHub compare";
-        window.open(`${repo}/compare`, "_blank", "noopener,noreferrer");
+      } catch (err) {
+        showResult("error", `<span>Network error: ${esc(err?.message || "Failed to reach API")}</span>`);
+      } finally {
+        isSubmitting = false;
+        composerSubmit.disabled = false;
+        composerSubmit.textContent = prevLabel;
       }
     });
+
+    loadSession();
   </script>
 </body>
 </html>
