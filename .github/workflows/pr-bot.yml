@@ -1,0 +1,171 @@
+name: PR Labeler & Bot
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  pull-requests: write
+  issues: write
+
+jobs:
+  triage:
+    name: Bot / triage & labels
+    runs-on: ubuntu-latest
+    steps:
+      - name: Classify PR, sync labels, and post review note
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const pr = context.payload.pull_request;
+            const prNumber = pr.number;
+
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              owner,
+              repo,
+              pull_number: prNumber,
+              per_page: 100,
+            });
+            const paths = files.map((f) => f.filename);
+
+            const hasRust = paths.some((p) => p.endsWith(".rs") || p === "Cargo.toml" || p === "Cargo.lock");
+            const hasMappings = paths.some((p) => p === "mappings.json" || p.startsWith("scripts/"));
+            const hasWeb = paths.some((p) => p.startsWith("docs/") || p.startsWith("functions/"));
+            const hasDocs = paths.some((p) => p.endsWith(".md") || p.startsWith("docs/"));
+            const hasCi = paths.some((p) => p.startsWith(".github/"));
+            const needsRebuild = hasRust || paths.includes("mappings.json");
+
+            const LABEL_DEFS = {
+              "1.topic: rust": "dea584",
+              "1.topic: mappings": "4cc38a",
+              "1.topic: web": "5ea2ff",
+              "2.has: documentation": "a1a1a6",
+              "2.has: ci": "85858b",
+              "3.rebuild: linux": "d8b467",
+              "3.rebuild: darwin": "d8b467",
+              "3.rebuild: windows": "d8b467",
+              "4.needs: reviewer": "ededed",
+              "5.by: maintainer": "4cc38a",
+              "5.by: contributor": "5ea2ff",
+            };
+
+            const desired = new Set();
+            if (hasRust) desired.add("1.topic: rust");
+            if (hasMappings) desired.add("1.topic: mappings");
+            if (hasWeb) desired.add("1.topic: web");
+            if (hasDocs) desired.add("2.has: documentation");
+            if (hasCi) desired.add("2.has: ci");
+            if (needsRebuild) {
+              desired.add("3.rebuild: linux");
+              desired.add("3.rebuild: darwin");
+              desired.add("3.rebuild: windows");
+            }
+            if (!pr.draft) desired.add("4.needs: reviewer");
+            desired.add(
+              pr.user.login.toLowerCase() === owner.toLowerCase()
+                ? "5.by: maintainer"
+                : "5.by: contributor"
+            );
+
+            // Ensure labels exist before assigning
+            for (const name of desired) {
+              try {
+                await github.rest.issues.getLabel({ owner, repo, name });
+              } catch {
+                await github.rest.issues.createLabel({
+                  owner,
+                  repo,
+                  name,
+                  color: LABEL_DEFS[name] || "85858b",
+                });
+              }
+            }
+
+            const existing = pr.labels.map((l) => l.name);
+            const toAdd = [...desired].filter((l) => !existing.includes(l));
+            const managed = Object.keys(LABEL_DEFS);
+            const toRemove = existing.filter((l) => managed.includes(l) && !desired.has(l));
+
+            if (toAdd.length > 0) {
+              await github.rest.issues.addLabels({
+                owner,
+                repo,
+                issue_number: prNumber,
+                labels: toAdd,
+              });
+            }
+            for (const name of toRemove) {
+              try {
+                await github.rest.issues.removeLabel({
+                  owner,
+                  repo,
+                  issue_number: prNumber,
+                  name,
+                });
+              } catch {}
+            }
+
+            const notes = [];
+            if (hasDocs) {
+              notes.push(
+                "- **Documentation:** Keep copy direct and specific. Show working CLI examples first, avoid filler words, and verify links."
+              );
+            }
+            if (hasMappings) {
+              notes.push(
+                "- **Mappings:** Key entries by Debian/Ubuntu package name in `mappings.json`, keep existing entries intact, and ensure valid JSON."
+              );
+            }
+            if (hasRust) {
+              notes.push(
+                "- **Rust & Backends:** Ensure `cargo fmt --all -- --check`, `cargo clippy --all-targets -- -D warnings`, and `cargo test` pass."
+              );
+            }
+            if (hasWeb) {
+              notes.push(
+                "- **Web & Functions:** Check `functions/**/*.js` with `node --check` and keep all OAuth tokens server-side."
+              );
+            }
+            if (notes.length === 0) {
+              notes.push("- Wait for `Summary / ready-to-merge` checks to pass before review.");
+            }
+
+            const rebuildText = needsRebuild
+              ? "Required (`linux`, `darwin`, `windows`)"
+              : "Not required (no binary or embedded mapping changes)";
+
+            const marker = "<!-- apt-everywhere-bot -->";
+            const body = [
+              marker,
+              `Thanks for opening this pull request, @${pr.user.login}.`,
+              "",
+              `**Files changed:** ${paths.length} | **Binary rebuild:** ${rebuildText}`,
+              "",
+              ...notes,
+              "",
+              "CI checks run in `PR Check`; release tags are created only after merge to `main`.",
+            ].join("\n");
+
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner,
+              repo,
+              issue_number: prNumber,
+              per_page: 100,
+            });
+            const botComment = comments.find((c) => c.body && c.body.includes(marker));
+            if (botComment) {
+              await github.rest.issues.updateComment({
+                owner,
+                repo,
+                comment_id: botComment.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner,
+                repo,
+                issue_number: prNumber,
+                body,
+              });
+            }

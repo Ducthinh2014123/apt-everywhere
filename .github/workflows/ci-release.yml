@@ -12,6 +12,7 @@ on:
       - "docs/**"
       - "functions/**"
       - ".github/workflows/pr-check.yml"
+      - ".github/workflows/pr-bot.yml"
       - ".github/workflows/weekly-repology-sync.yml"
   workflow_dispatch:
 
