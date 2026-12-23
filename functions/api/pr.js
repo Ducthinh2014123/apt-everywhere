@@ -10,6 +10,14 @@ import {
 
 const MAX_CONTENT_BYTES = 256 * 1024;
 
+const VALID_PR_CATEGORIES = new Map([
+  ["mapping", "Mapping contribution"],
+  ["backend", "Backend support"],
+  ["docs", "Documentation"],
+  ["ci", "CI & Automation"],
+  ["web", "Website & UI"],
+]);
+
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -54,6 +62,8 @@ export async function onRequestPost({ request, env }) {
   const body = typeof payload?.body === "string" ? payload.body.trim() : "";
   const filepath = validateRepoPath(payload?.filepath);
   const content = typeof payload?.content === "string" ? payload.content : "";
+  const categoryKey = typeof payload?.category === "string" ? payload.category.trim().toLowerCase() : "";
+  const categoryLabel = VALID_PR_CATEGORIES.get(categoryKey);
 
   if (!title || title.length > 200) {
     return jsonResponse({ error: "PR title must be between 1 and 200 characters." }, 400);
@@ -171,6 +181,8 @@ export async function onRequestPost({ request, env }) {
   }
 
   const headRef = isUpstreamOwner ? branchName : `${targetOwner}:${branchName}`;
+  const prBodyBase = body || `Updates \`${filepath}\`.`;
+  const prBody = categoryLabel ? `**Category:** ${categoryLabel}\n\n${prBodyBase}` : prBodyBase;
   const prRes = await githubRequest(
     `/repos/${UPSTREAM_OWNER}/${UPSTREAM_REPO}/pulls`,
     session.access_token,
@@ -178,7 +190,7 @@ export async function onRequestPost({ request, env }) {
       method: "POST",
       body: {
         title,
-        body: body || `Updates \`${filepath}\`.`,
+        body: prBody,
         head: headRef,
         base: UPSTREAM_BASE,
       },

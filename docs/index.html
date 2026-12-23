@@ -1430,15 +1430,24 @@
                 <input class="text-input" id="composer-title" type="text" placeholder="feat(mapping): add package mapping for ...">
               </div>
 
-              <div class="field-group" id="issue-category-group" hidden>
+              <div class="field-group" id="issue-category-group">
                 <label class="field-label" for="issue-category">
                   <span>Category</span>
+                  <span class="field-hint" id="category-mode-hint">Pull Request category</span>
                 </label>
                 <select class="text-input" id="issue-category">
-                  <option value="bug">Bug report</option>
-                  <option value="feature">Feature request</option>
-                  <option value="mapping">Mapping contribution</option>
-                  <option value="backend">Backend support</option>
+                  <optgroup label="Pull Request">
+                    <option value="mapping" selected>Mapping contribution (PR)</option>
+                    <option value="backend">Backend support (PR)</option>
+                    <option value="docs">Documentation (PR)</option>
+                    <option value="ci">CI &amp; Automation (PR)</option>
+                    <option value="web">Website &amp; UI (PR)</option>
+                  </optgroup>
+                  <optgroup label="Issue">
+                    <option value="bug">Bug report (Issue)</option>
+                    <option value="feature">Feature request (Issue)</option>
+                    <option value="question">Question / Support (Issue)</option>
+                  </optgroup>
                 </select>
               </div>
 
@@ -1520,6 +1529,36 @@
                 </p>
                 <span class="guideline-meta">Files: src/detect.rs, src/backend.rs</span>
               </button>
+              <button type="button" class="guideline-item" data-template="docs">
+                <div class="guideline-top">
+                  <span class="guideline-title">Documentation</span>
+                  <span class="guideline-tag">PR</span>
+                </div>
+                <p class="guideline-desc">
+                  Update <span class="code-inline">README.md</span> or packaging docs with clear CLI examples, accurate flags, and working links.
+                </p>
+                <span class="guideline-meta">File: README.md</span>
+              </button>
+              <button type="button" class="guideline-item" data-template="ci">
+                <div class="guideline-top">
+                  <span class="guideline-title">CI &amp; Automation</span>
+                  <span class="guideline-tag">PR</span>
+                </div>
+                <p class="guideline-desc">
+                  Improve GitHub Actions workflows or <span class="code-inline">scripts/sync_repology.py</span> without altering release tag safety.
+                </p>
+                <span class="guideline-meta">Files: .github/workflows/*, scripts/*</span>
+              </button>
+              <button type="button" class="guideline-item" data-template="web">
+                <div class="guideline-top">
+                  <span class="guideline-title">Website &amp; UI</span>
+                  <span class="guideline-tag">PR</span>
+                </div>
+                <p class="guideline-desc">
+                  Refine <span class="code-inline">docs/index.html</span> or Cloudflare Pages Functions in <span class="code-inline">functions/</span> while preserving the dark graphite design.
+                </p>
+                <span class="guideline-meta">Files: docs/index.html, functions/*</span>
+              </button>
               <button type="button" class="guideline-item" data-template="bug">
                 <div class="guideline-top">
                   <span class="guideline-title">Bug report</span>
@@ -1539,6 +1578,16 @@
                   Propose new <span class="code-inline">apt</span> subcommands, flags, or Tier 3 heuristic rules with concrete before/after examples.
                 </p>
                 <span class="guideline-meta">Subcommands, flags, or heuristics</span>
+              </button>
+              <button type="button" class="guideline-item" data-template="question">
+                <div class="guideline-top">
+                  <span class="guideline-title">Question / Support</span>
+                  <span class="guideline-tag">Issue</span>
+                </div>
+                <p class="guideline-desc">
+                  Ask about installation on your distro, custom <span class="code-inline">--backend</span> overrides, shell aliases, or Repology sync behavior.
+                </p>
+                <span class="guideline-meta">General usage &amp; troubleshooting</span>
               </button>
             </div>
           </aside>
@@ -1803,8 +1852,8 @@
     const authActions = document.getElementById("auth-actions");
     const composerTitle = document.getElementById("composer-title");
     const composerBranchHint = document.getElementById("composer-branch-hint");
-    const issueCategoryGroup = document.getElementById("issue-category-group");
     const issueCategory = document.getElementById("issue-category");
+    const categoryModeHint = document.getElementById("category-mode-hint");
     const prCodeGroup = document.getElementById("pr-code-group");
     const composerFilepath = document.getElementById("composer-filepath");
     const composerFileInput = document.getElementById("composer-file-input");
@@ -1911,33 +1960,11 @@
       }
     }
 
-    function setComposerMode(mode) {
-      composerMode = mode;
-      document.querySelectorAll("#composer-mode-tabs .tab-btn").forEach((b) => {
-        b.setAttribute("aria-selected", b.dataset.mode === mode ? "true" : "false");
-      });
-      const isPr = composerMode === "pr";
-      prCodeGroup.hidden = !isPr;
-      issueCategoryGroup.hidden = isPr;
-      composerBranchHint.textContent = isPr ? "base: main" : "GitHub Issue";
-      composerTitle.placeholder = isPr
-        ? "feat(mapping): add package mapping for ..."
-        : "bug: untranslated package or flag on ...";
-      composerSubmit.textContent = isPr ? "Submit PR via GitHub" : "Submit issue via GitHub";
-      clearResult();
-      updatePreviewAndCount();
-    }
-
-    document.getElementById("composer-mode-tabs").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-mode]");
-      if (!btn) return;
-      setComposerMode(btn.dataset.mode);
-    });
-
     const TEMPLATES = {
       mapping: {
         mode: "pr",
         category: "mapping",
+        placeholder: "feat(mapping): add package mapping for ...",
         title: "feat(mapping): add package mapping for <pkg>",
         filepath: "mappings.json",
         code: '{\n  "example-deb-pkg": {\n    "pacman": "example-arch-pkg",\n    "dnf": "example-fedora-pkg",\n    "zypper": "example-suse-pkg"\n  }\n}',
@@ -1946,14 +1973,43 @@
       backend: {
         mode: "pr",
         category: "backend",
+        placeholder: "feat(backend): add support for ...",
         title: "feat(backend): add support for <backend>",
         filepath: "src/backend.rs",
         code: "",
         desc: "### Summary\n- Add `<backend>` to `BackendKind` in `src/detect.rs` and `translate()` in `src/backend.rs`.\n\n### Checklist\n- [ ] `cargo test` passes\n- [ ] `cargo clippy --all-targets -- -D warnings` passes"
       },
+      docs: {
+        mode: "pr",
+        category: "docs",
+        placeholder: "docs: update installation or usage guide for ...",
+        title: "docs: update <section>",
+        filepath: "README.md",
+        code: "",
+        desc: "### Summary\n- Clarify instructions or add verified CLI examples in `README.md`."
+      },
+      ci: {
+        mode: "pr",
+        category: "ci",
+        placeholder: "ci: improve workflow or Repology sync for ...",
+        title: "ci: update <workflow>",
+        filepath: ".github/workflows/pr-check.yml",
+        code: "",
+        desc: "### Summary\n- Describe workflow or sync script improvement.\n\n### Safety\n- Confirmed `ci-release.yml` release triggers remain isolated to `main`."
+      },
+      web: {
+        mode: "pr",
+        category: "web",
+        placeholder: "feat(web): update portal or Cloudflare Function ...",
+        title: "feat(web): update <component>",
+        filepath: "docs/index.html",
+        code: "",
+        desc: "### Summary\n- Describe UI or Cloudflare Pages Function change.\n\n### Checks\n- [ ] `node --check` passes on modified `functions/*.js`"
+      },
       bug: {
         mode: "issue",
         category: "bug",
+        placeholder: "bug: untranslated package or flag on ...",
         title: "bug: <short description>",
         filepath: "",
         code: "",
@@ -1962,26 +2018,80 @@
       feature: {
         mode: "issue",
         category: "feature",
+        placeholder: "feat: support apt command or rule ...",
         title: "feat: <short description>",
         filepath: "",
         code: "",
         desc: "### Proposed command or rule\nDescribe the apt flag, subcommand, or heuristic rule.\n\n### Example\n- Input: `apt ...`\n- Expected native command: `...`"
+      },
+      question: {
+        mode: "issue",
+        category: "question",
+        placeholder: "question: how to configure or install on ...",
+        title: "question: <topic>",
+        filepath: "",
+        code: "",
+        desc: "### Environment\n- OS / Distro: \n- Installation method (`cargo`, `obs`, `copr`, `ppa`, `nix`, `binary`): \n\n### Question\n"
       }
     };
+
+    function setComposerMode(mode, syncCategory = true) {
+      composerMode = mode;
+      document.querySelectorAll("#composer-mode-tabs .tab-btn").forEach((b) => {
+        b.setAttribute("aria-selected", b.dataset.mode === mode ? "true" : "false");
+      });
+      const isPr = composerMode === "pr";
+      prCodeGroup.hidden = !isPr;
+      composerBranchHint.textContent = isPr ? "base: main" : "GitHub Issue";
+      categoryModeHint.textContent = isPr ? "Pull Request category" : "Issue category";
+      composerSubmit.textContent = isPr ? "Submit PR via GitHub" : "Submit issue via GitHub";
+
+      if (syncCategory) {
+        const currentTpl = TEMPLATES[issueCategory.value];
+        if (!currentTpl || currentTpl.mode !== mode) {
+          issueCategory.value = isPr ? "mapping" : "bug";
+        }
+      }
+      const activeTpl = TEMPLATES[issueCategory.value];
+      if (activeTpl) {
+        composerTitle.placeholder = activeTpl.placeholder;
+      }
+      clearResult();
+      updatePreviewAndCount();
+    }
+
+    function applyCategorySelection(catKey, loadTemplateBody) {
+      const tpl = TEMPLATES[catKey];
+      if (!tpl) return;
+      issueCategory.value = catKey;
+      setComposerMode(tpl.mode, false);
+      if (tpl.filepath) composerFilepath.value = tpl.filepath;
+      if (loadTemplateBody) {
+        composerTitle.value = tpl.title;
+        composerCode.value = tpl.code;
+        composerDesc.value = tpl.desc;
+        composerStatus.textContent = `Loaded ${catKey} template`;
+      } else {
+        composerStatus.textContent = `Selected ${catKey} (${tpl.mode.toUpperCase()})`;
+      }
+      updatePreviewAndCount();
+    }
+
+    document.getElementById("composer-mode-tabs").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-mode]");
+      if (!btn) return;
+      setComposerMode(btn.dataset.mode, true);
+    });
+
+    issueCategory.addEventListener("change", () => {
+      const shouldFill = !composerTitle.value.trim() && !composerDesc.value.trim();
+      applyCategorySelection(issueCategory.value, shouldFill);
+    });
 
     document.getElementById("guideline-templates").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-template]");
       if (!btn) return;
-      const tpl = TEMPLATES[btn.dataset.template];
-      if (!tpl) return;
-      setComposerMode(tpl.mode);
-      issueCategory.value = tpl.category;
-      composerTitle.value = tpl.title;
-      if (tpl.filepath) composerFilepath.value = tpl.filepath;
-      composerCode.value = tpl.code;
-      composerDesc.value = tpl.desc;
-      composerStatus.textContent = `Loaded ${btn.dataset.template} template`;
-      updatePreviewAndCount();
+      applyCategorySelection(btn.dataset.template, true);
     });
 
     document.getElementById("editor-view-tabs").addEventListener("click", (e) => {
@@ -2103,6 +2213,7 @@
               body: composerDesc.value.trim(),
               filepath,
               content,
+              category: issueCategory.value,
             }),
           });
           const data = await res.json().catch(() => ({}));

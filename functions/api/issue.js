@@ -4,8 +4,12 @@ import { githubRequest, UPSTREAM_OWNER, UPSTREAM_REPO } from "../_lib/github.js"
 const VALID_CATEGORIES = new Map([
   ["bug", "Bug report"],
   ["feature", "Feature request"],
+  ["question", "Question / Support"],
   ["mapping", "Mapping contribution"],
   ["backend", "Backend support"],
+  ["docs", "Documentation"],
+  ["ci", "CI & Automation"],
+  ["web", "Website & UI"],
 ]);
 
 export async function onRequestPost({ request, env }) {
