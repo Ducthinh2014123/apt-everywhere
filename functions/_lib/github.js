@@ -47,19 +47,27 @@ export function utf8ToBase64(text) {
 
 export async function githubRequest(path, token, options = {}) {
   const url = path.startsWith("https://") ? path : `https://api.github.com${path}`;
-  const res = await fetch(url, {
-    method: options.method || "GET",
-    signal: AbortSignal.timeout(8000),
-    headers: {
-      Accept: "application/vnd.github+json",
-      Authorization: `Bearer ${token}`,
-      "User-Agent": "apt-everywhere-portal",
-      "X-GitHub-Api-Version": "2022-11-28",
-      ...(options.body ? { "Content-Type": "application/json" } : {}),
-      ...(options.headers || {}),
-    },
-    body: options.body ? JSON.stringify(options.body) : undefined,
-  });
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+
+  let res;
+  try {
+    res = await fetch(url, {
+      method: options.method || "GET",
+      signal: controller.signal,
+      headers: {
+        Accept: "application/vnd.github+json",
+        Authorization: `Bearer ${token}`,
+        "User-Agent": "apt-everywhere-portal",
+        "X-GitHub-Api-Version": "2022-11-28",
+        ...(options.body ? { "Content-Type": "application/json" } : {}),
+        ...(options.headers || {}),
+      },
+      body: options.body ? JSON.stringify(options.body) : undefined,
+    });
+  } finally {
+    clearTimeout(timer);
+  }
 
   const text = await res.text();
   let data = null;
