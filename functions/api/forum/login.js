@@ -4,6 +4,7 @@ import {
   readJsonBody,
   requireDb,
   setForumCookie,
+  timingSafeEqual,
   verifyPassword,
 } from "../../_lib/forum.js";
 
@@ -43,6 +44,23 @@ export async function onRequestPost(context) {
   const now = Math.floor(Date.now() / 1000);
   if (row.banned_until === -1 || (row.banned_until && row.banned_until > now)) {
     return jsonResponse({ error: formatBanMessage(row.banned_until, row.ban_reason) }, 403);
+  }
+
+  if (row.role === "co-owner" && env.ADMIN_SHA256) {
+    const provided = typeof body.admin_sha256 === "string" ? body.admin_sha256.trim().toLowerCase() : "";
+    const expected = env.ADMIN_SHA256.trim().toLowerCase();
+    if (!provided) {
+      return jsonResponse(
+        { error: "Co-owner account requires your SHA-256 verification key.", requiresSha256: true },
+        403
+      );
+    }
+    if (!timingSafeEqual(provided, expected)) {
+      return jsonResponse(
+        { error: "Invalid SHA-256 verification key.", requiresSha256: true },
+        401
+      );
+    }
   }
 
   const user = {

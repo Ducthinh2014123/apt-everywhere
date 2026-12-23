@@ -569,6 +569,10 @@
           <label for="authPassword">Password</label>
           <input id="authPassword" name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128">
         </div>
+        <div class="field" id="sha256Field" style="display:none;">
+          <label for="authSha256">Admin SHA-256 key</label>
+          <input id="authSha256" name="admin_sha256" type="password" autocomplete="off" placeholder="Paste your 64-char SHA-256 key">
+        </div>
         <button type="submit" class="btn-primary" id="authSubmitBtn">Log in</button>
       </form>
       <div class="modal-switch" id="authSwitchRow">
@@ -628,6 +632,8 @@
       const emailField = document.getElementById("emailField");
       const authEmail = document.getElementById("authEmail");
       const authPassword = document.getElementById("authPassword");
+      const sha256Field = document.getElementById("sha256Field");
+      const authSha256 = document.getElementById("authSha256");
       const authSubmitBtn = document.getElementById("authSubmitBtn");
       const authSwitchRow = document.getElementById("authSwitchRow");
       const navButtons = Array.from(document.querySelectorAll(".hn-nav button[data-tab]"));
@@ -706,6 +712,9 @@
         authTitle.textContent = isReg ? "Create account" : "Log in";
         emailField.style.display = isReg ? "block" : "none";
         authEmail.required = isReg;
+        sha256Field.style.display = "none";
+        authSha256.required = false;
+        authSha256.value = "";
         authPassword.autocomplete = isReg ? "new-password" : "current-password";
         authSubmitBtn.textContent = isReg ? "Register" : "Log in";
         authSwitchRow.innerHTML = isReg
@@ -738,6 +747,8 @@
         };
         if (authMode === "register") {
           payload.email = authEmail.value.trim();
+        } else if (sha256Field.style.display !== "none") {
+          payload.admin_sha256 = authSha256.value.trim();
         }
 
         try {
@@ -749,6 +760,12 @@
           });
           const data = await res.json();
           if (!res.ok) {
+            if (data.requiresSha256 && authMode === "login") {
+              sha256Field.style.display = "block";
+              authSha256.required = true;
+              authSubmitBtn.textContent = "Verify & Log in";
+              authSha256.focus();
+            }
             authError.textContent = data.error || "Authentication failed.";
             authError.style.display = "block";
             return;
