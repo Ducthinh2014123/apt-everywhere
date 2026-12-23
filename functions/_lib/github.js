@@ -49,6 +49,7 @@ export async function githubRequest(path, token, options = {}) {
   const url = path.startsWith("https://") ? path : `https://api.github.com${path}`;
   const res = await fetch(url, {
     method: options.method || "GET",
+    signal: AbortSignal.timeout(8000),
     headers: {
       Accept: "application/vnd.github+json",
       Authorization: `Bearer ${token}`,
