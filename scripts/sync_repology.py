@@ -184,31 +184,138 @@ def fetch_projects(start_from: str, limit: int, retries: int = 5) -> dict:
     return {}
 
 
+import re
+
+SUBPKG_SUFFIXES = (
+    "-tests",
+    "-test",
+    "-doc",
+    "-docs",
+    "-dbg",
+    "-debuginfo",
+    "-debugsource",
+    "-devel",
+    "-dev",
+    "-examples",
+    "-common",
+    "-data",
+    "-tk",
+    "-idle",
+    "-curses",
+    "-dbm",
+    "-sqlite3",
+)
+
+SUBPKG_PREFIXES = ("mingw-w64-", "lib32-")
+
+STATUS_RANK = {
+    "newest": 0,
+    "unique": 1,
+    "devel": 2,
+    "outdated": 3,
+    "legacy": 4,
+}
+
+
+def extract_version_hint(pkg_name: str) -> str | None:
+    """Extract an explicit version like '3.10' or '19' from a Debian package name."""
+    m = re.search(r"(\d+\.\d+)(?!\d)", pkg_name)
+    if m:
+        return m.group(1)
+    m = re.search(r"-(\d{2,})(?:$|-)", pkg_name)
+    if m:
+        return m.group(1)
+    return None
+
+
+def version_matches(candidate_name: str, entry_version: str, want_ver: str) -> bool:
+    compact = want_ver.replace(".", "")
+    underscored = want_ver.replace(".", "_")
+    norm_name = candidate_name.lower()
+    if want_ver in norm_name or compact in norm_name or underscored in norm_name:
+        return True
+    if entry_version and (entry_version == want_ver or entry_version.startswith(f"{want_ver}.")):
+        return True
+    return False
+
+
+def entry_candidate_names(entry: dict) -> list[str]:
+    names = []
+    if entry.get("binname"):
+        names.append(entry["binname"])
+    elif isinstance(entry.get("binnames"), list):
+        names.extend(n for n in entry["binnames"] if isinstance(n, str) and n)
+    if entry.get("srcname"):
+        src = entry["srcname"].split("/")[-1]
+        if src and src not in names:
+            names.append(src)
+    return names
+
+
+def pick_best_package(
+    entries: list[dict],
+    proj_name: str,
+    deb_pkg: str,
+) -> str | None:
+    want_ver = extract_version_hint(deb_pkg)
+    deb_has_subpkg = any(deb_pkg.endswith(s) for s in SUBPKG_SUFFIXES)
+    deb_has_prefix = any(deb_pkg.startswith(p) for p in SUBPKG_PREFIXES)
+
+    candidates = []
+    for e in entries:
+        status_rank = STATUS_RANK.get(e.get("status", ""), 5)
+        repo_rank = 1 if e.get("repo") == "aur" else 0
+        entry_ver = e.get("version", "") or ""
+        src = (e.get("srcname") or "").split("/")[-1]
+        for name in entry_candidate_names(e):
+            if not deb_has_subpkg and any(name.endswith(s) for s in SUBPKG_SUFFIXES):
+                continue
+            if not deb_has_prefix and any(name.startswith(p) for p in SUBPKG_PREFIXES):
+                continue
+            if want_ver and not version_matches(name, entry_ver, want_ver):
+                continue
+            # Prefer exact project/srcname match over unrelated subpackages
+            exact_rank = 0 if (name == proj_name or name == src) else 1
+            candidates.append((repo_rank, exact_rank, status_rank, len(name), name))
+
+    if not candidates:
+        return None
+    candidates.sort()
+    return candidates[0][4]
+
+
 def extract_mappings(projects: dict, table: dict) -> None:
-    for _proj_name, entries in projects.items():
-        deb_names = {
-            e.get("binname") or e.get("srcname")
-            for e in entries
-            if is_debian_repo(e.get("repo", "")) and (e.get("binname") or e.get("srcname"))
-        }
+    for proj_name, entries in projects.items():
+        deb_entries = [e for e in entries if is_debian_repo(e.get("repo", ""))]
+        if not deb_entries:
+            continue
+
+        deb_names = set()
+        for e in deb_entries:
+            for n in entry_candidate_names(e):
+                if not any(n.endswith(s) for s in ("-dbg", "-debuginfo", "-debugsource")):
+                    deb_names.add(n)
         if not deb_names:
             continue
 
-        backend_names = {}
+        by_backend: dict[str, list[dict]] = {}
         for entry in entries:
             backend = map_repo_to_backend(entry.get("repo", ""))
-            pkg = entry.get("binname") or entry.get("srcname")
-            if backend and pkg and backend not in backend_names:
-                backend_names[backend] = pkg
+            if backend:
+                by_backend.setdefault(backend, []).append(entry)
 
-        if not backend_names:
+        if not by_backend:
             continue
 
         for deb_pkg in deb_names:
-            diff = {b: p for b, p in backend_names.items() if p != deb_pkg}
-            if diff:
+            picked = {}
+            for backend, b_entries in by_backend.items():
+                pkg = pick_best_package(b_entries, proj_name, deb_pkg)
+                if pkg and pkg != deb_pkg:
+                    picked[backend] = pkg
+            if picked:
                 entry = table.setdefault(deb_pkg, {})
-                for b, p in diff.items():
+                for b, p in picked.items():
                     entry.setdefault(b, p)
 
 
