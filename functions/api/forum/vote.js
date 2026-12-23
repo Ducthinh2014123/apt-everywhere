@@ -1,5 +1,5 @@
 import { jsonResponse } from "../../_lib/auth.js";
-import { getForumSession, readJsonBody, requireDb } from "../../_lib/forum.js";
+import { getActiveUser, getForumSession, readJsonBody, requireDb } from "../../_lib/forum.js";
 
 export async function onRequestPost(context) {
   const { request, env } = context;
@@ -10,6 +10,8 @@ export async function onRequestPost(context) {
   if (!session) {
     return jsonResponse({ error: "Please log in to vote." }, 401);
   }
+  const active = await getActiveUser(env, session.uid);
+  if (active.error) return active.error;
 
   const body = await readJsonBody(request);
   if (!body) return jsonResponse({ error: "Invalid JSON body." }, 400);

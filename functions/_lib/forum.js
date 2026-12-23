@@ -106,3 +106,42 @@ export function validateUsername(username) {
 export function validateEmail(email) {
   return typeof email === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) && email.length <= 120;
 }
+
+export function formatBanMessage(bannedUntil, banReason) {
+  const reasonPart = banReason ? ` Reason: ${banReason}` : "";
+  if (bannedUntil === -1) {
+    return `Account is permanently banned.${reasonPart}`;
+  }
+  const untilDate = new Date(bannedUntil * 1000).toISOString().slice(0, 16).replace("T", " ") + " UTC";
+  return `Account is banned until ${untilDate}.${reasonPart}`;
+}
+
+export async function getActiveUser(env, uid) {
+  const row = await env.FORUM_DB.prepare(
+    "SELECT id, username, karma, role, banned_until, ban_reason FROM users WHERE id = ? LIMIT 1"
+  )
+    .bind(uid)
+    .first();
+  if (!row) {
+    return { error: jsonResponse({ error: "User not found." }, 401) };
+  }
+  const now = Math.floor(Date.now() / 1000);
+  if (row.banned_until === -1 || (row.banned_until && row.banned_until > now)) {
+    return { error: jsonResponse({ error: formatBanMessage(row.banned_until, row.ban_reason) }, 403) };
+  }
+  return { user: row };
+}
+
+export async function requireCoOwner(request, env) {
+  const session = await getForumSession(request, env);
+  if (!session) {
+    return { error: jsonResponse({ error: "Authentication required." }, 401) };
+  }
+  const active = await getActiveUser(env, session.uid);
+  if (active.error) return active;
+  if (active.user.role !== "co-owner") {
+    return { error: jsonResponse({ error: "Co-owner permission required." }, 403) };
+  }
+  return { user: active.user };
+}
+

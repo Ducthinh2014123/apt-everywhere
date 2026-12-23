@@ -1,5 +1,5 @@
 import { jsonResponse } from "../../_lib/auth.js";
-import { getForumSession, readJsonBody, requireDb } from "../../_lib/forum.js";
+import { getActiveUser, getForumSession, readJsonBody, requireDb } from "../../_lib/forum.js";
 
 const VALID_CATEGORIES = new Set(["story", "ask", "show", "jobs"]);
 
@@ -14,7 +14,7 @@ export async function onRequestGet(context) {
   const uid = session ? session.uid : 0;
 
   let query = `
-    SELECT p.id, p.category, p.title, p.url, p.text, p.points, p.comment_count, p.created_at,
+    SELECT p.id, p.category, p.title, p.url, p.text, p.points, p.comment_count, p.pinned, p.locked, p.created_at,
            u.username AS author, u.role AS author_role,
            EXISTS(SELECT 1 FROM votes v WHERE v.post_id = p.id AND v.user_id = ?) AS voted
     FROM posts p
@@ -38,9 +38,9 @@ export async function onRequestGet(context) {
   }
 
   if (tab === "past") {
-    query += " ORDER BY p.points DESC, p.created_at DESC LIMIT 60";
+    query += " ORDER BY p.pinned DESC, p.points DESC, p.created_at DESC LIMIT 60";
   } else {
-    query += " ORDER BY p.created_at DESC LIMIT 60";
+    query += " ORDER BY p.pinned DESC, p.created_at DESC LIMIT 60";
   }
 
   const { results } = await env.FORUM_DB.prepare(query).bind(...params).all();
@@ -56,6 +56,8 @@ export async function onRequestPost(context) {
   if (!session) {
     return jsonResponse({ error: "Please log in to submit a post." }, 401);
   }
+  const active = await getActiveUser(env, session.uid);
+  if (active.error) return active.error;
 
   const body = await readJsonBody(request);
   if (!body) return jsonResponse({ error: "Invalid JSON body." }, 400);

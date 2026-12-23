@@ -1,5 +1,6 @@
 import { jsonResponse } from "../../_lib/auth.js";
 import {
+  formatBanMessage,
   readJsonBody,
   requireDb,
   setForumCookie,
@@ -25,7 +26,7 @@ export async function onRequestPost(context) {
   }
 
   const row = await env.FORUM_DB.prepare(
-    "SELECT id, username, password_hash, password_salt, karma, role FROM users WHERE username = ? LIMIT 1"
+    "SELECT id, username, password_hash, password_salt, karma, role, banned_until, ban_reason FROM users WHERE username = ? LIMIT 1"
   )
     .bind(username)
     .first();
@@ -37,6 +38,11 @@ export async function onRequestPost(context) {
   const ok = await verifyPassword(password, row.password_salt, row.password_hash);
   if (!ok) {
     return jsonResponse({ error: "Invalid username or password." }, 401);
+  }
+
+  const now = Math.floor(Date.now() / 1000);
+  if (row.banned_until === -1 || (row.banned_until && row.banned_until > now)) {
+    return jsonResponse({ error: formatBanMessage(row.banned_until, row.ban_reason) }, 403);
   }
 
   const user = {

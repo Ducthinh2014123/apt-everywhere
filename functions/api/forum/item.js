@@ -1,5 +1,5 @@
 import { jsonResponse } from "../../_lib/auth.js";
-import { getForumSession, readJsonBody, requireDb } from "../../_lib/forum.js";
+import { getActiveUser, getForumSession, readJsonBody, requireDb } from "../../_lib/forum.js";
 
 export async function onRequestGet(context) {
   const { request, env } = context;
@@ -16,7 +16,7 @@ export async function onRequestGet(context) {
   const uid = session ? session.uid : 0;
 
   const post = await env.FORUM_DB.prepare(`
-    SELECT p.id, p.category, p.title, p.url, p.text, p.points, p.comment_count, p.created_at,
+    SELECT p.id, p.category, p.title, p.url, p.text, p.points, p.comment_count, p.pinned, p.locked, p.created_at,
            u.username AS author, u.role AS author_role,
            EXISTS(SELECT 1 FROM votes v WHERE v.post_id = p.id AND v.user_id = ?) AS voted
     FROM posts p
@@ -53,6 +53,8 @@ export async function onRequestPost(context) {
   if (!session) {
     return jsonResponse({ error: "Please log in to comment." }, 401);
   }
+  const active = await getActiveUser(env, session.uid);
+  if (active.error) return active.error;
 
   const body = await readJsonBody(request);
   if (!body) return jsonResponse({ error: "Invalid JSON body." }, 400);
@@ -71,11 +73,14 @@ export async function onRequestPost(context) {
     return jsonResponse({ error: "Comment must be between 1 and 4000 characters." }, 400);
   }
 
-  const postExists = await env.FORUM_DB.prepare("SELECT id FROM posts WHERE id = ? LIMIT 1")
+  const postRow = await env.FORUM_DB.prepare("SELECT id, locked FROM posts WHERE id = ? LIMIT 1")
     .bind(postId)
     .first();
-  if (!postExists) {
+  if (!postRow) {
     return jsonResponse({ error: "Post not found." }, 404);
+  }
+  if (postRow.locked && active.user.role !== "co-owner") {
+    return jsonResponse({ error: "Comments are locked on this post." }, 403);
   }
 
   const now = Math.floor(Date.now() / 1000);

@@ -512,6 +512,8 @@
           <button type="button" data-tab="jobs">jobs</button>
           <span class="sep">|</span>
           <button type="button" data-tab="submit">submit</button>
+          <span class="sep" id="modNavSep" style="display:none;">|</span>
+          <button type="button" data-tab="mod" id="modNavBtn" style="display:none;">mod</button>
         </nav>
       </div>
       <div class="hn-right" id="authBar">
@@ -557,6 +559,46 @@
       <div class="modal-switch" id="authSwitchRow">
         No account? <button type="button" id="toggleAuthMode">Create account</button>
       </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="banModal" role="dialog" aria-modal="true" aria-labelledby="banTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="banTitle">Ban user</h2>
+        <button type="button" class="btn-ghost" id="closeBanBtn" aria-label="Close">Close</button>
+      </div>
+      <div id="banError" class="status-banner is-error" style="display:none;"></div>
+      <form id="banForm">
+        <div class="field">
+          <label for="banUsername">Username</label>
+          <input id="banUsername" type="text" required minlength="3" maxlength="24">
+        </div>
+        <div class="field">
+          <label for="banDuration">Duration</label>
+          <select id="banDuration">
+            <option value="1">1 day</option>
+            <option value="7">7 days</option>
+            <option value="30">1 month (30 days)</option>
+            <option value="60">2 months (60 days)</option>
+            <option value="90">3 months (90 days)</option>
+            <option value="180">6 months (180 days)</option>
+            <option value="365">12 months / 1 year</option>
+            <option value="730">2 years</option>
+            <option value="permanent">Permanent</option>
+            <option value="custom">Custom (days)</option>
+          </select>
+        </div>
+        <div class="field" id="banCustomField" style="display:none;">
+          <label for="banCustomDays">Custom days</label>
+          <input id="banCustomDays" type="number" min="1" max="36500" placeholder="e.g. 14">
+        </div>
+        <div class="field">
+          <label for="banReason">Reason (optional)</label>
+          <input id="banReason" type="text" maxlength="240" placeholder="Spam or rule violation">
+        </div>
+        <button type="submit" class="btn-primary" id="banSubmitBtn">Confirm ban</button>
+      </form>
     </div>
   </div>
 
@@ -614,7 +656,17 @@
         return role === "co-owner" ? ` <span class="post-tag">co-owner</span>` : "";
       }
 
+      function isCoOwner() {
+        return Boolean(currentUser && currentUser.role === "co-owner");
+      }
+
       function renderAuthBar() {
+        const modSep = document.getElementById("modNavSep");
+        const modBtn = document.getElementById("modNavBtn");
+        const showMod = isCoOwner();
+        if (modSep) modSep.style.display = showMod ? "inline" : "none";
+        if (modBtn) modBtn.style.display = showMod ? "inline-block" : "none";
+
         if (currentUser) {
           authBar.innerHTML =
             `<span class="mono">${esc(currentUser.username)} (${currentUser.karma})</span>${roleBadge(currentUser.role)}` +
@@ -624,7 +676,7 @@
             await fetch("/api/forum/logout", { method: "POST" });
             currentUser = null;
             renderAuthBar();
-            if (currentTab === "threads") loadTab("threads");
+            if (currentTab === "threads" || currentTab === "mod") loadTab("new");
           });
         } else {
           authBar.innerHTML = `<button type="button" id="openAuthBtn">login</button>`;
@@ -722,6 +774,11 @@
           return;
         }
 
+        if (tab === "mod") {
+          renderModTab();
+          return;
+        }
+
         if (tab === "comments") {
           board.innerHTML = `<div class="empty-state">Loading comments...</div>`;
           const res = await fetch("/api/forum/comments");
@@ -763,6 +820,14 @@
           const tagHtml = p.category && p.category !== "story"
             ? `<span class="post-tag">${esc(p.category)}</span>`
             : "";
+          const pinHtml = p.pinned ? `<span class="post-tag">pinned</span>` : "";
+          const lockHtml = p.locked ? `<span class="post-tag">locked</span>` : "";
+          const modActions = isCoOwner()
+            ? ` | <button type="button" data-mod-action="${p.pinned ? "unpin" : "pin"}" data-post-id="${p.id}">${p.pinned ? "unpin" : "pin"}</button>` +
+              ` · <button type="button" data-mod-action="${p.locked ? "unlock" : "lock"}" data-post-id="${p.id}">${p.locked ? "unlock" : "lock"}</button>` +
+              ` · <button type="button" data-mod-action="delete_post" data-post-id="${p.id}">delete</button>` +
+              (p.author_role !== "co-owner" ? ` · <button type="button" data-ban-user="${esc(p.author)}">ban</button>` : "")
+            : "";
 
           return `
             <li class="post-row">
@@ -772,11 +837,13 @@
                 <div class="post-title-line">
                   ${titleHtml}
                   ${domainHtml}
+                  ${pinHtml}
+                  ${lockHtml}
                   ${tagHtml}
                 </div>
                 <div class="post-meta">
                   <span class="mono">${p.points}</span> ${p.points === 1 ? "point" : "points"} by ${esc(p.author)}${roleBadge(p.author_role)} · ${timeAgo(p.created_at)} |
-                  <button type="button" data-item="${p.id}">${p.comment_count} ${p.comment_count === 1 ? "comment" : "comments"}</button>
+                  <button type="button" data-item="${p.id}">${p.comment_count} ${p.comment_count === 1 ? "comment" : "comments"}</button>${modActions}
                 </div>
               </div>
             </li>
@@ -784,6 +851,7 @@
         }).join("");
 
         board.innerHTML = `<ol class="post-list">${items}</ol>`;
+        bindModActions(board, () => loadTab(currentTab));
 
         board.querySelectorAll("button[data-item]").forEach((btn) => {
           btn.addEventListener("click", () => loadItem(Number(btn.dataset.item)));
@@ -940,41 +1008,54 @@
             <div class="comment-node">
               <div class="comment-meta">
                 <span class="comment-author">${esc(c.author)}</span>${roleBadge(c.author_role)} · ${timeAgo(c.created_at)}
+                ${isCoOwner() ? ` · <button type="button" class="reply-link" data-mod-action="delete_comment" data-comment-id="${c.id}">delete</button>${c.author_role !== "co-owner" ? ` · <button type="button" class="reply-link" data-ban-user="${esc(c.author)}">ban</button>` : ""}` : ""}
               </div>
               <div class="comment-text">${esc(c.text)}</div>
-              <button type="button" class="reply-link" data-reply="${c.id}">reply</button>
+              ${!p.locked || isCoOwner() ? `<button type="button" class="reply-link" data-reply="${c.id}">reply</button>` : ""}
               <div id="replyBox-${c.id}"></div>
               ${byParent.has(c.id) ? `<div class="comment-children">${renderTree(c.id)}</div>` : ""}
             </div>
           `).join("");
         }
 
+        const itemModActions = isCoOwner()
+          ? ` | <button type="button" data-mod-action="${p.pinned ? "unpin" : "pin"}" data-post-id="${p.id}">${p.pinned ? "unpin" : "pin"}</button>` +
+            ` · <button type="button" data-mod-action="${p.locked ? "unlock" : "lock"}" data-post-id="${p.id}">${p.locked ? "unlock" : "lock"}</button>` +
+            ` · <button type="button" data-mod-action="delete_post" data-post-id="${p.id}">delete</button>` +
+            (p.author_role !== "co-owner" ? ` · <button type="button" data-ban-user="${esc(p.author)}">ban</button>` : "")
+          : "";
+
         board.innerHTML = `
           <div class="item-header">
             <div class="post-title-line">
               ${titleHtml}
               ${domain ? `<span class="post-domain">(${esc(domain)})</span>` : ""}
+              ${p.pinned ? `<span class="post-tag">pinned</span>` : ""}
+              ${p.locked ? `<span class="post-tag">locked</span>` : ""}
             </div>
             <div class="post-meta">
-              <span class="mono">${p.points}</span> ${p.points === 1 ? "point" : "points"} by ${esc(p.author)}${roleBadge(p.author_role)} · ${timeAgo(p.created_at)} | ${p.comment_count} comments
+              <span class="mono">${p.points}</span> ${p.points === 1 ? "point" : "points"} by ${esc(p.author)}${roleBadge(p.author_role)} · ${timeAgo(p.created_at)} | ${p.comment_count} comments${itemModActions}
             </div>
             ${p.text ? `<div class="item-body">${esc(p.text)}</div>` : ""}
           </div>
 
-          <form class="comment-form" id="topCommentForm">
+          ${p.locked && !isCoOwner()
+            ? `<div class="status-banner" style="margin-top:14px;">Comments are locked on this post.</div>`
+            : `<form class="comment-form" id="topCommentForm">
             <div id="commentError" class="status-banner is-error" style="display:none;"></div>
             <div class="field">
               <textarea id="topCommentText" maxlength="4000" placeholder="${currentUser ? "Add a comment..." : "Log in to add a comment"}" ${currentUser ? "" : "disabled"}></textarea>
             </div>
             <button type="submit" class="btn-primary" id="topCommentBtn">${currentUser ? "Add comment" : "Log in to comment"}</button>
-          </form>
+          </form>`}
 
           <div class="comment-list">
             ${(data.comments || []).length ? renderTree(0) : `<div class="empty-state">No comments yet.</div>`}
           </div>
         `;
 
-        document.getElementById("topCommentForm").addEventListener("submit", async (e) => {
+        const topCommentForm = document.getElementById("topCommentForm");
+        if (topCommentForm) topCommentForm.addEventListener("submit", async (e) => {
           e.preventDefault();
           if (!currentUser) {
             openModal("login");
@@ -1030,6 +1111,165 @@
               });
               if (r.ok) loadItem(postId);
             });
+          });
+        });
+
+        bindModActions(board, () => loadItem(postId));
+      }
+
+      const banModal = document.getElementById("banModal");
+      const banForm = document.getElementById("banForm");
+      const banError = document.getElementById("banError");
+      const banDuration = document.getElementById("banDuration");
+      const banCustomField = document.getElementById("banCustomField");
+      const banCustomDays = document.getElementById("banCustomDays");
+      const banUsername = document.getElementById("banUsername");
+      const banReason = document.getElementById("banReason");
+      let modRefreshCb = null;
+
+      function openBanModal(username, onDone) {
+        modRefreshCb = onDone || null;
+        banError.style.display = "none";
+        banUsername.value = username || "";
+        banDuration.value = "1";
+        banCustomField.style.display = "none";
+        banCustomDays.value = "";
+        banReason.value = "";
+        banModal.classList.add("is-open");
+        if (!username) banUsername.focus();
+      }
+
+      function closeBanModal() {
+        banModal.classList.remove("is-open");
+      }
+
+      document.getElementById("closeBanBtn").addEventListener("click", closeBanModal);
+      banModal.addEventListener("click", (e) => {
+        if (e.target === banModal) closeBanModal();
+      });
+
+      banDuration.addEventListener("change", () => {
+        const isCustom = banDuration.value === "custom";
+        banCustomField.style.display = isCustom ? "block" : "none";
+        banCustomDays.required = isCustom;
+      });
+
+      banForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        banError.style.display = "none";
+        const val = banDuration.value;
+        const payload = {
+          action: "ban",
+          username: banUsername.value.trim(),
+          reason: banReason.value.trim(),
+          permanent: val === "permanent",
+          days: val === "custom" ? Number(banCustomDays.value) : Number(val),
+        };
+        const res = await fetch("/api/forum/mod", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          banError.textContent = data.error || "Failed to ban user.";
+          banError.style.display = "block";
+          return;
+        }
+        closeBanModal();
+        if (modRefreshCb) modRefreshCb();
+      });
+
+      function bindModActions(container, onRefresh) {
+        container.querySelectorAll("button[data-mod-action]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const action = btn.dataset.modAction;
+            if ((action === "delete_post" || action === "delete_comment") && !window.confirm("Delete this item?")) {
+              return;
+            }
+            const payload = { action };
+            if (btn.dataset.postId) payload.post_id = Number(btn.dataset.postId);
+            if (btn.dataset.commentId) payload.comment_id = Number(btn.dataset.commentId);
+
+            const res = await fetch("/api/forum/mod", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload),
+            });
+            if (res.ok) {
+              if (action === "delete_post" && currentTab !== "mod") {
+                loadTab("new");
+              } else {
+                onRefresh();
+              }
+            }
+          });
+        });
+
+        container.querySelectorAll("button[data-ban-user]").forEach((btn) => {
+          btn.addEventListener("click", () => openBanModal(btn.dataset.banUser, onRefresh));
+        });
+      }
+
+      async function renderModTab() {
+        if (!isCoOwner()) {
+          board.innerHTML = `<div class="status-banner is-error">Co-owner permission required.</div>`;
+          return;
+        }
+        board.innerHTML = `<div class="empty-state">Loading moderation panel...</div>`;
+        const res = await fetch("/api/forum/mod");
+        const data = await res.json();
+        if (!res.ok) {
+          board.innerHTML = `<div class="status-banner is-error">${esc(data.error || "Failed to load moderation panel.")}</div>`;
+          return;
+        }
+        const bans = data.bans || [];
+        const banRows = bans.length
+          ? bans.map((b) => {
+              const untilText = b.banned_until === -1
+                ? "Permanent"
+                : new Date(b.banned_until * 1000).toISOString().slice(0, 16).replace("T", " ") + " UTC";
+              return `
+                <li class="post-row" style="grid-template-columns: 1fr auto;">
+                  <div>
+                    <div class="post-title-line">
+                      <span class="post-title mono">${esc(b.username)}</span>
+                      <span class="post-tag">${esc(untilText)}</span>
+                    </div>
+                    <div class="post-meta">${esc(b.ban_reason || "No reason specified")}</div>
+                  </div>
+                  <button type="button" class="btn-ghost" data-unban="${esc(b.username)}">unban</button>
+                </li>
+              `;
+            }).join("")
+          : `<div class="empty-state">No active bans.</div>`;
+
+        board.innerHTML = `
+          <div class="form-panel">
+            <h2>Moderation</h2>
+            <p style="color:var(--text-secondary); margin:0 0 12px; font-size:13px;">
+              Pin, lock, or delete posts and comments inline, or ban/unban accounts below.
+            </p>
+            <button type="button" class="btn-primary" id="openManualBanBtn">Ban user</button>
+          </div>
+          <div style="margin-top:16px;">
+            <h3 style="margin:0 0 8px; font-size:14px;">Active bans (${bans.length})</h3>
+            <ul class="post-list">${banRows}</ul>
+          </div>
+        `;
+
+        document.getElementById("openManualBanBtn").addEventListener("click", () => {
+          openBanModal("", () => renderModTab());
+        });
+
+        board.querySelectorAll("button[data-unban]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const resUnban = await fetch("/api/forum/mod", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ action: "unban", username: btn.dataset.unban }),
+            });
+            if (resUnban.ok) renderModTab();
           });
         });
       }
