@@ -23,6 +23,7 @@
     "haikuports": "games-strategy/0ad_data",
     "openbsd": "0ad",
     "openmamba": "0ad",
+    "pacman": "0ad",
     "pisi": "game/strategy/0ad",
     "pkgsrc": "0ad",
     "sbopkg": "games/0ad",
@@ -206,6 +207,7 @@
   },
   "a52dec": {
     "chromebrew": "liba52",
+    "cygwin": "a52dec-debuginfo",
     "emerge": "media-libs/a52dec",
     "exherbo": "media-libs/a52dec",
     "freebsd": "liba52",
@@ -305,6 +307,7 @@
     "emerge": "dev-util/abi-dumper"
   },
   "abiword": {
+    "alt": "abiword-docs",
     "cygwin": "abiword-docs",
     "emerge": "app-office/abiword-docs",
     "exherbo": "app-office/abiword",
@@ -325,6 +328,7 @@
     "emerge": "dev-tex/abntex"
   },
   "abook": {
+    "apk": "abook-lang",
     "emerge": "app-misc/abook",
     "exherbo": "app-misc/abook",
     "gobolinux": "Abook",
@@ -443,6 +447,7 @@
     "pisi": "desktop/gnome/base/accountsservice"
   },
   "acct": {
+    "apk": "acct-doc",
     "emerge": "sys-process/acct",
     "exherbo": "sys-process/acct",
     "gobolinux": "ACCT"
@@ -884,7 +889,8 @@
     "gobolinux": "AfterStep",
     "macports": "AfterStep",
     "pld": "AfterStep",
-    "sbopkg": "desktop/afterstep"
+    "sbopkg": "desktop/afterstep",
+    "urpmi": "AfterStep"
   },
   "afuse": {
     "sbopkg": "system/afuse"
@@ -1063,6 +1069,7 @@
     "pld": "ka5-akonadi-import-wizard"
   },
   "akonadi-mime": {
+    "chimera": "akonadi-mime-locale",
     "cygwin": "kf5-akonadi-mime-debuginfo",
     "dnf": "kf5-akonadi-mime",
     "emerge": "kde-apps/akonadi-mime",
@@ -1390,10 +1397,12 @@
     "gobolinux": "ALSA-OSS"
   },
   "alsa-plugins": {
+    "apk": "alsa-plugins-doc",
     "chromebrew": "alsa_plugins",
     "emerge": "media-plugins/alsa-plugins",
     "exherbo": "sys-sound/alsa-plugins",
     "gobolinux": "ALSA-Plugins",
+    "pacman": "lib32-alsa-plugins",
     "pisi": "hardware/sound/alsa-plugins",
     "pkgsrc": "alsa-plugins-oss"
   },
@@ -1545,6 +1554,7 @@
     "pacman": "amber-bash-bin"
   },
   "amberol": {
+    "chimera": "amberol-locale",
     "emerge": "media-sound/amberol"
   },
   "amd-debug-tools": {
@@ -1627,6 +1637,7 @@
   },
   "amtk": {
     "alt": "libamtk",
+    "apk": "amtk-doc",
     "emerge": "gui-libs/amtk",
     "exherbo": "dev-libs/amtk",
     "gobolinux": "AMTK",
@@ -1815,7 +1826,8 @@
   },
   "anjuta": {
     "emerge": "dev-util/anjuta",
-    "gobolinux": "Anjuta"
+    "gobolinux": "Anjuta",
+    "pacman": "libanjuta"
   },
   "anki": {
     "alt": "anki2",
@@ -1833,6 +1845,7 @@
     "sbopkg": "office/anorack"
   },
   "ansible": {
+    "brew": "ansible@13",
     "emerge": "app-admin/ansible",
     "exherbo": "app-admin/ansible",
     "freebsd": "py312-ansible",
@@ -1914,6 +1927,7 @@
     "openbsd": "apache-ant",
     "openindiana": "developer/build/ant",
     "openmamba": "apache-ant",
+    "pacman": "apache-ant",
     "pisi": "programming/build/ant",
     "pkgsrc": "apache-ant",
     "sbopkg": "development/apache-ant",
@@ -1950,6 +1964,7 @@
     "sbopkg": "office/antiword"
   },
   "antlr": {
+    "alt": "python3-module-antlr4",
     "aosc": "antlr4",
     "apk": "libantlr4",
     "choco": "antlr4",
@@ -1959,6 +1974,7 @@
     "eopkg": "antlr4-cpp-runtime",
     "freebsd": "antlr3",
     "haikuports": "dev-cpp/antlr-cpp",
+    "macports": "antlr3",
     "msys2": "mingw-w64-clang-aarch64-antlr4-runtime-cpp",
     "openindiana": "developer/parser/antlr-2",
     "pacman": "python-antlr4",
@@ -2124,6 +2140,7 @@
     "chimera": "libaom",
     "chromebrew": "libaom",
     "conancenter": "libaom-av1",
+    "cygwin": "aom-debuginfo",
     "emerge": "media-libs/libaom",
     "exherbo": "media-libs/aom",
     "msys2": "mingw-w64-clang-x86_64-aom",
@@ -2367,6 +2384,7 @@
     "haikuports": "media-gfx/apngopt"
   },
   "apparmor": {
+    "apk": "libapparmor",
     "dnf": "apparmor-utils",
     "emerge": "sec-policy/apparmor-profiles",
     "exherbo": "security/apparmor",
@@ -2394,6 +2412,7 @@
   },
   "appstream": {
     "chimera": "appstream-man",
+    "cygwin": "libAppStreamQt2",
     "emerge": "dev-libs/appstream",
     "exherbo": "dev-libs/appstream",
     "freebsd": "AppStream",
@@ -2432,6 +2451,7 @@
   },
   "apr": {
     "adelie": "apr-dev",
+    "aix": "apr0",
     "alt": "apr1",
     "cygwin": "libapr1",
     "emerge": "dev-libs/apr",
@@ -2457,13 +2477,15 @@
     "openindiana": "library/apr-util",
     "openmamba": "libaprutil",
     "openwrt": "libaprutil-dbd-odbc",
-    "pisi": "programming/misc/apr-util"
+    "pisi": "programming/misc/apr-util",
+    "slitaz": "apr-dbd-odbc"
   },
   "aprx": {
     "sbopkg": "ham/aprx"
   },
   "apt": {
-    "gobolinux": "Apt"
+    "gobolinux": "Apt",
+    "pacman": "apt-docs"
   },
   "apt-cacher-ng": {
     "emerge": "net-misc/apt-cacher-ng"
@@ -2625,6 +2647,7 @@
     "emerge": "dev-embedded/arduino-builder"
   },
   "arduino-cli": {
+    "dnf": "arduino-cli-debugsource",
     "emerge": "dev-embedded/arduino-cli",
     "pacstall": "arduino-cli-bin",
     "sbopkg": "development/arduino-cli"
@@ -2740,6 +2763,7 @@
     "winget": "net.sourceforge.aria2.Aria2"
   },
   "arianna": {
+    "apk": "arianna-lang",
     "exherbo": "kde/arianna",
     "haikuports": "kde-apps/arianna",
     "pld": "ka6-arianna"
@@ -2844,6 +2868,7 @@
     "msys2": "mingw-w64-clang-x86_64-arpack",
     "openindiana": "library/math/arpack",
     "openmamba": "arpack-ng",
+    "pacman": "arpack-git",
     "pisi": "science/misc/arpack",
     "pkg": "arpack-ng",
     "pkgsrc": "arpack-ng",
@@ -2943,8 +2968,10 @@
     "sbopkg": "games/asciijump"
   },
   "asciinema": {
+    "apk": "asciinema-pyc",
     "emerge": "app-misc/asciinema",
     "haikuports": "app-misc/asciinema",
+    "pacman": "python-asciinema",
     "sbopkg": "network/asciinema"
   },
   "asciio": {
@@ -3016,7 +3043,8 @@
     "openmamba": "java-asm",
     "pacman": "asm",
     "pld": "asm2",
-    "urpmi": "objectweb-asm"
+    "urpmi": "objectweb-asm",
+    "zypper": "asm"
   },
   "asmail": {
     "emerge": "net-mail/asmail"
@@ -3311,6 +3339,7 @@
     "exherbo": "media-libs/assimp",
     "haikuports": "media-libs/assimp",
     "msys2": "mingw-w64-clang-x86_64-assimp",
+    "pacman": "assimp-git",
     "pisi": "multimedia/graphics/assimp",
     "sbopkg": "libraries/assimp"
   },
@@ -3493,6 +3522,7 @@
     "openindiana": "gnome/accessibility/at-spi2-core",
     "pacman": "at-spi2-core-docs",
     "pisi": "desktop/misc/at-spi2-core",
+    "prt-get": "at-spi2-core-32",
     "slitaz": "at-spi2",
     "xbps": "at-spi2-atk"
   },
@@ -3508,6 +3538,7 @@
     "sbopkg": "games/atari800"
   },
   "aterm": {
+    "freebsd": "zh-aterm",
     "gobolinux": "Aterm",
     "sbopkg": "system/aterm"
   },
@@ -3796,6 +3827,7 @@
     "exherbo": "media-sound/audacious",
     "gobolinux": "Audacious",
     "haikuports": "media-sound/audacious",
+    "openbsd": "audacious-player",
     "pisi": "multimedia/sound/audacious"
   },
   "audacious-dmo": {
@@ -4112,6 +4144,7 @@
     "haikuports": "dev-build/autoconf",
     "kiss": "autoconf",
     "macports": "autoconf",
+    "msys2": "autoconf2.69",
     "openbsd": "autoconf",
     "openindiana": "developer/build/autoconf-213",
     "openmamba": "autoconf",
@@ -4839,6 +4872,8 @@
   },
   "avahi": {
     "apk": "avahi-compat-howl",
+    "chimera": "avahi-autoipd-man",
+    "cygwin": "avahi-debuginfo",
     "emerge": "net-dns/avahi",
     "exherbo": "net-dns/avahi",
     "freebsd": "py312-avahi",
@@ -4975,6 +5010,7 @@
     "freebsd": "avogadro2",
     "msys2": "mingw-w64-clang-x86_64-avogadroapp",
     "pacman": "avogadro2-bin",
+    "pkg": "avogadro2",
     "sbopkg": "academic/avogadroapp",
     "scoop": "avogadro2",
     "urpmi": "avogadro2"
@@ -4985,6 +5021,7 @@
     "exherbo": "sci-chemistry/avogadrolibs",
     "msys2": "mingw-w64-clang-x86_64-avogadrolibs-qt",
     "pacman": "avogadrolibs-qt",
+    "pkg": "avogadro2-libs",
     "sbopkg": "academic/avogadrolibs"
   },
   "avr-libc": {
@@ -5209,7 +5246,8 @@
   "babeltrace": {
     "emerge": "dev-util/babeltrace",
     "openindiana": "developer/babeltrace",
-    "openmamba": "babeltrace2"
+    "openmamba": "babeltrace2",
+    "yacp": "babeltrace2"
   },
   "babeltrace2": {
     "alt": "babeltrace",
@@ -5231,6 +5269,7 @@
   },
   "babl": {
     "alt": "libbabl",
+    "apk": "babl-tools",
     "cygwin": "babl-debuginfo",
     "emerge": "media-libs/babl",
     "exherbo": "media-libs/babl",
@@ -5513,6 +5552,7 @@
     "pisi": "system/base/bash"
   },
   "bash-completion": {
+    "brew": "bash-completion@2",
     "chromebrew": "bash_completion",
     "emerge": "app-shells/bash-completion",
     "exherbo": "app-shells/bash-completion",
@@ -5607,7 +5647,8 @@
     "emerge": "dev-build/bazel-buildtools"
   },
   "bb": {
-    "emerge": "app-misc/bb"
+    "emerge": "app-misc/bb",
+    "pacman": "bb-bin"
   },
   "bbc-vamp-plugins-dmo": {
     "alt": "bbc-vamp-plugins"
@@ -6190,7 +6231,8 @@
     "ravenports": "gnatcross-binutils",
     "sbopkg": "development/avr-binutils",
     "slitaz": "libbfd",
-    "xbps": "avr-binutils"
+    "xbps": "avr-binutils",
+    "zypper": "cross-mips-binutils"
   },
   "binutils-2.26": {
     "adelie": "binutils",
@@ -6768,6 +6810,7 @@
     "emerge": "app-misc/birthday"
   },
   "bison": {
+    "cygwin": "bison-debuginfo",
     "emerge": "sys-devel/bison",
     "exherbo": "sys-devel/bison",
     "gobolinux": "Bison",
@@ -6952,6 +6995,7 @@
     "pacstall": "ble.sh-git"
   },
   "bleachbit": {
+    "choco": "bleachbit.install",
     "emerge": "sys-apps/bleachbit",
     "pisi": "util/misc/bleachbit",
     "sbopkg": "system/bleachbit"
@@ -7077,8 +7121,10 @@
     "zypper": "bluebird-theme"
   },
   "bluedevil": {
+    "chimera": "bluedevil-locale",
     "emerge": "kde-plasma/bluedevil",
     "exherbo": "net-wireless/bluedevil",
+    "pacman": "bluedevil-git",
     "pisi": "desktop/kde/plasma/bluedevil",
     "pld": "kp5-bluedevil",
     "zypper": "bluedevil5"
@@ -7198,6 +7244,7 @@
     "emerge": "sci-chemistry/bodr"
   },
   "bogofilter": {
+    "cygwin": "bogofilter-debuginfo",
     "emerge": "mail-filter/bogofilter",
     "exherbo": "mail-filter/bogofilter",
     "freebsd": "bogofilter-sqlite",
@@ -7222,6 +7269,9 @@
     "exherbo": "app-admin/bolt",
     "pisi": "hardware/misc/bolt",
     "t2": "boltd"
+  },
+  "bombadillo": {
+    "apk": "bombadillo-doc"
   },
   "bomber": {
     "emerge": "kde-apps/bomber",
@@ -8063,6 +8113,7 @@
   "botan": {
     "alt": "libbotan",
     "apk": "botan3",
+    "chimera": "botan-doc",
     "cygwin": "botan1.10-debuginfo",
     "dnf": "botan3",
     "emerge": "dev-libs/botan",
@@ -8177,6 +8228,7 @@
     "pacman": "bcprov"
   },
   "bovo": {
+    "adelie": "bovo-lang",
     "emerge": "kde-apps/bovo",
     "exherbo": "kde/bovo",
     "haikuports": "kde-apps/bovo",
@@ -8249,6 +8301,7 @@
   },
   "bpftrace": {
     "emerge": "dev-debug/bpftrace",
+    "eopkg": "bpftrace-dbginfo",
     "sbopkg": "development/bpftrace"
   },
   "bpftune": {
@@ -8404,6 +8457,7 @@
     "gobolinux": "BRLTTY",
     "msys2": "mingw-w64-clang-x86_64-brltty",
     "openindiana": "library/accessibility/brltty",
+    "pacman": "ocaml-brltty",
     "pisi": "accessibility/brltty",
     "xbps": "python3-brlapi"
   },
@@ -8433,14 +8487,17 @@
   },
   "brotli": {
     "alt": "libbrotli",
+    "apk": "py3-brotli",
     "cygwin": "libbrotlicommon1",
     "emerge": "app-arch/brotli",
     "exherbo": "app-arch/brotli",
     "haikuports": "app-arch/brotli",
+    "msys2": "mingw-w64-clang-x86_64-brotli",
     "openindiana": "library/brotli",
     "openmamba": "libbrotli",
     "pacman": "python-brotli",
     "pisi": "util/archive/brotli",
+    "pkgsrc": "py313-brotli",
     "xbps": "python3-Brotli"
   },
   "browserpass": {
@@ -8685,6 +8742,7 @@
     "freebsd": "py312-buildbot-console-view",
     "gobolinux": "Buildbot",
     "macports": "buildbot-pkg",
+    "pacman": "python-buildbot-badges",
     "pkgsrc": "py313-buildbot",
     "pypi": "buildbot-pkg",
     "sbopkg": "python/buildbot"
@@ -8801,6 +8859,8 @@
     "pacman": "busco-git"
   },
   "busybox": {
+    "apk": "busybox-binsh",
+    "cygwin": "busybox-doc",
     "emerge": "sys-apps/busybox",
     "exherbo": "sys-apps/busybox",
     "gobolinux": "BusyBox",
@@ -8890,9 +8950,11 @@
     "openindiana": "compress/bzip2",
     "pisi": "system/base/bzip2",
     "pkg": "libbz2",
+    "pld": "crossmingw32-bzip2",
     "slitaz": "bzlib"
   },
   "bzip3": {
+    "chimera": "bzip3-libs",
     "cygwin": "libbzip3-devel",
     "emerge": "app-arch/bzip3",
     "haikuports": "app-arch/bzip3",
@@ -9077,6 +9139,7 @@
     "sbopkg": "academic/cadabra2"
   },
   "cadaver": {
+    "cygwin": "cadaver-debuginfo",
     "emerge": "net-misc/cadaver",
     "gobolinux": "Cadaver",
     "haikuports": "net-misc/cadaver",
@@ -9344,6 +9407,7 @@
   "calf": {
     "cygwin": "calf-common",
     "emerge": "media-plugins/calf",
+    "pacman": "calf-git",
     "pisi": "multimedia/plugin/calf",
     "sbopkg": "audio/calf"
   },
@@ -9489,6 +9553,7 @@
     "gobolinux": "Capstone",
     "haikuports": "dev-libs/capstone",
     "msys2": "mingw-w64-clang-x86_64-capstone",
+    "pacman": "python-capstone",
     "sbopkg": "system/capstone"
   },
   "carbon-c-relay": {
@@ -9588,6 +9653,7 @@
     "macports": "catch2",
     "msys2": "mingw-w64-clang-x86_64-catch",
     "openbsd": "catch2",
+    "openindiana": "developer/catch2",
     "openmamba": "catch2",
     "pacman": "catch2",
     "pisi": "programming/library/catch2",
@@ -9611,6 +9677,7 @@
     "exherbo": "dev-cpp/catch",
     "haikuports": "dev-cpp/catch2",
     "msys2": "mingw-w64-clang-x86_64-catch",
+    "openindiana": "developer/catch2",
     "pisi": "programming/library/catch2",
     "pkgsrc": "catch",
     "sbopkg": "development/Catch2",
@@ -9660,6 +9727,7 @@
     "pisi": "office/misc/cauchy"
   },
   "cava": {
+    "chimera": "cava-doc",
     "emerge": "media-sound/cava",
     "exherbo": "media-sound/cava",
     "gobolinux": "Cava",
@@ -9940,6 +10008,7 @@
     "emerge": "app-cdr/cdrdao",
     "exherbo": "app-cdr/cdrdao",
     "gobolinux": "CDRDAO",
+    "pacman": "gcdmaster",
     "pisi": "hardware/optical/cdrdao"
   },
   "cdrkit": {
@@ -10358,6 +10427,7 @@
     "emerge": "app-admin/checksec"
   },
   "cheese": {
+    "apk": "cheese-lang",
     "emerge": "media-video/cheese",
     "exherbo": "gnome-desktop/cheese",
     "gobolinux": "Cheese",
@@ -10420,6 +10490,7 @@
   "chezmoi": {
     "chimera": "chezmoi-fishcomp",
     "emerge": "app-admin/chezmoi",
+    "msys2": "mingw-w64-clang-x86_64-chezmoi",
     "openindiana": "application/chezmoi",
     "pacstall": "chezmoi-deb"
   },
@@ -10609,7 +10680,8 @@
     "pacman": "gnome-browser-connector",
     "pisi": "desktop/gnome/util/gnome-browser-connector",
     "sbopkg": "desktop/gnome-browser-connector",
-    "urpmi": "gnome-browser-connector"
+    "urpmi": "gnome-browser-connector",
+    "zypper": "gnome-browser-connector"
   },
   "chromium": {
     "emerge": "www-client/chromium",
@@ -10790,6 +10862,7 @@
     "alt": "libcityhash"
   },
   "civetweb": {
+    "apk": "libcivetweb",
     "emerge": "www-servers/civetweb",
     "msys2": "mingw-w64-clang-x86_64-civetweb",
     "pacman": "mingw-w64-civetweb"
@@ -10801,7 +10874,8 @@
   "cjs": {
     "emerge": "gnome-extra/cjs",
     "exherbo": "cinnamon-bindings/cjs",
-    "pisi": "desktop/cinnamon/cjs"
+    "pisi": "desktop/cinnamon/cjs",
+    "xbps": "cjs-devel"
   },
   "cjson": {
     "emerge": "dev-libs/cJSON",
@@ -10810,6 +10884,7 @@
     "haikuports": "dev-libs/cjson",
     "macports": "libcjson",
     "msys2": "mingw-w64-clang-x86_64-cjson",
+    "openindiana": "library/cjson",
     "openwrt": "cJSON",
     "pacman": "lib32-cjson",
     "pisi": "programming/misc/cjson",
@@ -10876,7 +10951,9 @@
     "exherbo": "app-antivirus/clamav",
     "gobolinux": "Clamav",
     "haikuports": "app-antivirus/clamav",
+    "macports": "clamav-legacy",
     "openindiana": "antivirus/clamav",
+    "openwrt": "freshclam",
     "pisi": "util/antivirus/clamav",
     "sbopkg": "system/clamav"
   },
@@ -10947,6 +11024,7 @@
     "emerge": "dev-util/clang-extract"
   },
   "clanlib": {
+    "dnf": "ClanLib",
     "emerge": "dev-games/clanlib",
     "gobolinux": "ClanLib",
     "pld": "ClanLib"
@@ -10964,6 +11042,7 @@
     "pacman": "clatd-git"
   },
   "claws-mail": {
+    "adelie": "claws-mail-doc",
     "emerge": "mail-client/claws-mail",
     "exherbo": "mail-client/claws-mail",
     "gobolinux": "Claws-Mail",
@@ -10982,6 +11061,7 @@
     "sbopkg": "misc/clawsker"
   },
   "clazy": {
+    "adelie": "clazy-dbg",
     "apk": "clazy-doc",
     "emerge": "dev-util/clazy",
     "exherbo": "dev-util/clazy",
@@ -11112,6 +11192,7 @@
     "gobolinux": "Clisp",
     "haikuports": "dev-lisp/clisp",
     "openindiana": "runtime/clisp",
+    "pacman": "clisp-new-clx",
     "pisi": "programming/language/lisp/clisp",
     "pkgsrc": "clisp-pcre"
   },
@@ -11483,6 +11564,7 @@
     "conancenter": "cmake",
     "cygwin": "cmake-doc",
     "distri": "cmake",
+    "dnf": "cmake",
     "emerge": "dev-build/cmake",
     "eopkg": "cmake",
     "exherbo": "sys-devel/cmake",
@@ -11557,6 +11639,7 @@
     "haikuports": "dev-util/cmocka",
     "msys2": "mingw-w64-clang-x86_64-cmocka",
     "openindiana": "library/cmocka",
+    "pacman": "lib32-cmocka",
     "pisi": "programming/tool/cmocka",
     "sbopkg": "development/cmocka"
   },
@@ -11644,6 +11727,7 @@
     "haikuports": "dev-util/codeblocks",
     "msys2": "mingw-w64-clang-x86_64-codeblocks",
     "openindiana": "editor/codeblocks",
+    "pacman": "codeblocks-svn",
     "pisi": "programming/environment/codeblocks",
     "sbopkg": "development/codeblocks",
     "winget": "org.codeblocks.CodeBlocks"
@@ -11876,12 +11960,14 @@
     "pacman": "collada2gltf-bin"
   },
   "collectd": {
+    "apk": "collectd-curl",
     "emerge": "app-metrics/collectd",
     "freebsd": "collectd5",
     "openbsd": "collectd-python",
     "openwrt": "collectd-mod-apache",
     "pkgsrc": "p5-collectd",
-    "sbopkg": "system/collectd"
+    "sbopkg": "system/collectd",
+    "xbps": "libcollectdclient-devel"
   },
   "collectl": {
     "emerge": "sys-apps/collectl"
@@ -11899,6 +11985,7 @@
     "haikuports": "games-puzzle/colorcode"
   },
   "colord": {
+    "chimera": "colord-bashcomp",
     "emerge": "x11-misc/colord",
     "exherbo": "sys-apps/colord",
     "openindiana": "service/image/colord",
@@ -12223,6 +12310,7 @@
     "freebsd": "conky-awesome",
     "gobolinux": "Conky",
     "haikuports": "app-admin/conky",
+    "pacman": "conky-cairo",
     "pisi": "desktop/misc/conky",
     "sbopkg": "system/conky"
   },
@@ -12372,6 +12460,7 @@
     "melpa": "consult"
   },
   "containerd": {
+    "chimera": "containerd-ctr",
     "emerge": "app-containers/containerd",
     "exherbo": "sys-apps/containerd",
     "pisi": "hardware/virtualization/containerd",
@@ -12482,6 +12571,7 @@
     "sbopkg": "system/corectrl"
   },
   "coreutils": {
+    "aix": "coreutils-64bit",
     "emerge": "sys-apps/coreutils",
     "exherbo": "sys-apps/coreutils",
     "gobolinux": "CoreUtils",
@@ -12490,6 +12580,7 @@
     "openwrt": "coreutils-b2sum",
     "pacstall": "coreutils-single",
     "pisi": "system/base/coreutils",
+    "slitaz": "coreutils-conditions",
     "winget": "net.sourceforge.gnuwin32.CoreUtils",
     "zypper": "coreutils-single"
   },
@@ -12616,6 +12707,7 @@
     "pacman": "cpdb-libs-git"
   },
   "cpdf": {
+    "apk": "libcpdf-dev",
     "emerge": "app-text/cpdf",
     "sbopkg": "office/cpdf"
   },
@@ -13447,7 +13539,8 @@
     "openindiana": "library/print/cups-libs",
     "pacman": "cups-git",
     "pisi": "hardware/printer/cups",
-    "slitaz": "cups-doc"
+    "slitaz": "cups-doc",
+    "xbps": "cups-devel"
   },
   "cups-bjnp": {
     "emerge": "net-print/cups-bjnp"
@@ -13490,6 +13583,7 @@
     "urpmi": "curaengine"
   },
   "curl": {
+    "alt": "libcurl4-openssl",
     "choco": "curl",
     "conancenter": "libcurl",
     "distri": "curl-gnutls",
@@ -13776,7 +13870,8 @@
     "freebsd": "CycloneDDS"
   },
   "cyme": {
-    "emerge": "sys-apps/cyme"
+    "emerge": "sys-apps/cyme",
+    "pacman": "cyme-bin"
   },
   "cynthiune.app": {
     "emerge": "gnustep-apps/cynthiune",
@@ -14100,6 +14195,7 @@
     "exherbo": "media-gfx/darktable",
     "gobolinux": "Darktable",
     "msys2": "mingw-w64-clang-x86_64-darktable",
+    "pacman": "darktable-git",
     "pisi": "multimedia/graphics/darktable",
     "sbopkg": "graphics/darktable",
     "winget": "darktable64"
@@ -14148,6 +14244,7 @@
     "gobolinux": "Dash",
     "haikuports": "app-shells/dash",
     "openindiana": "shell/dash",
+    "pacman": "dash-git",
     "pisi": "util/shell/dash"
   },
   "dash-el": {
@@ -14527,6 +14624,7 @@
     "freebsd": "ja-dbskkd-cdb"
   },
   "dbus": {
+    "cygwin": "dbus-doc",
     "emerge": "sys-apps/dbus",
     "exherbo": "sys-apps/dbus",
     "gobolinux": "DBus",
@@ -14541,7 +14639,8 @@
   },
   "dbus-broker": {
     "emerge": "sys-apps/dbus-broker",
-    "exherbo": "sys-apps/dbus-broker"
+    "exherbo": "sys-apps/dbus-broker",
+    "pacman": "dbus-units"
   },
   "dbus-c++": {
     "alt": "libdbus-c++",
@@ -14661,6 +14760,7 @@
     "emerge": "sci-biology/dcmstack"
   },
   "dcmtk": {
+    "apk": "libdcmtk",
     "emerge": "sci-libs/dcmtk",
     "msys2": "mingw-w64-clang-x86_64-dcmtk",
     "pacman": "dcmtk-docs",
@@ -15085,7 +15185,9 @@
     "chimera": "deluge-pycache",
     "emerge": "net-p2p/deluge",
     "exherbo": "net-p2p/deluge",
+    "freebsd": "deluge-cli",
     "gobolinux": "Deluge",
+    "pacman": "deluge-gtk",
     "sbopkg": "network/deluge",
     "winget": "org.deluge-torrent.Deluge"
   },
@@ -15176,6 +15278,7 @@
   },
   "devhelp": {
     "apk": "devhelp-lang",
+    "cygwin": "libdevhelp3_2",
     "emerge": "dev-util/devhelp",
     "exherbo": "gnome-desktop/devhelp",
     "gobolinux": "Devhelp",
@@ -15465,6 +15568,7 @@
     "sbopkg": "development/diffuse"
   },
   "diffutils": {
+    "chimera": "diffutils-locale",
     "emerge": "dev-java/diffutils",
     "exherbo": "sys-apps/diffutils",
     "gobolinux": "DiffUtils",
@@ -15573,6 +15677,7 @@
     "exherbo": "x11-libs/directx-headers",
     "gobolinux": "DirectX-Headers",
     "msys2": "mingw-w64-clang-x86_64-directx-headers",
+    "pacman": "lib32-directx-headers",
     "pacstall": "directx-headers-git",
     "pisi": "x11/library/DirectX-headers",
     "xbps": "DirectX-Headers",
@@ -15619,6 +15724,7 @@
     "emerge": "dev-libs/discord-rpc"
   },
   "discount": {
+    "apk": "discount-dev",
     "chimera": "discount-devel-man",
     "emerge": "app-text/discount",
     "exherbo": "app-text/discount",
@@ -15803,6 +15909,7 @@
     "freebsd": "dlib-cpp",
     "haikuports": "sci-libs/dlib",
     "msys2": "mingw-w64-clang-x86_64-dlib",
+    "xbps": "python3-dlib",
     "yacp": "DLib"
   },
   "dlm": {
@@ -15894,6 +16001,7 @@
     "pacman": "dnscap-git"
   },
   "dnscrypt-proxy": {
+    "apk": "dnscrypt-proxy-setup",
     "emerge": "net-dns/dnscrypt-proxy",
     "freebsd": "dnscrypt-proxy2",
     "msys2": "mingw-w64-clang-x86_64-dnscrypt-proxy",
@@ -16191,6 +16299,7 @@
     "sbopkg": "office/docx2txt"
   },
   "dogecoin": {
+    "choco": "dogecoin.install",
     "emerge": "net-p2p/dogecoin-qt",
     "pacman": "dogecoin-cli-bin"
   },
@@ -16505,6 +16614,7 @@
     "winget": "net.sourceforge.Doublecmd"
   },
   "dovecot": {
+    "adelie": "dovecot-mysql",
     "emerge": "net-mail/dovecot",
     "exherbo": "net-mail/dovecot",
     "freebsd": "dovecot24",
@@ -16513,6 +16623,7 @@
     "openbsd": "dovecot-postgresql",
     "openindiana": "mail/dovecot",
     "openwrt": "dovecot-utils",
+    "pkgsrc": "dovecot-mysql",
     "sbopkg": "network/dovecot-pgsql",
     "xbps": "dovecot-plugin-pgsql",
     "zypper": "dovecot24"
@@ -16732,6 +16843,7 @@
   "drumkv1": {
     "emerge": "media-sound/drumkv1",
     "freebsd": "drumkv1-lv2",
+    "pacman": "drumkv1-standalone",
     "sbopkg": "audio/drumkv1"
   },
   "drumstick-dmo": {
@@ -17002,6 +17114,7 @@
     "dnf": "ocaml-dune",
     "emerge": "dev-ml/dune",
     "freebsd": "ocaml-dune",
+    "macports": "ocaml-dune",
     "pkgsrc": "ocaml-dune",
     "pld": "ocaml-dune",
     "sbopkg": "development/dune",
@@ -17075,6 +17188,7 @@
     "macports": "dvdrw-tools",
     "openindiana": "media/dvd+rw-tools",
     "pisi": "hardware/optical/dvd+rw-tools",
+    "slitaz": "dvd+rw-media-tools",
     "t2": "dvd+rwtools"
   },
   "dvd-slideshow": {
@@ -17183,6 +17297,7 @@
     "aosc": "libdwarf",
     "apk": "dwarf-tools",
     "chimera": "libdwarf",
+    "chromebrew": "libdwarf",
     "conancenter": "libdwarf",
     "dnf": "libdwarf",
     "emerge": "dev-libs/libdwarf",
@@ -17221,6 +17336,7 @@
     "emerge": "x11-wm/dwm",
     "exherbo": "x11-wm/dwm",
     "gobolinux": "DWM",
+    "pacman": "dwm-git",
     "sbopkg": "desktop/dwm"
   },
   "dwz": {
@@ -17249,6 +17365,7 @@
   "dynamips": {
     "emerge": "app-emulation/dynamips",
     "freebsd": "dynamips-community",
+    "pacman": "dynamips-git",
     "sbopkg": "system/dynamips"
   },
   "dynamite": {
@@ -17286,6 +17403,7 @@
     "zypper": "enlightenment"
   },
   "e2fsprogs": {
+    "chimera": "e2fsprogs-man",
     "cygwin": "libss-devel",
     "emerge": "sys-fs/e2fsprogs",
     "exherbo": "sys-fs/e2fsprogs",
@@ -17404,6 +17522,7 @@
   },
   "easytag": {
     "brew": "easy-tag",
+    "cygwin": "caja-easytag",
     "emerge": "media-sound/easytag",
     "exherbo": "media-sound/easytag",
     "gobolinux": "EasyTAG",
@@ -17655,6 +17774,7 @@
     "gobolinux": "EFL",
     "msys2": "mingw-w64-clang-x86_64-efl",
     "openindiana": "library/e/efl",
+    "pacman": "efl-git",
     "sbopkg": "libraries/efl",
     "xbps": "efl-devel"
   },
@@ -17769,6 +17889,7 @@
     "slitaz": "eigen",
     "spack": "eigen",
     "t2": "eigen",
+    "urpmi": "eigen2",
     "xbps": "eigen",
     "xrepo": "eigen"
   },
@@ -17827,6 +17948,8 @@
     "t2": "electricfence"
   },
   "electrum": {
+    "apk": "electrum-pyc",
+    "choco": "electrum.portable",
     "emerge": "net-misc/electrum",
     "freebsd": "py312-electrum",
     "pacstall": "electrum-git"
@@ -18030,6 +18153,8 @@
     "haikuports": "app-editors/emacs",
     "msys2": "mingw-w64-clang-x86_64-emacs",
     "openindiana": "editor/gnu-emacs",
+    "pacman": "emacs-pretest",
+    "pacstall": "emacs-git",
     "pisi": "editor/emacs/emacs",
     "pkgsrc": "emacs31",
     "winget": "emacs64"
@@ -18857,6 +18982,7 @@
     "cygwin": "latexila",
     "dnf": "gnome-latex",
     "emerge": "app-editors/enter-tex",
+    "eopkg": "enter-tex-docs",
     "msys2": "mingw-w64-clang-x86_64-enter-tex",
     "zypper": "gnome-latex"
   },
@@ -18892,6 +19018,7 @@
   },
   "eom": {
     "emerge": "media-gfx/eom",
+    "eopkg": "eom-dbginfo",
     "openindiana": "image/viewer/eom",
     "pisi": "desktop/mate/eom"
   },
@@ -19148,7 +19275,8 @@
   },
   "esound": {
     "gobolinux": "Esound",
-    "pisi": "multimedia/sound/esound"
+    "pisi": "multimedia/sound/esound",
+    "slitaz": "esound-dev"
   },
   "espeak": {
     "aerynos": "espeak-ng",
@@ -19170,7 +19298,8 @@
     "pkgsrc": "espeak-ng",
     "ravenports": "espeak-ng",
     "scoop": "espeak-ng",
-    "slackpkg": "espeak-ng"
+    "slackpkg": "espeak-ng",
+    "zypper": "espeak-ng"
   },
   "espeak-ng": {
     "aosc": "espeak",
@@ -19189,6 +19318,7 @@
     "pisi": "multimedia/sound/espeak-ng",
     "pkg": "espeak",
     "pld": "espeak",
+    "slackpkg": "espeak",
     "slitaz": "espeak",
     "t2": "espeak",
     "urpmi": "espeak",
@@ -19318,7 +19448,8 @@
     "emerge": "sys-fs/eudev",
     "exherbo": "sys-apps/eudev",
     "gobolinux": "Eudev",
-    "pisi": "system/base/eudev"
+    "pisi": "system/base/eudev",
+    "slitaz": "eudev-lib"
   },
   "euler": {
     "emerge": "sci-mathematics/euler",
@@ -19416,7 +19547,9 @@
     "zypper": "evince"
   },
   "evolution": {
+    "cygwin": "evolution-debuginfo",
     "emerge": "mail-client/evolution",
+    "eopkg": "evolution-docs",
     "exherbo": "mail-client/evolution",
     "gobolinux": "Evolution",
     "pacman": "evolution-spamassassin",
@@ -19428,6 +19561,7 @@
     "chromebrew": "evolution_data_server",
     "cygwin": "libebook-contacts1.2_2",
     "emerge": "gnome-extra/evolution-data-server",
+    "eopkg": "evolution-data-server-dbginfo",
     "exherbo": "gnome-desktop/evolution-data-server",
     "gobolinux": "Evolution-Data-Server",
     "pacman": "evolution-data-server-docs",
@@ -19581,6 +19715,7 @@
     "emerge": "x11-misc/exit-options"
   },
   "exiv2": {
+    "cygwin": "libexiv2_27",
     "emerge": "media-gfx/exiv2",
     "exherbo": "graphics/exiv2",
     "gobolinux": "Exiv2",
@@ -19671,6 +19806,7 @@
     "msys2": "mingw-w64-clang-x86_64-extra-cmake-modules",
     "openbsd": "kf6-extra-cmake-modules",
     "openindiana": "developer/kde/extra-cmake-modules",
+    "pacman": "extra-cmake-modules-git",
     "pisi": "desktop/kde/framework/extra-cmake-modules",
     "pld": "kf5-extra-cmake-modules",
     "ravenports": "kf6-extra-cmake-modules",
@@ -19790,6 +19926,7 @@
   "f3": {
     "chimera": "f3-utils",
     "emerge": "sys-block/f3",
+    "eopkg": "f3-dbginfo",
     "sbopkg": "system/f3"
   },
   "f3d": {
@@ -19802,6 +19939,7 @@
     "haikuports": "media-libs/faac",
     "msys2": "mingw-w64-clang-x86_64-faac",
     "openindiana": "audio/faac",
+    "pacman": "android-riscv64-faac",
     "pisi": "multimedia/sound/faac",
     "sbopkg": "audio/faac"
   },
@@ -19875,6 +20013,7 @@
     "gobolinux": "Facile"
   },
   "facter": {
+    "dnf": "facter2",
     "openindiana": "system/management/facter",
     "sbopkg": "system/facter"
   },
@@ -19906,6 +20045,7 @@
     "gobolinux": "FakeChroot"
   },
   "fakeroot": {
+    "chimera": "fakeroot-man",
     "emerge": "sys-apps/fakeroot",
     "exherbo": "sys-apps/fakeroot",
     "gobolinux": "Fakeroot",
@@ -19971,6 +20111,7 @@
     "cygwin": "libfarstream0.2_2",
     "dnf": "farstream02",
     "emerge": "net-libs/farstream",
+    "eopkg": "farstream-dbginfo",
     "exherbo": "net-im/farstream",
     "msys2": "mingw-w64-clang-x86_64-farstream",
     "pisi": "network/voip/farstream"
@@ -20201,6 +20342,8 @@
     "freebsd": "FAudio",
     "macports": "FAudio",
     "msys2": "mingw-w64-clang-x86_64-faudio",
+    "pacman": "lib32-faudio",
+    "prt-get": "faudio-32",
     "sbopkg": "audio/FAudio",
     "serenityos": "FAudio",
     "xbps": "FAudio",
@@ -20261,6 +20404,7 @@
   },
   "fcft": {
     "emerge": "media-libs/fcft",
+    "eopkg": "fcft-devel",
     "exherbo": "media-libs/fcft",
     "pisi": "wayland/library/fcft",
     "sbopkg": "libraries/fcft"
@@ -20329,6 +20473,7 @@
     "emerge": "app-i18n/fcitx-unikey"
   },
   "fcitx5": {
+    "chimera": "fcitx5-devel",
     "sbopkg": "misc/fcitx5",
     "xbps": "fcitx"
   },
@@ -20520,6 +20665,7 @@
     "winget": "com.feedreader.FeedReader"
   },
   "feh": {
+    "apk": "feh-doc",
     "chimera": "feh-doc",
     "emerge": "media-gfx/feh",
     "exherbo": "media-gfx/feh",
@@ -20666,11 +20812,14 @@
     "macports": "ffmpeg6",
     "msys2": "mingw-w64-clang-aarch64-ffmpeg",
     "openindiana": "video/ffmpeg",
+    "openwrt": "ffprobe",
     "pacman": "ffmpeg-amd-full-git",
+    "pacstall": "ffmpeg4.4",
     "pisi": "multimedia/video/ffmpeg4",
     "pkgsrc": "ffplay3",
     "scoop": "ffmpeg-shared-nightly",
-    "xbps": "libavcodec"
+    "xbps": "libavcodec",
+    "zypper": "ffmpeg-4"
   },
   "ffmpeg-6-dmo": {
     "adelie": "ffmpeg",
@@ -20791,7 +20940,8 @@
     "emerge": "media-video/ffmpegthumbnailer",
     "exherbo": "media-video/ffmpegthumbnailer",
     "haikuports": "media-video/ffmpegthumbnailer",
-    "pisi": "multimedia/graphics/ffmpegthumbnailer"
+    "pisi": "multimedia/graphics/ffmpegthumbnailer",
+    "slitaz": "ffmpegthumbnailer-dev"
   },
   "ffmpegthumbnailer-dmo": {
     "adelie": "ffmpegthumbnailer",
@@ -20818,6 +20968,7 @@
     "scoop": "ffmpegthumbnailer",
     "slackpkg": "ffmpegthumbnailer",
     "slitaz": "ffmpegthumbnailer",
+    "t2": "ffmpegthumbnailer",
     "urpmi": "ffmpegthumbnailer",
     "xbps": "ffmpegthumbnailer",
     "yacp": "ffmpegthumbnailer",
@@ -20889,6 +21040,7 @@
   "fftw": {
     "adelie": "fftw-long-double-libs",
     "alt": "fftw3",
+    "apk": "fftw-long-double-libs",
     "chimera": "fftw-libs",
     "cygwin": "fftw3",
     "emerge": "sci-libs/fftw",
@@ -20904,6 +21056,7 @@
     "pisi": "science/mathematics/fftw3",
     "pkgsrc": "fftw2",
     "serenityos": "libfftw3",
+    "t2": "fftw3",
     "vcpkg": "fftw3",
     "zypper": "fftw3"
   },
@@ -20927,6 +21080,7 @@
     "kiss": "fftw",
     "macports": "fftw",
     "msys2": "mingw-w64-clang-x86_64-fftw",
+    "openbsd": "fftw3-float",
     "openindiana": "library/fftw-3",
     "openmamba": "libfftw",
     "pacman": "fftw-openmpi",
@@ -21067,6 +21221,7 @@
     "conancenter": "libmagic",
     "emerge": "sys-apps/file",
     "exherbo": "sys-apps/file",
+    "freebsd": "py312-magic",
     "gobolinux": "File",
     "haikuports": "sys-apps/file",
     "msys2": "mingw-w64-clang-x86_64-file",
@@ -21102,6 +21257,7 @@
     "sbopkg": "system/fileschanged"
   },
   "filezilla": {
+    "apk": "filezilla-doc",
     "emerge": "net-ftp/filezilla",
     "exherbo": "net-ftp/filezilla",
     "gobolinux": "FileZilla",
@@ -21132,6 +21288,7 @@
     "sbopkg": "graphics/findimagedupes"
   },
   "findutils": {
+    "apk": "findutils-locate-doc",
     "emerge": "sys-apps/findutils",
     "exherbo": "sys-apps/findutils",
     "gobolinux": "FindUtils",
@@ -21210,6 +21367,7 @@
     "pacman": "firefox-i18n-eo",
     "pacstall": "firefox-nightly-bin",
     "pisi": "network/web/firefox",
+    "pkgsrc": "firefox140-l10n",
     "pld": "mozilla-firefox-bin",
     "prt-get": "firefox-bin",
     "scoop": "firefox-eme-free",
@@ -21354,6 +21512,7 @@
     "emerge": "net-analyzer/firewalk"
   },
   "firewalld": {
+    "chimera": "firewalld-firewall-applet",
     "emerge": "net-firewall/firewalld",
     "exherbo": "net-firewall/firewalld",
     "gobolinux": "Firewalld",
@@ -21421,6 +21580,7 @@
     "gobolinux": "FL-COW"
   },
   "flac": {
+    "cygwin": "libFLAC++10",
     "emerge": "media-libs/flac",
     "eopkg": "libflac",
     "exherbo": "media-libs/flac",
@@ -21548,6 +21708,7 @@
     "eopkg": "flare-game",
     "haikuports": "games-rpg/flare",
     "openbsd": "flare",
+    "pacman": "flare-engine-git",
     "sbopkg": "games/flare-game",
     "zypper": "flare"
   },
@@ -21636,6 +21797,7 @@
   "flatbuffers": {
     "emerge": "dev-libs/flatbuffers",
     "exherbo": "dev-libs/flatbuffers",
+    "freebsd": "py312-flatbuffers",
     "haikuports": "dev-libs/flatbuffers",
     "msys2": "mingw-w64-clang-x86_64-flatbuffers",
     "openindiana": "library/flatbuffers",
@@ -22089,6 +22251,9 @@
     "urpmi": "python-flup",
     "zypper": "python-flup"
   },
+  "flutter": {
+    "pacman": "flutter-artifacts-sky-engine-google-bin"
+  },
   "fluxbox": {
     "cygwin": "fluxbox-debuginfo",
     "emerge": "x11-wm/fluxbox",
@@ -22103,7 +22268,8 @@
     "sbopkg": "network/flvstreamer"
   },
   "flwm": {
-    "apk": "flwm-doc"
+    "apk": "flwm-doc",
+    "pacman": "flwm-git"
   },
   "flycheck": {
     "dnf": "emacs-flycheck",
@@ -22198,6 +22364,7 @@
     "sbopkg": "libraries/folks"
   },
   "foma": {
+    "apk": "libfoma",
     "emerge": "dev-libs/foma",
     "pisi": "programming/misc/foma",
     "t2": "libfoma"
@@ -22219,6 +22386,7 @@
     "freebsd": "py312-font-v"
   },
   "fontconfig": {
+    "adelie": "fontconfig-lang",
     "dnf": "mingw-fontconfig",
     "emerge": "media-libs/fontconfig",
     "exherbo": "media-libs/fontconfig",
@@ -22231,6 +22399,7 @@
     "pld": "crossmingw32-fontconfig"
   },
   "fontforge": {
+    "chimera": "fontforge-cli",
     "emerge": "media-gfx/fontforge",
     "exherbo": "media-gfx/fontforge",
     "gobolinux": "FontForge",
@@ -22302,6 +22471,8 @@
     "pacman": "ttf-aenigma"
   },
   "fonts-agave": {
+    "brew": "font-agave",
+    "freebsd": "agave",
     "pacman": "ttf-agave",
     "sbopkg": "system/fonts-agave"
   },
@@ -22885,6 +23056,7 @@
     "aosc": "rsms-inter-fonts",
     "apk": "font-inter",
     "brew": "font-inter",
+    "chimera": "fonts-inter-ttf",
     "choco": "inter",
     "dnf": "rsms-inter-fonts",
     "emerge": "media-fonts/inter",
@@ -24089,6 +24261,7 @@
     "pacman": "python-fonttools",
     "pisi": "programming/language/python3/python3-fonttools",
     "pkgsrc": "py313-fonttools",
+    "pld": "python-fonttools",
     "ravenports": "python-fonttools",
     "sbopkg": "python/python3-fonttools",
     "spack": "py-fonttools",
@@ -24141,6 +24314,7 @@
   },
   "foot": {
     "apk": "foot-dbg",
+    "chimera": "foot-fishcomp",
     "emerge": "gui-terms/foot",
     "exherbo": "wayland-apps/foot",
     "pacman": "foot-terminfo",
@@ -24395,6 +24569,7 @@
     "exherbo": "kde-frameworks/frameworkintegration",
     "freebsd": "kf5-frameworkintegration",
     "haikuports": "kde-frameworks/frameworkintegration",
+    "pacman": "frameworkintegration5",
     "pisi": "desktop/kde/framework/frameworkintegration",
     "pkg": "kf6-frameworkintegration",
     "pld": "kf5-frameworkintegration",
@@ -24454,6 +24629,7 @@
     "pisi": "programming/library/freecell-solver"
   },
   "freeciv": {
+    "apk": "freeciv-lang",
     "emerge": "games-strategy/freeciv",
     "exherbo": "games-strategy/freeciv",
     "freebsd": "freeciv-nox11",
@@ -24464,7 +24640,8 @@
     "pacman": "freeciv-qt",
     "pkgsrc": "freeciv-client",
     "sbopkg": "games/freeciv",
-    "slitaz": "freeciv-lang"
+    "slitaz": "freeciv-lang",
+    "xbps": "freeciv-gtk2"
   },
   "freecol": {
     "emerge": "games-strategy/freecol",
@@ -24493,7 +24670,8 @@
     "gobolinux": "FreeDoom",
     "haikuports": "games-fps/freedoom",
     "pacman": "freedoom-bin",
-    "sbopkg": "games/freedoom"
+    "sbopkg": "games/freedoom",
+    "zypper": "freedoom-freedm"
   },
   "freedroid": {
     "emerge": "games-rpg/freedroid",
@@ -24534,6 +24712,7 @@
     "alt": "libfreeglut",
     "cygwin": "freeglut-debuginfo",
     "emerge": "media-libs/freeglut",
+    "eopkg": "freeglut-32bit",
     "exherbo": "x11-dri/freeglut",
     "gobolinux": "FreeGlut",
     "msys2": "mingw-w64-clang-x86_64-freeglut",
@@ -24597,6 +24776,7 @@
     "freebsd": "ja-freepwing"
   },
   "freeradius": {
+    "apk": "freeradius-lib",
     "brew": "freeradius-server",
     "emerge": "net-dialup/freeradius",
     "freebsd": "freeradius3",
@@ -24637,6 +24817,8 @@
   },
   "freerdp": {
     "alt": "freerdp3",
+    "choco": "freerdp.portable",
+    "cygwin": "libfreerdp1.2",
     "emerge": "net-misc/freerdp",
     "exherbo": "net-remote/FreeRDP",
     "freebsd": "freerdp3",
@@ -24780,6 +24962,7 @@
     "alt": "frei0r-plugins",
     "aosc": "frei0r-plugins",
     "apk": "frei0r-plugins",
+    "chimera": "frei0r-devel",
     "chromebrew": "libfrei0r",
     "dnf": "frei0r-plugins",
     "emerge": "media-plugins/frei0r-plugins",
@@ -24849,6 +25032,7 @@
     "pisi": "network/plugin/freshplayerplugin"
   },
   "fribidi": {
+    "aosc": "fribidi+32",
     "emerge": "dev-libs/fribidi",
     "eopkg": "fribidi-32bit-dbginfo",
     "exherbo": "dev-libs/fribidi",
@@ -24857,6 +25041,7 @@
     "msys2": "mingw-w64-clang-x86_64-fribidi",
     "openindiana": "library/fribidi",
     "openmamba": "libfribidi",
+    "pacman": "lib32-fribidi",
     "pisi": "multimedia/misc/fribidi",
     "pld": "crossmingw32-fribidi"
   },
@@ -25070,6 +25255,7 @@
     "chimera": "fuse-devel",
     "chromebrew": "fuse2",
     "conancenter": "libfuse",
+    "dnf": "fuse3",
     "emerge": "sys-fs/fuse",
     "exherbo": "sys-fs/fuse",
     "freebsd": "fusefs-libs3",
@@ -25263,6 +25449,7 @@
     "emerge": "sys-apps/fwts"
   },
   "fwupd": {
+    "chimera": "fwupd-bashcomp",
     "emerge": "sys-apps/fwupd",
     "exherbo": "sys-apps/fwupd",
     "openwrt": "fwupd-daemon",
@@ -25407,6 +25594,7 @@
   },
   "gambas3": {
     "alt": "gambas",
+    "cygwin": "gambas3-gb-clipper",
     "gobolinux": "Gambas",
     "pacman": "gambas3-gb-gsl",
     "sbopkg": "development/gambas3",
@@ -25502,6 +25690,7 @@
     "emerge": "app-emulation/ganeti-os-noop"
   },
   "ganglia": {
+    "pacman": "ganglia-minimal",
     "pkgsrc": "ganglia-monitor-core",
     "sbopkg": "network/ganglia"
   },
@@ -25674,6 +25863,7 @@
   },
   "garcon": {
     "alt": "libgarcon",
+    "chimera": "garcon-locale",
     "emerge": "xfce-base/garcon",
     "exherbo": "xfce-base/garcon",
     "gobolinux": "Garcon",
@@ -27545,6 +27735,7 @@
   "gcompris": {
     "alt": "gcompris-qt",
     "apk": "gcompris-qt",
+    "dnf": "gcompris-qt",
     "emerge": "games-kids/gcompris",
     "freebsd": "gcompris-qt",
     "haikuports": "games-kids/gcompris",
@@ -27569,9 +27760,11 @@
     "openbsd": "gcompris",
     "pisi": "game/misc/gcompris-qt",
     "sbopkg": "academic/gcompris-qt",
+    "slackpkg": "gcompris",
     "slitaz": "gcompris"
   },
   "gconf": {
+    "adelie": "gconf-dbg",
     "alt": "GConf",
     "cygwin": "GConf2",
     "dnf": "GConf2",
@@ -27580,6 +27773,7 @@
     "gobolinux": "GConf",
     "openbsd": "gconf2",
     "openindiana": "gnome/config/gconf",
+    "pacman": "lib32-gconf",
     "pisi": "desktop/gnome/base/gconf",
     "pkgsrc": "GConf",
     "pld": "GConf2",
@@ -27617,6 +27811,7 @@
   },
   "gcr": {
     "adelie": "gcr3",
+    "alt": "gcr4",
     "apk": "gcr-base",
     "carbs": "gcr4",
     "cygwin": "libgcr-ui3-devel",
@@ -27626,6 +27821,7 @@
     "gobolinux": "Gcr",
     "haikuports": "app-crypt/gcr",
     "openindiana": "library/gnome/gcr",
+    "pacman": "gcr-docs",
     "pisi": "desktop/gnome/base/gcr",
     "ravenports": "gcr3",
     "t2": "gcr3"
@@ -27667,12 +27863,14 @@
     "gobolinux": "GCstar"
   },
   "gdal": {
+    "apk": "gdal-bash-completion",
     "cygwin": "libgdal36",
     "emerge": "sci-libs/gdal",
     "exherbo": "sci-libs/gdal",
     "gobolinux": "GDAL",
     "haikuports": "sci-libs/gdal",
     "msys2": "mingw-w64-ucrt-x86_64-gdal",
+    "pacman": "python-gdal-hdf4",
     "pisi": "science/gis/gdal",
     "pkgsrc": "gdal-lib",
     "sbopkg": "gis/gdal",
@@ -28104,6 +28302,7 @@
   "gdu": {
     "emerge": "sys-fs/gdu",
     "msys2": "mingw-w64-clang-x86_64-gdu",
+    "pacman": "gdu-bin",
     "sbopkg": "system/gdu"
   },
   "geany": {
@@ -28191,6 +28390,7 @@
     "exherbo": "media-gfx/geeqie",
     "gobolinux": "Geeqie",
     "openindiana": "image/viewer/geeqie",
+    "pacman": "geeqie-gtk3",
     "pisi": "multimedia/graphics/geeqie"
   },
   "gef": {
@@ -28211,6 +28411,7 @@
     "openbsd": "gegl04",
     "openindiana": "image/library/gegl",
     "openmamba": "libgegl",
+    "pacman": "lib32-gegl",
     "pisi": "multimedia/graphics/gegl"
   },
   "geis": {
@@ -28262,6 +28463,7 @@
     "macports": "gn",
     "msys2": "mingw-w64-clang-x86_64-gn",
     "openbsd": "gn",
+    "openindiana": "developer/build/gn",
     "openmamba": "gn",
     "pacman": "gn",
     "pisi": "programming/build/gn",
@@ -28374,6 +28576,7 @@
   },
   "geocode-glib": {
     "alt": "libgeocode-glib",
+    "apk": "geocode-glib-dev",
     "chromebrew": "geocode_glib",
     "cygwin": "geocode-glib-debuginfo",
     "emerge": "sci-geosciences/geocode-glib",
@@ -28432,6 +28635,9 @@
   "geomview": {
     "emerge": "sci-mathematics/geomview",
     "sbopkg": "academic/geomview"
+  },
+  "geonkick": {
+    "pacman": "geonkick-common"
   },
   "geopy": {
     "emerge": "sci-geosciences/geopy",
@@ -28584,6 +28790,7 @@
     "openindiana": "image/library/gexiv2",
     "pacman": "libgexiv2",
     "pisi": "multimedia/graphics/libgexiv2",
+    "pkgsrc": "gexiv2_0.16",
     "ravenports": "gexiv2-0.14",
     "slackpkg": "libgexiv2",
     "t2": "gexiv2-014",
@@ -28736,7 +28943,8 @@
     "haikuports": "dev-lang/ghc",
     "pacman": "ghc8.0",
     "sbopkg": "haskell/ghc",
-    "scoop": "haskell"
+    "scoop": "haskell",
+    "urpmi": "ghc80"
   },
   "ghc-filesystem": {
     "sbopkg": "libraries/ghc_filesystem",
@@ -28757,10 +28965,12 @@
     "gobolinux": "Ghex",
     "msys2": "mingw-w64-clang-x86_64-ghex",
     "openindiana": "desktop/ghex",
+    "pacman": "ghex-docs",
     "pisi": "desktop/gnome/apps/ghex",
     "sbopkg": "development/ghex"
   },
   "ghidra": {
+    "dnf": "ghidra-docs",
     "emerge": "dev-util/ghidra",
     "sbopkg": "development/ghidra"
   },
@@ -28770,6 +28980,7 @@
   "ghostscript": {
     "choco": "Ghostscript",
     "emerge": "app-text/ghostscript-gpl",
+    "eopkg": "ghostscript-dbginfo",
     "exherbo": "app-text/ghostscript",
     "gobolinux": "Ghostscript",
     "haikuports": "app-text/ghostscript_gpl",
@@ -28782,9 +28993,11 @@
   },
   "ghostty": {
     "emerge": "gui-terms/ghostty",
+    "pacman": "ghostty-terminfo",
     "pacstall": "ghostty-app"
   },
   "ghostwriter": {
+    "choco": "ghostwriter.portable",
     "emerge": "app-editors/ghostwriter",
     "exherbo": "app-text/ghostwriter",
     "haikuports": "app-text/ghostwriter",
@@ -28861,6 +29074,7 @@
     "sbopkg": "multimedia/gigedit"
   },
   "gigolo": {
+    "chimera": "gigolo-man",
     "emerge": "x11-misc/gigolo",
     "exherbo": "net-misc/gigolo",
     "pisi": "desktop/xfce/addon/gigolo"
@@ -28891,7 +29105,8 @@
     "pisi": "multimedia/graphics/gimp/gimp",
     "ravenports": "gimp2",
     "scoop": "gimp-dev",
-    "winget": "org.gimp.Gimp"
+    "winget": "org.gimp.Gimp",
+    "xbps": "gimp-devel"
   },
   "gimp-data-extras": {
     "pisi": "multimedia/graphics/gimp/addon/gimp-data-extras"
@@ -28957,6 +29172,8 @@
   },
   "git": {
     "apk": "perl-git",
+    "brew": "git-gui",
+    "chimera": "git-gitk",
     "choco": "git",
     "emerge": "dev-vcs/git",
     "exherbo": "dev-scm/git",
@@ -28967,6 +29184,7 @@
     "openindiana": "developer/versioning/git",
     "openwrt": "git-http",
     "pacman": "git-zsh-completion",
+    "pacstall": "git-git",
     "pisi": "programming/scm/git",
     "scoop": "git",
     "winget": "Git.Git",
@@ -29182,6 +29400,7 @@
     "pacman": "giza-git"
   },
   "gjs": {
+    "cygwin": "libgjs0",
     "emerge": "dev-libs/gjs",
     "exherbo": "gnome-bindings/gjs",
     "haikuports": "dev-libs/gjs",
@@ -29583,6 +29802,7 @@
     "adelie": "glibmm-dbg",
     "aerynos": "glibmm-2.66",
     "alt": "libglibmm",
+    "brew": "glibmm@2.66",
     "chromebrew": "glibmm_2_4",
     "cygwin": "glibmm2.4-debuginfo",
     "dnf": "glibmm24",
@@ -29743,6 +29963,8 @@
     "sbopkg": "libraries/gloox"
   },
   "glow": {
+    "apk": "glow-bash-completion",
+    "chimera": "glow-bashcomp",
     "emerge": "app-misc/glow",
     "pacstall": "glow-deb",
     "sbopkg": "office/glow"
@@ -29811,8 +30033,10 @@
   },
   "glycin": {
     "emerge": "media-libs/glycin",
+    "eopkg": "glycin-devel",
     "haikuports": "media-libs/glycin",
     "msys2": "mingw-w64-clang-x86_64-glycin",
+    "pacman": "glycin-docs",
     "pisi": "multimedia/misc/glycin"
   },
   "glycin-loaders": {
@@ -29847,6 +30071,7 @@
   "gmic": {
     "apk": "gimp-plugin-gmic",
     "cygwin": "libgmic1",
+    "eopkg": "gmic-dbginfo",
     "exherbo": "media-gfx/gmic",
     "gobolinux": "GMIC",
     "haikuports": "media-gfx/gmic",
@@ -29965,6 +30190,7 @@
     "urpmi": "gmorgan"
   },
   "gmp": {
+    "adelie": "gmp-doc",
     "cygwin": "libgmp-doc",
     "emerge": "dev-libs/gmp",
     "eopkg": "gmp-32bit",
@@ -30110,6 +30336,7 @@
     "dnf": "GMT",
     "emerge": "sci-geosciences/gmt",
     "macports": "gmt4",
+    "pacman": "gmt-doc",
     "pkgsrc": "GMT",
     "sbopkg": "gis/GMT"
   },
@@ -30239,6 +30466,7 @@
     "emerge": "app-arch/gnome-autoar",
     "exherbo": "gnome-desktop/gnome-autoar",
     "openindiana": "library/gnome/gnome-autoar",
+    "pacman": "gnome-autoar-docs",
     "pisi": "util/archive/gnome-autoar",
     "sbopkg": "libraries/gnome-autoar"
   },
@@ -30282,6 +30510,7 @@
     "zypper": "gnome-bluetooth"
   },
   "gnome-boxes": {
+    "chimera": "gnome-boxes-devel",
     "emerge": "gnome-extra/gnome-boxes",
     "exherbo": "app-virtualization/gnome-boxes",
     "sbopkg": "desktop/gnome-boxes"
@@ -30302,6 +30531,7 @@
     "zypper": "chrome-gnome-shell"
   },
   "gnome-builder": {
+    "chimera": "gnome-builder-locale",
     "emerge": "dev-util/gnome-builder",
     "exherbo": "gnome-desktop/gnome-builder",
     "pacman": "gnome-builder-git",
@@ -30399,15 +30629,18 @@
     "sbopkg": "desktop/gnome-contacts"
   },
   "gnome-control-center": {
+    "dnf": "control-center",
     "emerge": "gnome-base/gnome-control-center",
     "exherbo": "gnome-desktop/gnome-control-center",
     "gobolinux": "Gnome-Control-Center",
     "pacman": "gnome-keybindings",
     "pisi": "desktop/gnome/base/gnome-control-center",
-    "sbopkg": "desktop/gnome-control-center"
+    "sbopkg": "desktop/gnome-control-center",
+    "urpmi": "control-center"
   },
   "gnome-desktop": {
     "alt": "gnome-desktop3",
+    "apk": "libgnome-bg-4",
     "chromebrew": "gnome_desktop",
     "cygwin": "girepository-GnomeDesktop3.0",
     "dnf": "compat-gnome-desktop38",
@@ -30421,7 +30654,8 @@
     "pisi": "desktop/gnome/base/gnome-desktop",
     "pkg": "gnome-desktop3",
     "pld": "gnome-desktop2",
-    "sbopkg": "libraries/gnome-desktop"
+    "sbopkg": "libraries/gnome-desktop",
+    "zypper": "gnome-desktop2"
   },
   "gnome-desktop-sharp2": {
     "dnf": "gnome-desktop-sharp"
@@ -30489,6 +30723,7 @@
     "xbps": "gfeeds"
   },
   "gnome-firmware": {
+    "apk": "gnome-firmware-lang",
     "emerge": "gnome-extra/gnome-firmware",
     "exherbo": "gnome-desktop/gnome-firmware"
   },
@@ -30543,6 +30778,7 @@
   },
   "gnome-klotski": {
     "chromebrew": "gnome_klotski",
+    "cygwin": "gnome-klotski-debuginfo",
     "emerge": "games-puzzle/gnome-klotski",
     "sbopkg": "games/gnome-klotski"
   },
@@ -30672,7 +30908,8 @@
     "emerge": "net-libs/gnome-online-accounts",
     "exherbo": "gnome-desktop/gnome-online-accounts",
     "pisi": "desktop/gnome/base/gnome-online-accounts",
-    "sbopkg": "system/gnome-online-accounts"
+    "sbopkg": "system/gnome-online-accounts",
+    "xbps": "gnome-online-accounts-devel"
   },
   "gnome-online-accounts-gtk": {
     "exherbo": "x11-apps/gnome-online-accounts-gtk"
@@ -30895,6 +31132,7 @@
     "emerge": "gnome-extra/gnome-software"
   },
   "gnome-sound-recorder": {
+    "apk": "gnome-sound-recorder-lang",
     "emerge": "media-sound/gnome-sound-recorder",
     "msys2": "mingw-w64-clang-x86_64-gnome-sound-recorder",
     "pacman": "gnome-sound-recorder-git"
@@ -30932,6 +31170,7 @@
   },
   "gnome-taquin": {
     "alt": "gnome-games-taquin",
+    "cygwin": "gnome-taquin-debuginfo",
     "emerge": "games-puzzle/gnome-taquin"
   },
   "gnome-terminal": {
@@ -30948,6 +31187,7 @@
     "emerge": "games-puzzle/gnome-tetravex"
   },
   "gnome-text-editor": {
+    "apk": "gnome-text-editor-doc",
     "chromebrew": "gnome_text_editor",
     "emerge": "app-editors/gnome-text-editor",
     "exherbo": "gnome-desktop/gnome-text-editor",
@@ -31002,6 +31242,7 @@
     "aosc": "gnome-tweaks",
     "apk": "gnome-tweaks",
     "chimera": "gnome-tweaks",
+    "dnf": "gnome-tweaks",
     "emerge": "gnome-extra/gnome-tweaks",
     "eopkg": "gnome-tweaks",
     "exherbo": "gnome-desktop/gnome-tweaks",
@@ -31016,6 +31257,7 @@
     "urpmi": "gnome-tweaks"
   },
   "gnome-tweaks": {
+    "apk": "gnome-tweaks-lang",
     "dnf": "gnome-tweak-tool",
     "emerge": "gnome-extra/gnome-tweaks",
     "exherbo": "gnome-desktop/gnome-tweaks",
@@ -31187,10 +31429,12 @@
     "pacman": "gnucap-python-git"
   },
   "gnucash": {
+    "apk": "py3-gnucash",
     "emerge": "app-office/gnucash",
     "gobolinux": "GnuCash",
     "haikuports": "app-office/gnucash",
     "openindiana": "desktop/gnucash",
+    "pacman": "gnucash-git",
     "sbopkg": "office/gnucash",
     "winget": "org.gnucash.GNUCash"
   },
@@ -31228,6 +31472,7 @@
     "dnf": "gdl",
     "emerge": "dev-lang/gdl",
     "openindiana": "scientific/gdl",
+    "pacman": "python-gdl",
     "spack": "gdl",
     "urpmi": "gnudl",
     "zypper": "gdl-language"
@@ -31271,6 +31516,7 @@
     "pkgsrc": "GNUMail"
   },
   "gnumeric": {
+    "cygwin": "gnumeric-devel",
     "emerge": "app-office/gnumeric",
     "exherbo": "app-office/gnumeric",
     "gobolinux": "Gnumeric",
@@ -31286,6 +31532,7 @@
     "aix": "gnupg2",
     "alt": "gnupg2",
     "carbs": "gnupg2",
+    "chimera": "gnupg-man",
     "cygwin": "gnupg2",
     "dnf": "gnupg2",
     "emerge": "app-crypt/gnupg",
@@ -31294,6 +31541,7 @@
     "haikuports": "app-crypt/gnupg",
     "kiss": "gnupg2",
     "macports": "gnupg2",
+    "msys2": "mingw-w64-clang-x86_64-gnupg",
     "openindiana": "crypto/gnupg",
     "openmamba": "gnupg2",
     "openwrt": "gnupg-utils",
@@ -31446,10 +31694,12 @@
     "zypper": "gnuplot"
   },
   "gnuradio": {
+    "apk": "gnuradio-dev",
     "emerge": "net-wireless/gnuradio",
     "msys2": "mingw-w64-clang-x86_64-gnuradio",
     "pacman": "python-gnuradio",
-    "sbopkg": "development/gnuradio"
+    "sbopkg": "development/gnuradio",
+    "xbps": "gnuradio-devel"
   },
   "gnurobbo": {
     "emerge": "games-puzzle/gnurobbo",
@@ -31622,7 +31872,9 @@
     "sbopkg": "system/goaccess"
   },
   "goawk": {
-    "emerge": "sys-apps/goawk"
+    "apk": "goawk-doc",
+    "emerge": "sys-apps/goawk",
+    "pacman": "goawk-git"
   },
   "gob2": {
     "exherbo": "dev-util/gob2",
@@ -32631,6 +32883,49 @@
     "xrepo": "go",
     "zypper": "go"
   },
+  "golang-1.28": {
+    "aerynos": "golang",
+    "alt": "golang",
+    "aosc": "go",
+    "apk": "go",
+    "brew": "go",
+    "carbs": "go",
+    "chimera": "go-doc",
+    "choco": "go",
+    "chromebrew": "go",
+    "distri": "golang14",
+    "dnf": "golang",
+    "emerge": "dev-lang/go",
+    "eopkg": "golang",
+    "exherbo": "dev-lang/go",
+    "freebsd": "go126",
+    "gobolinux": "Golang-Bin",
+    "haikuports": "dev-lang/golang",
+    "kiss": "go",
+    "macports": "go-1.26",
+    "msys2": "mingw-w64-clang-x86_64-go",
+    "openbsd": "go",
+    "openindiana": "developer/golang-125",
+    "openmamba": "go",
+    "openwrt": "golang-doc",
+    "pacman": "go",
+    "pacstall": "go-bin",
+    "pisi": "programming/language/go",
+    "pkg": "golang",
+    "pkgsrc": "go127",
+    "pld": "golang",
+    "prt-get": "go",
+    "ravenports": "golang",
+    "scoop": "go",
+    "slitaz": "go",
+    "spack": "go",
+    "t2": "go",
+    "urpmi": "golang",
+    "winget": "org.golang.Go",
+    "xbps": "go",
+    "xrepo": "go",
+    "zypper": "go"
+  },
   "golang-1.6": {
     "aerynos": "golang",
     "alt": "golang",
@@ -33336,6 +33631,7 @@
     "pisi": "hardware/disk/gparted"
   },
   "gpaste": {
+    "apk": "gpaste-bash-completion",
     "cygwin": "girepository-GPaste1.0",
     "emerge": "x11-misc/gpaste",
     "exherbo": "gnome-desktop/GPaste",
@@ -33434,6 +33730,7 @@
     "sbopkg": "graphics/gpick"
   },
   "gpicview": {
+    "cygwin": "gpicview-debuginfo",
     "emerge": "media-gfx/gpicview",
     "exherbo": "media-gfx/gpicview",
     "gobolinux": "GPicView",
@@ -33617,6 +33914,7 @@
   "gradle": {
     "emerge": "dev-java/gradle-bin",
     "exherbo": "dev-java/gradle",
+    "msys2": "gradle-doc",
     "openindiana": "developer/gradle",
     "pacman": "gradle-src",
     "sbopkg": "development/gradle",
@@ -33628,6 +33926,7 @@
   "grafana": {
     "emerge": "www-apps/grafana-bin",
     "exherbo": "web-apps/grafana",
+    "pacman": "grafana-bin",
     "sbopkg": "network/grafana"
   },
   "graftcp": {
@@ -33648,6 +33947,7 @@
     "sbopkg": "misc/gramps"
   },
   "granatier": {
+    "apk": "granatier-lang",
     "emerge": "kde-apps/granatier",
     "exherbo": "kde/granatier",
     "haikuports": "kde-apps/granatier",
@@ -33656,6 +33956,7 @@
   },
   "granite": {
     "alt": "libgranite7",
+    "apk": "granite-lang",
     "emerge": "dev-libs/granite",
     "eopkg": "granite-6",
     "exherbo": "dev-libs/granite",
@@ -33712,6 +34013,7 @@
     "pkg": "kf6-ktexttemplate",
     "prt-get": "ktexttemplate",
     "t2": "ktexttemplate",
+    "urpmi": "ktexttemplate",
     "vcpkg": "ktexttemplate",
     "xbps": "grantlee5",
     "zypper": "grantlee5"
@@ -33912,6 +34214,7 @@
   },
   "gretl": {
     "emerge": "sci-mathematics/gretl",
+    "eopkg": "gretl-dbginfo",
     "sbopkg": "academic/gretl"
   },
   "greybird-gtk-theme": {
@@ -33922,6 +34225,7 @@
     "emerge": "x11-themes/greybird",
     "freebsd": "greybird-theme",
     "openbsd": "greybird",
+    "pacman": "xfce-theme-greybird-git",
     "pisi": "desktop/lookandfeel/gtk-theme-greybird",
     "slackpkg": "Greybird",
     "slitaz": "gtk-theme-greybird",
@@ -34121,6 +34425,7 @@
     "slitaz": "grub2",
     "t2": "grub2",
     "urpmi": "grub2",
+    "xbps": "grub-x86_64-efi",
     "zypper": "grub2"
   },
   "grub-btrfs": {
@@ -34147,6 +34452,7 @@
     "openmamba": "grub",
     "pacman": "grub",
     "pisi": "system/boot/grub2",
+    "pkgsrc": "grub",
     "prt-get": "grub2-efi",
     "ptxdist": "grub",
     "slackpkg": "grub",
@@ -34202,6 +34508,7 @@
   "gsasl": {
     "aix": "libgsasl",
     "apk": "libgsasl",
+    "cygwin": "libgsasl7",
     "dnf": "libgsasl",
     "emerge": "net-misc/gsasl",
     "exherbo": "net-libs/gsasl",
@@ -34233,6 +34540,7 @@
     "haikuports": "gnome-base/gsettings-desktop-schemas",
     "msys2": "mingw-w64-clang-x86_64-gsettings-desktop-schemas",
     "openindiana": "gnome/config/gsettings-desktop-schemas",
+    "pacman": "gsettings-system-schemas",
     "pisi": "desktop/gnome/base/gsettings-desktop-schemas"
   },
   "gsettings-qt": {
@@ -35156,6 +35464,7 @@
     "alt": "gnustep-GTAMSAnalyzer"
   },
   "gtest": {
+    "adelie": "gtest-doc",
     "aerynos": "googletest",
     "alt": "googletest",
     "apk": "gmock",
@@ -35189,6 +35498,7 @@
     "emerge": "sys-power/gtherm"
   },
   "gthumb": {
+    "apk": "gthumb-flickr",
     "cygwin": "gthumb-debuginfo",
     "emerge": "media-gfx/gthumb",
     "exherbo": "media-gfx/gthumb",
@@ -35252,6 +35562,7 @@
     "aix": "gtk+",
     "alt": "libgtk+3",
     "aosc": "gtk-update-icon-cache",
+    "apk": "gtk4.0",
     "brew": "gtk4",
     "carbs": "gtk4",
     "chimera": "gtk4",
@@ -35338,6 +35649,7 @@
     "alt": "gtk-sharp",
     "choco": "gtksharp",
     "chromebrew": "gtksharp2",
+    "dnf": "gtk-sharp3",
     "emerge": "dev-dotnet/gtk-sharp",
     "eopkg": "gtk-sharp",
     "exherbo": "gnome-bindings/gtk-sharp",
@@ -35467,6 +35779,7 @@
     "alt": "libgtk+3",
     "aosc": "gtk-update-icon-cache",
     "apk": "gtk+3.0",
+    "chimera": "gtk+3",
     "chromebrew": "gtk3",
     "conancenter": "gtk",
     "cygwin": "girepository-Gtk3.0",
@@ -35548,8 +35861,10 @@
     "emerge": "x11-libs/gtkglext",
     "exherbo": "x11-libs/gtkglext",
     "gobolinux": "GtkGLExt",
+    "pacman": "lib32-gtkglext",
     "pisi": "programming/misc/gtkglext",
-    "sbopkg": "libraries/gtkglext"
+    "sbopkg": "libraries/gtkglext",
+    "xbps": "gtkglext-devel"
   },
   "gtkglextmm": {
     "gobolinux": "GtkGLExtMM",
@@ -35667,8 +35982,10 @@
     "slitaz": "gtkmm",
     "spack": "gtkmm",
     "t2": "gtkmm3",
+    "urpmi": "gtkmm3.0",
     "vcpkg": "gtkmm",
-    "xbps": "gtkmm"
+    "xbps": "gtkmm",
+    "zypper": "gtkmm2"
   },
   "gtkmm2.4": {
     "adelie": "gtkmm+3.0",
@@ -35873,6 +36190,7 @@
     "chimera": "gtksourceview-locale",
     "chromebrew": "gtksourceview_3",
     "cygwin": "libgtksourceview3.0-common",
+    "dnf": "gtksourceview3",
     "emerge": "gui-libs/gtksourceview",
     "eopkg": "libgtksourceview2",
     "exherbo": "gnome-desktop/gtksourceview",
@@ -35888,7 +36206,9 @@
     "pisi": "desktop/toolkit/gtk/gtksourceview5",
     "pkg": "gtksourceview3",
     "pkgsrc": "gtksourceview3",
+    "pld": "gtksourceview2",
     "prt-get": "gtksourceview",
+    "ravenports": "gtksourceview5",
     "sbopkg": "libraries/gtksourceview",
     "slackpkg": "gtksourceview3",
     "slitaz": "gtksourceview",
@@ -36008,6 +36328,7 @@
   },
   "gtypist": {
     "brew": "gnu-typist",
+    "cygwin": "gtypist-debuginfo",
     "emerge": "app-misc/gtypist",
     "exherbo": "app-misc/gtypist",
     "gobolinux": "GTypist",
@@ -36030,7 +36351,9 @@
     "alt": "guacamole-server",
     "apk": "guacamole-server",
     "dnf": "guacamole-server",
+    "freebsd": "guacamole-server",
     "openbsd": "guacamole",
+    "pacman": "guacamole-server",
     "pkgsrc": "guacamole-server",
     "sbopkg": "network/guacamole-client",
     "slitaz": "guacamole",
@@ -36383,6 +36706,7 @@
     "apk": "guix-bash-completion"
   },
   "gum": {
+    "eopkg": "gum-dbginfo",
     "exherbo": "sys-apps/gum"
   },
   "gumbo-parser": {
@@ -36429,6 +36753,7 @@
     "exherbo": "net-libs/gupnp",
     "gobolinux": "GUPnP",
     "openmamba": "libgupnp",
+    "pacman": "lib32-gupnp",
     "pisi": "desktop/gnome/apps/gupnp",
     "sbopkg": "libraries/gupnp"
   },
@@ -36436,6 +36761,7 @@
     "alt": "libgupnp-av",
     "emerge": "net-libs/gupnp-av",
     "exherbo": "net-libs/gupnp-av",
+    "pacman": "gupnp-av-docs",
     "pisi": "desktop/gnome/apps/gupnp-av",
     "sbopkg": "libraries/gupnp-av"
   },
@@ -36514,6 +36840,9 @@
     "emerge": "net-analyzer/gvmd",
     "exherbo": "net-analyzer/gvmd"
   },
+  "gvpe": {
+    "apk": "gvpe-openrc"
+  },
   "gw-fonts-ttf": {
     "pacman": "ttf-georgewilliams"
   },
@@ -36536,6 +36865,7 @@
     "pisi": "game/board/gweled"
   },
   "gwenview": {
+    "apk": "gwenview-lang",
     "chimera": "gwenview-doc",
     "cygwin": "gwenview5-part",
     "emerge": "kde-apps/gwenview",
@@ -36594,6 +36924,7 @@
   },
   "gzdoom": {
     "emerge": "games-fps/gzdoom",
+    "eopkg": "gzdoom-dbginfo",
     "haikuports": "games-fps/gzdoom",
     "sbopkg": "games/gzdoom-legacy"
   },
@@ -36750,6 +37081,7 @@
     "sbopkg": "network/haproxy"
   },
   "hardinfo": {
+    "alt": "hardinfo2",
     "apk": "hardinfo2",
     "dnf": "hardinfo2",
     "emerge": "app-admin/hardinfo",
@@ -36788,7 +37120,9 @@
   },
   "harfbuzz": {
     "alt": "libharfbuzz",
+    "apk": "harfbuzz-dev",
     "carbs": "harfbuzz-icu",
+    "chimera": "harfbuzz-doc",
     "cygwin": "girepository-HarfBuzz0.0",
     "emerge": "media-libs/harfbuzz",
     "exherbo": "x11-libs/harfbuzz",
@@ -39816,7 +40150,8 @@
     "stackage": "gi-vte"
   },
   "haskell-gi-wireplumber": {
-    "hackage": "gi-wireplumber"
+    "hackage": "gi-wireplumber",
+    "stackage": "gi-wireplumber"
   },
   "haskell-gi-xlib": {
     "hackage": "gi-xlib",
@@ -46062,6 +46397,7 @@
     "chimera": "hdf5-doc",
     "cygwin": "libhdf5hl_10",
     "emerge": "sci-libs/hdf5",
+    "eopkg": "hdf5-devel",
     "exherbo": "sci-libs/hdf5",
     "freebsd": "hdf5-110",
     "gobolinux": "HDF5",
@@ -46219,6 +46555,7 @@
     "sbopkg": "games/hexalate"
   },
   "hexchat": {
+    "apk": "hexchat-doc",
     "emerge": "net-irc/hexchat",
     "exherbo": "net-irc/hexchat",
     "gobolinux": "HexChat",
@@ -46241,6 +46578,7 @@
     "sbopkg": "system/hexec"
   },
   "hexedit": {
+    "cygwin": "hexedit-debuginfo",
     "emerge": "app-editors/hexedit",
     "gobolinux": "HexEdit",
     "haikuports": "app-editors/hexedit",
@@ -46329,6 +46667,7 @@
     "sbopkg": "games/higan"
   },
   "highlight": {
+    "cygwin": "highlight-debuginfo",
     "emerge": "app-text/highlight",
     "gobolinux": "Highlight",
     "msys2": "mingw-w64-clang-x86_64-highlight",
@@ -46348,6 +46687,7 @@
     "pkgsrc": "HiGHS"
   },
   "highway": {
+    "chimera": "highway-doc",
     "emerge": "dev-cpp/highway",
     "exherbo": "dev-libs/highway",
     "haikuports": "dev-libs/highway",
@@ -46367,7 +46707,8 @@
     "pacman": "hime-git"
   },
   "hipblas": {
-    "emerge": "sci-libs/hipBLAS"
+    "emerge": "sci-libs/hipBLAS",
+    "eopkg": "hipblas-dbginfo"
   },
   "hipblas-common": {
     "emerge": "sci-libs/hipBLAS-common"
@@ -46546,10 +46887,12 @@
     "zypper": "hping"
   },
   "hplip": {
+    "apk": "sane-backend-hpaio",
     "emerge": "net-print/hplip-plugin",
     "exherbo": "net-print/hplip",
     "freebsd": "hplip-plugin",
     "gobolinux": "Hplip",
+    "openbsd": "hpcups",
     "openindiana": "print/filter/hplip",
     "openwrt": "hplip-common",
     "pisi": "hardware/printer/hplip",
@@ -46596,8 +46939,10 @@
     "sbopkg": "desktop/hsetroot"
   },
   "hspell": {
+    "cygwin": "libhspell-devel",
     "freebsd": "iw-hspell",
     "gobolinux": "HSpell",
+    "pacman": "hunspell-he",
     "pisi": "office/spellcheck/hspell"
   },
   "hsqldb": {
@@ -46840,6 +47185,7 @@
   },
   "hut": {
     "emerge": "dev-util/hut",
+    "eopkg": "hut-dbginfo",
     "exherbo": "dev-util/hut"
   },
   "hvac": {
@@ -47107,7 +47453,8 @@
   },
   "hyprutils": {
     "emerge": "gui-libs/hyprutils",
-    "exherbo": "dev-libs/hyprutils"
+    "exherbo": "dev-libs/hyprutils",
+    "pacman": "hyprutils-git"
   },
   "hyprwayland-scanner": {
     "emerge": "dev-util/hyprwayland-scanner",
@@ -47208,7 +47555,8 @@
     "sbopkg": "games/iagno"
   },
   "iaito": {
-    "haikuports": "dev-util/iaito"
+    "haikuports": "dev-util/iaito",
+    "msys2": "mingw-w64-clang-x86_64-iaito"
   },
   "iat": {
     "emerge": "app-cdr/iat",
@@ -47231,6 +47579,7 @@
     "emerge": "app-laptop/ibam"
   },
   "ibus": {
+    "chimera": "ibus-man",
     "cygwin": "girepository-IBus1.0",
     "emerge": "app-i18n/ibus",
     "exherbo": "inputmethods/ibus",
@@ -47324,7 +47673,8 @@
   },
   "icdiff": {
     "emerge": "app-misc/icdiff",
-    "sbopkg": "development/icdiff"
+    "sbopkg": "development/icdiff",
+    "xbps": "python3-icdiff"
   },
   "icebreaker": {
     "emerge": "games-puzzle/icebreaker",
@@ -47608,6 +47958,7 @@
     "openbsd": "icu4c",
     "openindiana": "library/icu-79",
     "openwrt": "icu-data-tools",
+    "pacman": "lib32-icu",
     "pacstall": "libicu-deb",
     "pisi": "programming/misc/icu4c",
     "pkg": "libicu",
@@ -47615,6 +47966,7 @@
     "slackpkg": "icu4c",
     "spack": "icu4c",
     "t2": "icu4c",
+    "xbps": "libicu77",
     "xrepo": "icu4c",
     "zypper": "icu.691"
   },
@@ -47773,6 +48125,7 @@
     "emerge": "net-analyzer/ifstat"
   },
   "iftop": {
+    "apk": "iftop-doc",
     "emerge": "net-analyzer/iftop",
     "exherbo": "net-utils/iftop",
     "gobolinux": "Iftop",
@@ -47821,6 +48174,7 @@
     "msys2": "mingw-w64-clang-x86_64-igraph"
   },
   "ii": {
+    "apk": "ii-doc",
     "emerge": "net-irc/ii",
     "exherbo": "net-irc/ii",
     "sbopkg": "network/ii"
@@ -47928,6 +48282,7 @@
     "pkgsrc": "ImageMagick",
     "pld": "ImageMagick",
     "ravenports": "ImageMagick",
+    "slitaz": "imagemagick-dev",
     "xbps": "ImageMagick",
     "zypper": "ImageMagick"
   },
@@ -48030,7 +48385,9 @@
     "dnf": "python-img2pdf",
     "emerge": "media-gfx/img2pdf",
     "freebsd": "py312-img2pdf",
+    "macports": "py-img2pdf",
     "msys2": "mingw-w64-clang-x86_64-img2pdf",
+    "pacman": "img2pdf-git",
     "pisi": "office/misc/img2pdf",
     "pkgsrc": "py314-img2pdf",
     "sbopkg": "graphics/img2pdf",
@@ -48041,7 +48398,8 @@
   },
   "imgui": {
     "emerge": "media-libs/imgui",
-    "haikuports": "gui-libs/imgui"
+    "haikuports": "gui-libs/imgui",
+    "pacman": "mingw-w64-imgui"
   },
   "imhangul": {
     "freebsd": "ko-imhangul-gtk2"
@@ -48113,6 +48471,7 @@
     "sbopkg": "misc/IMSProg"
   },
   "imv": {
+    "chimera": "imv-man",
     "emerge": "media-gfx/imv",
     "sbopkg": "graphics/imv"
   },
@@ -48150,6 +48509,7 @@
     "sbopkg": "system/incus"
   },
   "indent": {
+    "apk": "indent-doc",
     "brew": "gnu-indent",
     "emerge": "dev-util/indent",
     "exherbo": "dev-util/indent",
@@ -48178,7 +48538,8 @@
     "pld": "libindi",
     "sbopkg": "libraries/libindi",
     "slackpkg": "libindi",
-    "urpmi": "indilib"
+    "urpmi": "indilib",
+    "zypper": "libindi"
   },
   "indi-maxdomeii": {
     "macports": "indi_maxdomeii"
@@ -48193,7 +48554,8 @@
     "exherbo": "net-apps/hostname",
     "gobolinux": "InetUtils",
     "pisi": "network/connection/inetutils",
-    "scoop": "telnet"
+    "scoop": "telnet",
+    "xbps": "inetutils-rcp"
   },
   "infernal": {
     "emerge": "sci-biology/infernal"
@@ -48654,6 +49016,7 @@
     "emerge": "sys-process/iotop-c",
     "eopkg": "iotop",
     "exherbo": "sys-process/iotop-c",
+    "pacman": "iotop-c-git",
     "sbopkg": "system/iotop-c",
     "t2": "iotop"
   },
@@ -48790,6 +49153,7 @@
     "emerge": "net-firewall/iptables",
     "exherbo": "net-firewall/iptables",
     "gobolinux": "Iptables",
+    "pacman": "iptables-legacy",
     "pisi": "network/filter/iptables"
   },
   "iptraf-ng": {
@@ -48804,6 +49168,7 @@
     "exherbo": "net-misc/iputils",
     "gobolinux": "IPUtils",
     "openwrt": "iputils-arping",
+    "pacman": "iputils-git",
     "pisi": "network/misc/iputils",
     "pkg": "tracepath"
   },
@@ -49472,6 +49837,7 @@
     "emerge": "dev-java/jakarta-el-api"
   },
   "jakarta-mail": {
+    "dnf": "javamail",
     "emerge": "dev-java/javax-mail",
     "freebsd": "javamail",
     "pld": "java-mail"
@@ -49556,6 +49922,8 @@
   },
   "jasper": {
     "alt": "libjasper",
+    "chimera": "jasper-doc",
+    "cygwin": "libjasper-doc",
     "emerge": "media-libs/jasper",
     "exherbo": "media-libs/jasper",
     "gobolinux": "Jasper",
@@ -49708,6 +50076,7 @@
   },
   "jekyll": {
     "alt": "gem-jekyll",
+    "apk": "ruby-jekyll",
     "dnf": "rubygem-jekyll",
     "emerge": "www-apps/jekyll",
     "freebsd": "rubygem-jekyll",
@@ -49976,6 +50345,7 @@
     "emerge": "dev-java/joda-convert"
   },
   "joe": {
+    "chimera": "joe-doc",
     "emerge": "app-editors/joe",
     "gobolinux": "Joe",
     "haikuports": "app-editors/joe",
@@ -49983,6 +50353,7 @@
     "openwrt": "joe-extras"
   },
   "john": {
+    "alt": "john-jumbo",
     "emerge": "app-crypt/johntheripper-jumbo",
     "exherbo": "app-security/john",
     "haikuports": "app-crypt/johntheripper",
@@ -50130,6 +50501,7 @@
     "slitaz": "libjreen"
   },
   "jruby": {
+    "apk": "jruby-libs",
     "openindiana": "runtime/java/jruby"
   },
   "js-of-ocaml": {
@@ -50379,7 +50751,8 @@
     "pld": "java-junit",
     "spack": "junit4",
     "t2": "junit",
-    "urpmi": "junit"
+    "urpmi": "junit",
+    "zypper": "junit"
   },
   "junitparser": {
     "msys2": "mingw-w64-clang-x86_64-junitparser"
@@ -50594,6 +50967,7 @@
     "pld": "kp5-kactivitymanagerd"
   },
   "kaddressbook": {
+    "chimera": "kaddressbook-locale",
     "emerge": "kde-apps/kaddressbook",
     "exherbo": "kde/kaddressbook",
     "pisi": "desktop/kde/applications/kaddressbook",
@@ -50649,6 +51023,7 @@
     "pacstall": "kalendar-git"
   },
   "kalgebra": {
+    "cygwin": "kalgebra-debuginfo",
     "emerge": "kde-apps/kalgebra",
     "exherbo": "kde/kalgebra",
     "gobolinux": "KAlgebra",
@@ -50696,6 +51071,7 @@
     "pld": "ka5-kamera"
   },
   "kamoso": {
+    "chimera": "kamoso-doc",
     "emerge": "kde-apps/kamoso",
     "exherbo": "kde/kamoso",
     "pisi": "desktop/kde/applications/kamoso"
@@ -50737,6 +51113,7 @@
     "pld": "kf5-kapidox"
   },
   "kapman": {
+    "apk": "kapman-doc",
     "cygwin": "kapman-debuginfo",
     "emerge": "kde-apps/kapman",
     "exherbo": "kde/kapman",
@@ -50750,6 +51127,7 @@
     "scoop": "kapow-punch-clock"
   },
   "kapptemplate": {
+    "cygwin": "kapptemplate-debuginfo",
     "emerge": "kde-apps/kapptemplate",
     "exherbo": "kde/kapptemplate",
     "haikuports": "kde-apps/kapptemplate",
@@ -50848,6 +51226,7 @@
     "zypper": "kate"
   },
   "katomic": {
+    "cygwin": "katomic-debuginfo",
     "emerge": "kde-apps/katomic",
     "exherbo": "kde/katomic",
     "haikuports": "kde-apps/katomic",
@@ -50867,7 +51246,8 @@
     "pisi": "desktop/kde5/framework/kauth5",
     "pkg": "kf6-kauth",
     "pld": "kf5-kauth",
-    "ravenports": "kf6-kauth"
+    "ravenports": "kf6-kauth",
+    "slackpkg": "kauth5"
   },
   "kazv": {
     "pacman": "kazv-git"
@@ -50879,6 +51259,7 @@
     "haikuports": "kde-apps/kbackup"
   },
   "kbd": {
+    "apk": "kbd-bkeymaps",
     "emerge": "sys-apps/kbd",
     "exherbo": "sys-apps/kbd",
     "gobolinux": "KBD",
@@ -50900,6 +51281,7 @@
     "emerge": "kde-apps/kblackbox",
     "exherbo": "kde/kblackbox",
     "haikuports": "kde-apps/kblackbox",
+    "pacman": "kblackbox-git",
     "pisi": "desktop/kde/applications/kblackbox",
     "pld": "ka6-kblackbox"
   },
@@ -50927,11 +51309,13 @@
     "haikuports": "kde-frameworks/kbookmarks",
     "msys2": "mingw-w64-clang-x86_64-kbookmarks",
     "openbsd": "kf6-kbookmarks",
+    "pacman": "kbookmarks-git",
     "pisi": "desktop/kde/framework/kbookmarks",
     "pkg": "kf6-kbookmarks",
     "pkgsrc": "kf6-kbookmarks",
     "pld": "kf5-kbookmarks",
-    "ravenports": "kf6-kbookmarks"
+    "ravenports": "kf6-kbookmarks",
+    "slackpkg": "kbookmarks5"
   },
   "kbounce": {
     "emerge": "kde-apps/kbounce",
@@ -51006,6 +51390,7 @@
     "pacman": "kcgroups-git"
   },
   "kcharselect": {
+    "chimera": "kcharselect-doc",
     "emerge": "kde-apps/kcharselect",
     "exherbo": "kde/kcharselect",
     "gobolinux": "KCharSelect",
@@ -51048,6 +51433,7 @@
   "kcodecs": {
     "aerynos": "kf6-kcodecs",
     "alt": "kf6-kcodecs",
+    "apk": "kcodecs-dev",
     "chimera": "kcodecs-devel",
     "cygwin": "kf5-kcodecs-debuginfo",
     "dnf": "kf5-kcodecs",
@@ -51063,6 +51449,7 @@
     "ravenports": "kf6-kcodecs"
   },
   "kcolorchooser": {
+    "chimera": "kcolorchooser-doc",
     "cygwin": "kcolorchooser-debuginfo",
     "emerge": "kde-apps/kcolorchooser",
     "exherbo": "kde/kcolorchooser",
@@ -51102,7 +51489,8 @@
     "pkg": "kf6-kcompletion",
     "pkgsrc": "kf6-kcompletion",
     "pld": "kf6-kcompletion",
-    "ravenports": "kf6-kcompletion"
+    "ravenports": "kf6-kcompletion",
+    "xbps": "kcompletion-devel"
   },
   "kconfig": {
     "adelie": "kconfig-lang",
@@ -51146,6 +51534,7 @@
   "kcontacts": {
     "aerynos": "kf6-kcontacts",
     "alt": "kf6-kcontacts",
+    "apk": "kcontacts5",
     "cygwin": "libKF5Contacts5",
     "dnf": "kf5-kcontacts",
     "emerge": "kde-frameworks/kcontacts",
@@ -51164,6 +51553,7 @@
   "kcoreaddons": {
     "aerynos": "kf6-kcoreaddons",
     "alt": "kf6-kcoreaddons",
+    "apk": "kcoreaddons5-lang",
     "cygwin": "kf5-kcoreaddons-debuginfo",
     "dnf": "kf5-kcoreaddons",
     "emerge": "kde-frameworks/kcoreaddons",
@@ -51185,6 +51575,7 @@
     "openwrt": "kcptun-client"
   },
   "kcrash": {
+    "adelie": "kcrash-doc",
     "aerynos": "kf6-kcrash",
     "alt": "kf6-kcrash",
     "cygwin": "kf5-kcrash-debuginfo",
@@ -51218,6 +51609,7 @@
     "freebsd": "kf5-kdav",
     "haikuports": "kde-frameworks/kdav",
     "openmamba": "kf6-kdav",
+    "pacman": "kdav5",
     "pisi": "desktop/kde/framework/kdav",
     "pkg": "kf6-kdav",
     "pld": "ka5-kdav",
@@ -51243,6 +51635,7 @@
     "haikuports": "kde-frameworks/kdbusaddons",
     "msys2": "mingw-w64-clang-x86_64-kdbusaddons",
     "openbsd": "kf6-kdbusaddons",
+    "pacman": "kdbusaddons5",
     "pisi": "desktop/kde/framework/kdbusaddons",
     "pkg": "kf6-kdbusaddons",
     "pld": "kf5-kdbusaddons",
@@ -51319,7 +51712,8 @@
   "kde-l10n-bg": {
     "cygwin": "kde-l10n-bs",
     "dnf": "kde-i18n",
-    "gobolinux": "KDE-I18N-fr"
+    "gobolinux": "KDE-I18N-fr",
+    "macports": "kde-l10n-ar"
   },
   "kde-l10n-bs": {
     "dnf": "kde-i18n",
@@ -51707,6 +52101,7 @@
     "pld": "ka5-kdebugsettings"
   },
   "kdeclarative": {
+    "adelie": "kdeclarative-lang",
     "aerynos": "kf6-kdeclarative",
     "alt": "kf6-kdeclarative",
     "cygwin": "kf5-kdeclarative-debuginfo",
@@ -51716,9 +52111,12 @@
     "freebsd": "kf5-kdeclarative",
     "haikuports": "kde-frameworks/kdeclarative",
     "msys2": "mingw-w64-clang-x86_64-kdeclarative",
+    "pacman": "kdeclarative5",
     "pisi": "desktop/kde/framework/kdeclarative",
     "pkg": "kf6-kdeclarative",
-    "pld": "kf5-kdeclarative"
+    "pkgsrc": "kf6-kdeclarative",
+    "pld": "kf5-kdeclarative",
+    "xbps": "kf6-kdeclarative-devel"
   },
   "kdeconnect": {
     "brew": "kde-connect",
@@ -51753,6 +52151,7 @@
     "pkg": "kf6-kded",
     "pld": "kf5-kded",
     "ravenports": "kf6-kded",
+    "slackpkg": "kded5",
     "xbps": "kf6-kded"
   },
   "kdeedu-data": {
@@ -51858,6 +52257,7 @@
     "cygwin": "kdepimlibs-debuginfo"
   },
   "kdeplasma-addons": {
+    "chimera": "kdeplasma-addons-locale",
     "emerge": "kde-plasma/kdeplasma-addons",
     "exherbo": "kde/kdeplasma-addons",
     "freebsd": "plasma6-kdeplasma-addons",
@@ -51907,6 +52307,7 @@
   "kdesu": {
     "aerynos": "kf6-kdesu",
     "alt": "kf6-kdesu",
+    "chimera": "kdesu-locale",
     "cygwin": "kf5-kdesu-debuginfo",
     "dnf": "kf5-kdesu",
     "emerge": "kde-frameworks/kdesu",
@@ -51914,7 +52315,9 @@
     "exherbo": "kde-frameworks/kdesu",
     "freebsd": "kf5-kdesu",
     "haikuports": "kde-frameworks/kdesu",
+    "pacman": "kdesu6",
     "pisi": "desktop/kde/framework/kdesu",
+    "pkgsrc": "kf6-kdesu",
     "pld": "kf5-kdesu",
     "xbps": "kf6-kdesu"
   },
@@ -51922,6 +52325,7 @@
     "gobolinux": "KdeSudo"
   },
   "kdesvn": {
+    "cygwin": "kdesvn-debuginfo",
     "emerge": "dev-vcs/kdesvn",
     "gobolinux": "KDESvn"
   },
@@ -51936,6 +52340,7 @@
     "xbps": "kdevelop-python"
   },
   "kdevelop": {
+    "choco": "kdevelop.portable",
     "emerge": "dev-util/kdevelop",
     "exherbo": "kde/kdevelop",
     "gobolinux": "KDevelop",
@@ -51955,6 +52360,7 @@
     "freebsd": "kdev-php",
     "haikuports": "dev-util/kdevelop_php",
     "openmamba": "kdev-php",
+    "pacman": "kdevelop-php-git",
     "slackpkg": "kdev-php",
     "t2": "kdev-php"
   },
@@ -52070,7 +52476,8 @@
     "pisi": "desktop/kde/framework/kdnssd",
     "pkg": "kf6-kdnssd",
     "pld": "kf5-kdnssd",
-    "xbps": "kf6-kdnssd"
+    "xbps": "kf6-kdnssd",
+    "zypper": "kdnssd-framework"
   },
   "kdnssd-kf5": {
     "adelie": "kdnssd-lang",
@@ -52116,6 +52523,7 @@
     "haikuports": "kde-frameworks/kdoctools",
     "msys2": "mingw-w64-clang-x86_64-kdoctools",
     "openbsd": "kf6-kdoctools",
+    "pacman": "kdoctools5",
     "pisi": "desktop/kde/framework/kdoctools",
     "pkg": "kf6-kdoctools",
     "pld": "kf5-kdoctools",
@@ -52146,6 +52554,7 @@
     "exherbo": "net-libs/kdsoap",
     "freebsd": "kdsoap-qt6",
     "haikuports": "net-libs/kdsoap",
+    "pacman": "kdsoap-qt6-git",
     "pisi": "server/web/kdsoap6",
     "xbps": "KDSoap"
   },
@@ -52189,6 +52598,9 @@
     "exherbo": "kde/keditbookmarks",
     "pisi": "desktop/kde/applications/keditbookmarks",
     "pld": "ka6-keditbookmarks"
+  },
+  "keep-sorted": {
+    "pacman": "keep-sorted-bin"
   },
   "keepalived": {
     "emerge": "sys-cluster/keepalived",
@@ -52396,6 +52808,7 @@
     "aosc": "messagelib",
     "apk": "messagelib",
     "chimera": "messagelib",
+    "dnf": "messagelib",
     "emerge": "kde-apps/messagelib",
     "eopkg": "messagelib",
     "exherbo": "kde/messagelib",
@@ -52479,6 +52892,7 @@
     "openbsd": "bluez-qt",
     "pacman": "bluez-qt",
     "pisi": "desktop/kde/framework/bluez-qt",
+    "pld": "kf5-bluez-qt",
     "prt-get": "bluez-qt",
     "ptxdist": "bluez-qt",
     "slackpkg": "bluez-qt",
@@ -52608,6 +53022,7 @@
     "openmamba": "karchive",
     "pacman": "karchive5",
     "pisi": "desktop/kde/framework/karchive",
+    "pkgsrc": "karchive",
     "pld": "kf5-karchive",
     "prt-get": "karchive",
     "slackpkg": "karchive",
@@ -52659,6 +53074,7 @@
     "openmamba": "kbookmarks",
     "pacman": "kbookmarks",
     "pisi": "desktop/kde/framework/kbookmarks",
+    "pkgsrc": "kbookmarks",
     "pld": "kf5-kbookmarks",
     "prt-get": "kbookmarks",
     "slackpkg": "kbookmarks",
@@ -52681,6 +53097,7 @@
     "pacman": "kcalendarcore",
     "pisi": "desktop/kde5/framework/kcalendarcore5",
     "pkgsrc": "kcalendarcore",
+    "pld": "kf5-kcalendarcore",
     "prt-get": "kcalendarcore",
     "slackpkg": "kcalendarcore",
     "t2": "kcalendarcore",
@@ -52711,7 +53128,8 @@
     "t2": "kcmutils",
     "urpmi": "kcmutils",
     "vcpkg": "kf5kcmutils",
-    "xbps": "kcmutils"
+    "xbps": "kcmutils",
+    "zypper": "kcmutils"
   },
   "kf6-kcodecs": {
     "adelie": "kcodecs",
@@ -52772,6 +53190,8 @@
     "openmamba": "kcompletion",
     "pacman": "kcompletion",
     "pisi": "desktop/kde/framework/kcompletion",
+    "pkgsrc": "kcompletion",
+    "pld": "kf5-kcompletion",
     "prt-get": "kcompletion",
     "slackpkg": "kcompletion",
     "t2": "kcompletion",
@@ -52796,6 +53216,7 @@
     "openmamba": "kconfig",
     "pacman": "kconfig5",
     "pisi": "desktop/kde/framework/kconfig",
+    "pkgsrc": "kconfig",
     "pld": "kf5-kconfig",
     "prt-get": "kconfig",
     "slackpkg": "kconfig",
@@ -53015,6 +53436,7 @@
     "emerge": "kde-frameworks/kded",
     "eopkg": "kded",
     "exherbo": "kde-frameworks/kded",
+    "freebsd": "kf5-kded",
     "haikuports": "kde-frameworks/kded",
     "openbsd": "kded",
     "pacman": "kded",
@@ -53146,6 +53568,7 @@
     "t2": "kglobalaccel",
     "urpmi": "kf5-kglobalaccel",
     "vcpkg": "kglobalaccel",
+    "xbps": "kglobalaccel-devel",
     "zypper": "kglobalaccel"
   },
   "kf6-kguiaddons": {
@@ -53163,6 +53586,7 @@
     "openbsd": "kguiaddons",
     "pacman": "kguiaddons-git",
     "pisi": "desktop/kde/framework/kguiaddons",
+    "pkgsrc": "kguiaddons",
     "pld": "kf5-kguiaddons",
     "prt-get": "kguiaddons",
     "slackpkg": "kguiaddons",
@@ -53240,6 +53664,7 @@
     "t2": "kiconthemes",
     "urpmi": "kf5-kiconthemes",
     "vcpkg": "kiconthemes",
+    "xbps": "kiconthemes-devel",
     "zypper": "kiconthemes"
   },
   "kf6-kidletime": {
@@ -53257,6 +53682,7 @@
     "openbsd": "kidletime",
     "pacman": "kidletime5",
     "pisi": "desktop/kde/framework/kidletime",
+    "pld": "kf5-kidletime",
     "prt-get": "kidletime",
     "sbopkg": "libraries/kidletime6",
     "slackpkg": "kidletime",
@@ -53348,6 +53774,7 @@
     "pisi": "desktop/kde/framework/kirigami-addons",
     "pkg": "kirigami-addons",
     "pkgsrc": "kirigami-addons",
+    "pld": "kf5-kirigami-addons",
     "prt-get": "kirigami-addons",
     "sbopkg": "libraries/kirigami-addons",
     "slackpkg": "kirigami-addons",
@@ -53370,6 +53797,7 @@
     "msys2": "mingw-w64-clang-x86_64-kitemmodels",
     "pacman": "kitemmodels",
     "pisi": "desktop/kde/framework/kitemmodels",
+    "pkgsrc": "kitemmodels",
     "pld": "kf5-kitemmodels",
     "prt-get": "kitemmodels",
     "slackpkg": "kitemmodels",
@@ -53393,6 +53821,7 @@
     "openmamba": "kitemviews",
     "pacman": "kitemviews5",
     "pisi": "desktop/kde/framework/kitemviews",
+    "pld": "kf5-kitemviews",
     "prt-get": "kitemviews",
     "slackpkg": "kitemviews5",
     "t2": "kitemviews",
@@ -53549,11 +53978,13 @@
     "msys2": "mingw-w64-clang-x86_64-kparts",
     "pacman": "kparts5",
     "pisi": "desktop/kde/framework/kparts",
+    "pld": "kf5-kparts",
     "prt-get": "kparts",
     "slackpkg": "kparts",
     "t2": "kparts",
     "urpmi": "kf5-kparts",
     "vcpkg": "kparts",
+    "xbps": "kparts",
     "zypper": "kparts"
   },
   "kf6-kpeople": {
@@ -53617,6 +54048,7 @@
     "slackpkg": "kpty",
     "t2": "kpty",
     "urpmi": "kf5-kpty",
+    "vcpkg": "kpty",
     "zypper": "kpty"
   },
   "kf6-kquickcharts": {
@@ -53670,6 +54102,7 @@
     "dnf": "kf5-kservice",
     "emerge": "kde-frameworks/kservice",
     "exherbo": "kde-frameworks/kservice",
+    "freebsd": "kf5-kservice",
     "haikuports": "kde-frameworks/kservice",
     "msys2": "mingw-w64-clang-x86_64-kservice",
     "pacman": "kservice",
@@ -53836,6 +54269,7 @@
     "chimera": "kuserfeedback",
     "dnf": "kuserfeedback",
     "emerge": "kde-frameworks/kuserfeedback",
+    "eopkg": "kuserfeedback-dbginfo",
     "exherbo": "kde/kuserfeedback",
     "haikuports": "kde-frameworks/kuserfeedback",
     "msys2": "mingw-w64-clang-x86_64-kuserfeedback",
@@ -53887,6 +54321,7 @@
     "msys2": "mingw-w64-clang-x86_64-kwidgetsaddons",
     "pacman": "kwidgetsaddons5",
     "pisi": "desktop/kde/framework/kwidgetsaddons",
+    "pkgsrc": "kwidgetsaddons",
     "pld": "kf5-kwidgetsaddons",
     "prt-get": "kwidgetsaddons",
     "slackpkg": "kwidgetsaddons",
@@ -53903,12 +54338,14 @@
     "cygwin": "libKF5WindowSystem-devel",
     "dnf": "kf5-kwindowsystem",
     "emerge": "kde-frameworks/kwindowsystem",
+    "eopkg": "kwindowsystem-devel",
     "exherbo": "kde-frameworks/kwindowsystem",
     "freebsd": "kf5-kwindowsystem",
     "haikuports": "kde-frameworks/kwindowsystem",
     "msys2": "mingw-w64-clang-x86_64-kwindowsystem",
     "pacman": "kwindowsystem",
     "pisi": "desktop/kde/framework/kwindowsystem",
+    "pkgsrc": "kwindowsystem",
     "pld": "kf5-kwindowsystem",
     "prt-get": "kwindowsystem",
     "sbopkg": "libraries/kwindowsystem6",
@@ -54019,6 +54456,7 @@
     "openbsd": "prison-kf5",
     "pacman": "prison",
     "pisi": "desktop/kde/framework/prison",
+    "pkgsrc": "prison",
     "pld": "prison",
     "prt-get": "prison",
     "slackpkg": "prison",
@@ -54040,6 +54478,7 @@
     "msys2": "mingw-w64-clang-x86_64-purpose",
     "pacman": "purpose",
     "pisi": "desktop/kde/framework/purpose",
+    "pkgsrc": "purpose",
     "pld": "kf5-purpose",
     "prt-get": "purpose",
     "slackpkg": "purpose",
@@ -54062,6 +54501,7 @@
     "openbsd": "kf5-qqc2-desktop-style",
     "pacman": "qqc2-desktop-style",
     "pisi": "desktop/kde/framework/qqc2-desktop-style",
+    "pkgsrc": "qqc2-desktop-style",
     "pld": "kf5-qqc2-desktop-style",
     "prt-get": "qqc2-desktop-style",
     "slackpkg": "qqc2-desktop-style",
@@ -54232,11 +54672,13 @@
     "pld": "ka5-kfloppy"
   },
   "kfourinline": {
+    "cygwin": "kfourinline-debuginfo",
     "emerge": "kde-apps/kfourinline",
     "exherbo": "kde/kfourinline",
     "haikuports": "kde-apps/kfourinline",
     "pisi": "desktop/kde/applications/kfourinline",
-    "pld": "ka5-kfourinline"
+    "pld": "ka5-kfourinline",
+    "urpmi": "plasma6-kfourinline"
   },
   "kftpgrabber": {
     "gobolinux": "KFTPGrabber"
@@ -54325,6 +54767,7 @@
     "pld": "ka5-kgoldrunner"
   },
   "kgpg": {
+    "chimera": "kgpg-doc",
     "emerge": "kde-apps/kgpg",
     "exherbo": "kde/kgpg",
     "gobolinux": "KGPG",
@@ -54349,6 +54792,7 @@
     "freebsd": "kf5-kguiaddons",
     "haikuports": "kde-frameworks/kguiaddons",
     "msys2": "mingw-w64-clang-x86_64-kguiaddons",
+    "openbsd": "kf6-kguiaddons",
     "openmamba": "kf6-kguiaddons",
     "pacman": "kguiaddons-git",
     "pisi": "desktop/kde/framework/kguiaddons",
@@ -54402,10 +54846,13 @@
     "haikuports": "kde-apps/khealthcertificate"
   },
   "khelpcenter": {
+    "adelie": "khelpcenter-dbg",
+    "apk": "khelpcenter-lang",
     "emerge": "kde-apps/khelpcenter",
     "exherbo": "kde/khelpcenter",
     "pisi": "desktop/kde/applications/khelpcenter",
-    "pld": "ka5-khelpcenter"
+    "pld": "ka5-khelpcenter",
+    "zypper": "khelpcenter5"
   },
   "kholidays": {
     "aerynos": "kf6-kholidays",
@@ -54513,8 +54960,10 @@
     "pacman": "ki18n5",
     "pisi": "desktop/kde/framework/ki18n",
     "pkg": "kf6-ki18n",
+    "pkgsrc": "kf6-ki18n",
     "pld": "kf5-ki18n",
     "ravenports": "kf6-ki18n",
+    "slackpkg": "ki18n5",
     "urpmi": "kf5-ki18n",
     "xbps": "kf6-ki18n"
   },
@@ -54522,6 +54971,7 @@
     "apk": "kicad-demos",
     "emerge": "sci-electronics/kicad",
     "exherbo": "sci-electronics/kicad",
+    "freebsd": "kicad-devel",
     "msys2": "mingw-w64-clang-x86_64-kicad-meta",
     "pacman": "kicad-demos",
     "pisi": "science/electronics/kicad",
@@ -54572,6 +55022,7 @@
     "cygwin": "kiconedit-debuginfo"
   },
   "kiconthemes": {
+    "adelie": "kiconthemes-lang",
     "aerynos": "kf6-kiconthemes",
     "alt": "kf6-kiconthemes",
     "apk": "kiconthemes5",
@@ -54614,6 +55065,7 @@
   "kidletime": {
     "aerynos": "kf6-kidletime",
     "alt": "kf6-kidletime",
+    "chimera": "kidletime-devel",
     "cygwin": "kf5-kidletime-debuginfo",
     "dnf": "kf5-kidletime",
     "emerge": "kde-frameworks/kidletime",
@@ -54633,6 +55085,7 @@
     "xbps": "kf6-kidletime"
   },
   "kig": {
+    "adelie": "kig-lang",
     "apk": "kig-lang",
     "emerge": "kde-apps/kig",
     "exherbo": "kde/kig",
@@ -54708,6 +55161,7 @@
     "pkgsrc": "kf6-kimageformats",
     "pld": "kf5-kimageformats",
     "ravenports": "kf6-kimageformats",
+    "urpmi": "kf5-kimageformats",
     "xbps": "kf6-kimageformats"
   },
   "kimagemapeditor": {
@@ -54724,6 +55178,7 @@
     "pld": "ka5-kimap"
   },
   "kimchi": {
+    "apk": "kimchi-pyc",
     "pacman": "kimchi-bin"
   },
   "kind": {
@@ -54731,6 +55186,7 @@
     "emerge": "app-containers/kind"
   },
   "kinfocenter": {
+    "adelie": "kinfocenter-doc",
     "emerge": "kde-plasma/kinfocenter",
     "exherbo": "kde/kinfocenter",
     "freebsd": "plasma6-kinfocenter",
@@ -54781,7 +55237,8 @@
     "pld": "kf6-kio",
     "ravenports": "kf6-kio",
     "urpmi": "kf5-kio",
-    "vcpkg": "kf5kio"
+    "vcpkg": "kf5kio",
+    "xbps": "kio-devel"
   },
   "kio-admin": {
     "emerge": "app-admin/kio-admin",
@@ -54962,6 +55419,7 @@
     "pacman": "kirigami",
     "pisi": "desktop/kde/framework/kirigami",
     "pkg": "kf6-kirigami",
+    "pkgsrc": "kf6-kirigami",
     "pld": "kf5-kirigami2",
     "prt-get": "kirigami",
     "ravenports": "kf6-kirigami",
@@ -55006,6 +55464,7 @@
     "slackpkg": "kissfft",
     "urpmi": "kissfft",
     "vcpkg": "kissfft",
+    "xbps": "kissfft",
     "yacp": "kissfft",
     "zypper": "kissfft"
   },
@@ -55030,11 +55489,14 @@
     "pkgsrc": "kf6-kitemmodels",
     "pld": "kf5-kitemmodels",
     "ravenports": "kf6-kitemmodels",
+    "urpmi": "kf5-kitemmodels",
     "xbps": "kf6-kitemmodels"
   },
   "kitemviews": {
+    "adelie": "kitemviews-dev",
     "aerynos": "kf6-kitemviews",
     "alt": "kf6-kitemviews",
+    "apk": "kitemviews-lang",
     "cygwin": "kf5-kitemviews-debuginfo",
     "dnf": "kf5-kitemviews",
     "emerge": "kde-frameworks/kitemviews",
@@ -55044,6 +55506,7 @@
     "haikuports": "kde-frameworks/kitemviews",
     "msys2": "mingw-w64-clang-x86_64-kitemviews",
     "openbsd": "kf6-kitemviews",
+    "openmamba": "kf6-kitemviews",
     "pacman": "kitemviews5",
     "pisi": "desktop/kde/framework/kitemviews",
     "pkg": "kf6-kitemviews",
@@ -55051,6 +55514,7 @@
     "pld": "kf6-kitemviews",
     "ravenports": "kf6-kitemviews",
     "slackpkg": "kitemviews5",
+    "urpmi": "kf5-kitemviews",
     "xbps": "kf6-kitemviews"
   },
   "kiten": {
@@ -55063,6 +55527,8 @@
     "pld": "ka5-kiten"
   },
   "kitinerary": {
+    "apk": "kitinerary-dev",
+    "chimera": "kitinerary-locale",
     "dnf": "kf5-kitinerary",
     "emerge": "kde-apps/kitinerary",
     "exherbo": "kde/kitinerary",
@@ -55071,9 +55537,12 @@
     "pld": "ka5-kitinerary"
   },
   "kitty": {
+    "chimera": "kitty-man",
     "emerge": "x11-terms/kitty",
+    "eopkg": "kitty-dbginfo",
     "exherbo": "x11-terms/kitty",
     "openwrt": "kitty-terminfo",
+    "pacman": "kitty-terminfo",
     "sbopkg": "system/kitty"
   },
   "kivy": {
@@ -55121,6 +55590,7 @@
     "pkgsrc": "kf6-kjobwidgets",
     "pld": "kf5-kjobwidgets",
     "ravenports": "kf6-kjobwidgets",
+    "urpmi": "kf5-kjobwidgets",
     "xbps": "kf6-kjobwidgets"
   },
   "kjots": {
@@ -55139,7 +55609,8 @@
     "freebsd": "kf5-kjs",
     "haikuports": "kde-frameworks/kjs",
     "pisi": "desktop/kde5/framework/kjs5",
-    "pld": "kf5-kjs"
+    "pld": "kf5-kjs",
+    "urpmi": "kf5-kjs"
   },
   "kjsembed": {
     "alt": "kf5-kjsembed",
@@ -55172,6 +55643,7 @@
     "sbopkg": "graphics/klayout"
   },
   "kldap": {
+    "chimera": "kldap-locale",
     "cygwin": "kf5-kldap-debuginfo",
     "dnf": "kf5-kldap",
     "emerge": "kde-apps/kldap",
@@ -55338,6 +55810,8 @@
     "pld": "ka5-kmines"
   },
   "kmix": {
+    "adelie": "kmix-lang",
+    "cygwin": "kmix-debuginfo",
     "emerge": "kde-apps/kmix",
     "exherbo": "kde/kmix",
     "gobolinux": "KMix",
@@ -55351,7 +55825,8 @@
     "emerge": "sys-apps/kmod",
     "exherbo": "sys-apps/kmod",
     "gobolinux": "Kmod",
-    "pisi": "system/base/kmod"
+    "pisi": "system/base/kmod",
+    "slitaz": "kmod-dev"
   },
   "kmousetool": {
     "cygwin": "kmousetool-debuginfo",
@@ -55381,6 +55856,7 @@
   },
   "kmscon": {
     "emerge": "sys-apps/kmscon",
+    "pacman": "kmscon-terminfo",
     "pisi": "programming/library/kmscon",
     "sbopkg": "system/kmscon"
   },
@@ -55388,6 +55864,7 @@
     "pacman": "kmscube-git"
   },
   "kmymoney": {
+    "apk": "kmymoney-lang",
     "emerge": "app-office/kmymoney",
     "exherbo": "finance/kmymoney",
     "gobolinux": "KMyMoney",
@@ -55466,7 +55943,8 @@
     "chimera": "knot-dinit",
     "emerge": "net-dns/knot",
     "freebsd": "knot3",
-    "openwrt": "knot-dig"
+    "openwrt": "knot-dig",
+    "xbps": "libknot-devel"
   },
   "knot-resolver": {
     "emerge": "net-dns/knot-resolver"
@@ -55489,6 +55967,7 @@
     "msys2": "mingw-w64-clang-x86_64-knotifications",
     "openbsd": "kf6-knotifications",
     "openmamba": "kf6-knotifications",
+    "pacman": "knotifications5",
     "pisi": "desktop/kde/framework/knotifications",
     "pkg": "kf6-knotifications",
     "pkgsrc": "kf6-knotifications",
@@ -55516,6 +55995,7 @@
     "pkg": "kf6-knotifyconfig",
     "pkgsrc": "kf6-knotifyconfig",
     "pld": "kf5-knotifyconfig",
+    "urpmi": "kf5-knotifyconfig",
     "xbps": "kf6-knotifyconfig"
   },
   "knowthelist": {
@@ -55537,6 +56017,7 @@
     "pkgsrc": "KoboDeluxe",
     "sbopkg": "games/KoboDeluxe",
     "t2": "kobo_deluxe",
+    "urpmi": "skobo",
     "zypper": "kobo-deluxe"
   },
   "kodaskanna": {
@@ -55548,8 +56029,11 @@
     "emerge": "media-tv/kodi",
     "exherbo": "media/kodi",
     "gobolinux": "XBMC",
+    "pacman": "kodi-gles",
     "prt-get": "kodi-gbm",
-    "sbopkg": "multimedia/kodi"
+    "sbopkg": "multimedia/kodi",
+    "scoop": "kodi-dev",
+    "winget": "kodi64"
   },
   "kodi-audiodecoder-modplug-dmo": {
     "emerge": "media-plugins/kodi-audiodecoder-modplug"
@@ -56054,6 +56538,7 @@
     "exherbo": "kde/kongress"
   },
   "konqueror": {
+    "cygwin": "libKF5Konq-devel",
     "emerge": "kde-apps/konqueror",
     "exherbo": "kde/konqueror",
     "pisi": "desktop/kde/applications/konqueror",
@@ -56123,11 +56608,13 @@
     "pld": "ka5-kontactinterface"
   },
   "kontrast": {
+    "apk": "kontrast-lang",
     "emerge": "app-accessibility/kontrast",
     "exherbo": "kde/kontrast"
   },
   "konversation": {
     "apk": "konversation-lang",
+    "cygwin": "konversation-debuginfo",
     "emerge": "net-irc/konversation",
     "exherbo": "net-irc/konversation",
     "gobolinux": "Konversation",
@@ -56149,6 +56636,7 @@
     "exherbo": "food/kookbook"
   },
   "kopeninghours": {
+    "chimera": "kopeninghours-python",
     "emerge": "dev-libs/kopeninghours",
     "exherbo": "dev-libs/kopeninghours",
     "haikuports": "dev-libs/kopeninghours"
@@ -56200,10 +56688,13 @@
     "freebsd": "kf5-kpackage",
     "haikuports": "kde-frameworks/kpackage",
     "msys2": "mingw-w64-clang-x86_64-kpackage",
+    "openmamba": "kf6-kpackage",
     "pacman": "kpackage5",
     "pisi": "desktop/kde/framework/kpackage",
     "pkg": "kf6-kpackage",
     "pld": "kf5-kpackage",
+    "slackpkg": "kpackage5",
+    "urpmi": "kf5-kpackage",
     "xbps": "kf6-kpackage"
   },
   "kparts": {
@@ -56258,6 +56749,7 @@
     "pkg": "kf6-kpeople",
     "pkgsrc": "kf6-kpeople",
     "pld": "kf5-kpeople",
+    "slackpkg": "kpeople5",
     "urpmi": "kf5-kpeople",
     "xbps": "kf6-kpeople",
     "zypper": "kpeople5"
@@ -56303,8 +56795,10 @@
     "gobolinux": "KPlayer"
   },
   "kplotting": {
+    "adelie": "kplotting-doc",
     "aerynos": "kf6-kplotting",
     "alt": "kf6-kplotting",
+    "apk": "kplotting5-dev",
     "cygwin": "kf5-kplotting-debuginfo",
     "dnf": "kf5-kplotting",
     "emerge": "kde-frameworks/kplotting",
@@ -56415,6 +56909,7 @@
     "emerge": "app-crypt/mit-krb5",
     "eopkg": "kerberos",
     "exherbo": "app-crypt/krb5",
+    "freebsd": "krb5-122",
     "gobolinux": "Kerberos",
     "haikuports": "net-misc/krb5",
     "macports": "kerberos5",
@@ -56528,7 +57023,8 @@
     "exherbo": "kde/kronometer"
   },
   "kronosnet": {
-    "emerge": "sys-cluster/kronosnet"
+    "emerge": "sys-cluster/kronosnet",
+    "pacman": "kronosnet-git"
   },
   "krop": {
     "exherbo": "app-text/krop",
@@ -56571,6 +57067,7 @@
     "pkg": "kf6-krunner",
     "pkgsrc": "kf6-krunner",
     "pld": "kf5-krunner",
+    "slackpkg": "krunner5",
     "urpmi": "kf5-krunner",
     "xbps": "kf6-krunner"
   },
@@ -56658,11 +57155,13 @@
     "msys2": "mingw-w64-clang-x86_64-kservice",
     "openbsd": "kf6-kservice",
     "openmamba": "kf6-kservice",
+    "pacman": "kservice5",
     "pisi": "desktop/kde/framework/kservice",
     "pkg": "kf6-kservice",
     "pkgsrc": "kf6-kservice",
     "pld": "kf5-kservice",
     "ravenports": "kf6-kservice",
+    "urpmi": "kf5-kservice",
     "xbps": "kf6-kservice"
   },
   "ksh": {
@@ -56685,6 +57184,7 @@
     "macports": "ksh",
     "openmamba": "ksh",
     "pacman": "ksh",
+    "pkgsrc": "static-ast-ksh",
     "t2": "ksh",
     "urpmi": "ksh",
     "xbps": "ksh",
@@ -56947,6 +57447,7 @@
     "pld": "ka5-ktnef"
   },
   "ktorrent": {
+    "adelie": "ktorrent-lang",
     "emerge": "net-p2p/ktorrent",
     "exherbo": "kde/ktorrent",
     "gobolinux": "KTorrent",
@@ -57038,6 +57539,7 @@
     "prt-get": "kubectl",
     "sbopkg": "network/kubectl",
     "scoop": "kubectl",
+    "spack": "kubectl",
     "t2": "kubectl",
     "wakemeops": "kubectl",
     "xbps": "kubectl",
@@ -57378,6 +57880,7 @@
     "emerge": "kde-plasma/kwin",
     "exherbo": "kde/kwin",
     "freebsd": "plasma6-kwin",
+    "pacman": "kwin-git",
     "pisi": "desktop/kde/plasma/kwin",
     "pld": "kp5-kwin",
     "zypper": "kwin5"
@@ -57478,6 +57981,9 @@
   },
   "kylin-video": {
     "pacman": "kylin-video-bin"
+  },
+  "kylin-wayland-compositor": {
+    "pacman": "xdg-desktop-portal-wlcom"
   },
   "kyotocabinet": {
     "brew": "kyoto-cabinet",
@@ -57630,6 +58136,7 @@
     "pacman": "lamboot-tools-bin"
   },
   "lame": {
+    "aosc": "lame+32",
     "chromebrew": "libmp3lame",
     "conancenter": "libmp3lame",
     "emerge": "media-sound/lame",
@@ -57872,6 +58379,7 @@
     "sbopkg": "games/lbreakout2"
   },
   "lbreakouthd": {
+    "emerge": "games-arcade/lbreakouthd",
     "exherbo": "games-arcade/lbreakouthd",
     "haikuports": "games-arcade/lbreakouthd",
     "sbopkg": "games/lbreakouthd"
@@ -60711,8 +61219,10 @@
     "exherbo": "media-libs/libavif",
     "haikuports": "media-libs/libavif",
     "msys2": "mingw-w64-clang-x86_64-libavif",
+    "pacman": "libavif-git",
     "pisi": "multimedia/misc/libavif",
-    "sbopkg": "libraries/libavif"
+    "sbopkg": "libraries/libavif",
+    "slitaz": "libavif-dev"
   },
   "libavio-dmo": {
     "pacman": "python-avio"
@@ -61500,6 +62010,7 @@
     "exherbo": "dev-libs/libbsd",
     "gobolinux": "LibBSD",
     "openwrt": "libbsd0",
+    "pacman": "libbsd-git",
     "pisi": "system/base/libbsd",
     "sbopkg": "libraries/libbsd"
   },
@@ -61771,6 +62282,7 @@
     "urpmi": "perl-Bytes-Random-Secure"
   },
   "libbytesize": {
+    "adelie": "libbytesize-lang",
     "emerge": "dev-libs/libbytesize",
     "exherbo": "dev-libs/libbytesize",
     "pisi": "hardware/disk/libbytesize"
@@ -61824,6 +62336,7 @@
     "zypper": "llvm15"
   },
   "libcaca": {
+    "apk": "libcaca-static",
     "chimera": "libcaca-devel-static",
     "cygwin": "python312-caca",
     "emerge": "media-libs/libcaca",
@@ -62114,6 +62627,7 @@
     "exherbo": "sys-libs/libcap-ng",
     "gobolinux": "LibCap-NG",
     "openwrt": "libcap-ng-bin",
+    "pacman": "android-riscv64-libcap-ng",
     "pisi": "system/base/libcap-ng"
   },
   "libcap2": {
@@ -63079,6 +63593,7 @@
     "urpmi": "perl-CDB_File"
   },
   "libcddb": {
+    "chimera": "libcddb-progs",
     "emerge": "media-libs/libcddb",
     "exherbo": "media-libs/libcddb",
     "gobolinux": "LibCDDB",
@@ -63123,6 +63638,7 @@
     "zypper": "perl-CDDB"
   },
   "libcdio": {
+    "cygwin": "libiso9660++0",
     "emerge": "dev-libs/libcdio",
     "exherbo": "dev-libs/libcdio",
     "gobolinux": "LibCdio",
@@ -64967,6 +65483,7 @@
     "carbs": "llvm",
     "chimera": "llvm-clang-tools-extra",
     "choco": "llvm.portable",
+    "chromebrew": "llvm16_lib",
     "cygwin": "clang",
     "dnf": "libomp",
     "emerge": "llvm-core/clang-common",
@@ -65147,6 +65664,7 @@
   },
   "libcmis": {
     "adelie": "cmis-client",
+    "apk": "cmis-client",
     "emerge": "dev-cpp/libcmis",
     "exherbo": "net-libs/libcmis",
     "haikuports": "dev-cpp/libcmis",
@@ -71756,6 +72274,7 @@
     "xbps": "libdri2-devel-git"
   },
   "libdrm": {
+    "aosc": "libdrm+32",
     "emerge": "x11-libs/libdrm",
     "exherbo": "x11-dri/libdrm",
     "gobolinux": "LibDRM",
@@ -71871,6 +72390,7 @@
   },
   "libdvbpsi": {
     "emerge": "media-libs/libdvbpsi",
+    "eopkg": "libdvbpsi-devel",
     "exherbo": "media-libs/libdvbpsi",
     "gobolinux": "LibDVBPSI",
     "haikuports": "media-libs/libdvbpsi",
@@ -72788,6 +73308,7 @@
     "pacman": "lib32-libepc"
   },
   "libepoxy": {
+    "chimera": "libepoxy-doc",
     "cygwin": "libepoxy0",
     "emerge": "media-libs/libepoxy",
     "exherbo": "dev-libs/libepoxy",
@@ -73942,6 +74463,7 @@
     "dnf": "perl-Feature-Compat-Class",
     "emerge": "dev-perl/Feature-Compat-Class",
     "macports": "p5.30-feature-compat-class",
+    "openmamba": "perl-Feature-Compat-Class",
     "pacman": "perl-feature-compat-class",
     "urpmi": "perl-Feature-Compat-Class",
     "zypper": "perl-Feature-Compat-Class"
@@ -74178,6 +74700,7 @@
     "gobolinux": "LibFIDO2",
     "msys2": "mingw-w64-clang-x86_64-libfido2",
     "openwrt": "libfido2-1",
+    "pacman": "libfido2-git",
     "sbopkg": "libraries/libfido2"
   },
   "libfile-basedir-perl": {
@@ -75652,6 +76175,7 @@
     "pacman": "libfm-gtk3",
     "pisi": "desktop/lxde/libfm",
     "sbopkg": "libraries/libfm-extra",
+    "slitaz": "libfm-dev",
     "t2": "libfm-extra"
   },
   "libfm-qt": {
@@ -75956,11 +76480,13 @@
   "libftdi1": {
     "aosc": "libftdi",
     "brew": "libftdi",
+    "chimera": "libftdi1-doc",
     "conancenter": "libftdi",
     "dnf": "libftdi",
     "emerge": "dev-embedded/libftdi",
     "exherbo": "dev-libs/libftdi",
     "haikuports": "dev-embedded/libftdi",
+    "macports": "libftdi0",
     "msys2": "mingw-w64-clang-x86_64-libftdi",
     "openmamba": "libftdi",
     "openwrt": "ftdi_eeprom",
@@ -76496,6 +77022,7 @@
   "libgee": {
     "alt": "libgee0.8",
     "cygwin": "vala-gee1.0",
+    "dnf": "libgee06",
     "emerge": "dev-libs/libgee",
     "exherbo": "base/libgee",
     "gobolinux": "LibGee",
@@ -77508,7 +78035,8 @@
     "haikuports": "dev-libs/libgpg_error",
     "msys2": "mingw-w64-clang-x86_64-libgpg-error",
     "openindiana": "library/security/libgpg-error",
-    "pisi": "system/base/libgpg-error"
+    "pisi": "system/base/libgpg-error",
+    "prt-get": "libgpg-error-32"
   },
   "libgphoto2": {
     "chromebrew": "libgphoto",
@@ -77738,6 +78266,7 @@
     "emerge": "kde-apps/libgravatar",
     "exherbo": "kde/libgravatar",
     "haikuports": "kde-apps/libgravatar",
+    "pacman": "libgravatar-git",
     "pisi": "desktop/kde/applications/libgravatar",
     "pld": "ka5-libgravatar"
   },
@@ -77764,6 +78293,7 @@
     "sbopkg": "libraries/libgrss"
   },
   "libgsf": {
+    "apk": "libgsf-lang",
     "cygwin": "libgsf1-devel",
     "emerge": "gnome-extra/libgsf",
     "exherbo": "office-libs/libgsf",
@@ -78157,6 +78687,7 @@
     "exherbo": "dev-libs/libgusb",
     "haikuports": "dev-libs/libgusb",
     "msys2": "mingw-w64-clang-x86_64-libgusb",
+    "pacman": "libgusb-docs",
     "pisi": "hardware/misc/libgusb",
     "sbopkg": "libraries/libgusb"
   },
@@ -78311,6 +78842,7 @@
     "gobolinux": "LibHaru",
     "haikuports": "media-libs/libharu",
     "msys2": "mingw-w64-clang-x86_64-libharu",
+    "pacman": "haru",
     "sbopkg": "libraries/libharu",
     "xbps": "Haru"
   },
@@ -80263,6 +80795,7 @@
     "haikuports": "dev-libs/libical",
     "msys2": "mingw-w64-clang-x86_64-libical",
     "openindiana": "library/libical",
+    "pacman": "libical-docs",
     "pisi": "programming/misc/libical"
   },
   "libical-parser-html-perl": {
@@ -80434,6 +80967,7 @@
     "xbps": "libIDL-devel"
   },
   "libidn": {
+    "adelie": "libidn-doc",
     "emerge": "net-dns/libidn",
     "exherbo": "net-dns/libidn",
     "gobolinux": "LibIDN",
@@ -80855,6 +81389,7 @@
     "macports": "indi",
     "openbsd": "indi",
     "openmamba": "indi",
+    "pacman": "libindi-git",
     "pisi": "science/misc/libindi",
     "pkg": "indi",
     "pkgsrc": "indi",
@@ -81011,6 +81546,7 @@
     "rubygems": "innate"
   },
   "libinput": {
+    "apk": "libinput-zsh-completion",
     "emerge": "dev-libs/libinput",
     "exherbo": "sys-libs/libinput",
     "gobolinux": "LibInput",
@@ -82299,6 +82835,7 @@
     "zypper": "libjpeg-turbo"
   },
   "libjpeg-turbo": {
+    "adelie": "libjpeg-turbo-dbg",
     "alt": "libjpeg8",
     "brew": "jpeg-turbo",
     "chromebrew": "libjpeg_turbo",
@@ -82417,6 +82954,7 @@
     "haikuports": "media-libs/jpeg",
     "kiss": "libjpeg",
     "macports": "jpeg",
+    "pacman": "mingw-w64-libjpeg",
     "pkgsrc": "jpeg",
     "pld": "crossmingw32-libjpeg",
     "serenityos": "libjpeg",
@@ -82760,6 +83298,7 @@
     "exherbo": "kde/libkcddb",
     "haikuports": "kde-apps/libkcddb",
     "openbsd": "kf6-libkcddb",
+    "pacman": "libkcddb-git",
     "pisi": "desktop/kde/applications/libkcddb",
     "pld": "ka5-libkcddb",
     "xbps": "libkcddb6"
@@ -82920,6 +83459,7 @@
   },
   "libkdepim": {
     "alt": "kde6-libkdepim",
+    "apk": "libkdepim-dev",
     "cygwin": "kf5-libkdepim-debuginfo",
     "dnf": "kf5-libkdepim",
     "emerge": "kde-apps/libkdepim",
@@ -83484,6 +84024,7 @@
   },
   "libksieve": {
     "alt": "kde6-libksieve",
+    "dnf": "kf5-libksieve",
     "emerge": "kde-apps/libksieve",
     "exherbo": "kde/libksieve",
     "haikuports": "kde-apps/libksieve",
@@ -83497,6 +84038,7 @@
     "exherbo": "kde/libksysguard",
     "freebsd": "plasma6-libksysguard",
     "pisi": "desktop/kde/plasma/libksysguard",
+    "pkgsrc": "plasma6-libksysguard",
     "pld": "kp5-libksysguard",
     "zypper": "libksysguard5"
   },
@@ -85070,6 +85612,7 @@
     "pkgsrc": "p5-Long-Jump"
   },
   "liblouis": {
+    "apk": "py3-liblouis",
     "emerge": "dev-libs/liblouis",
     "openindiana": "library/liblouis",
     "pisi": "accessibility/liblouis"
@@ -85301,6 +85844,7 @@
     "haikuports": "sci-electronics/liblxi"
   },
   "liblxqt": {
+    "apk": "liblxqt-lang",
     "cygwin": "liblxqt-debuginfo",
     "emerge": "lxqt-base/liblxqt",
     "exherbo": "lxqt/liblxqt",
@@ -85362,6 +85906,7 @@
     "msys2": "mingw-w64-clang-x86_64-libmad",
     "openindiana": "library/audio/libmad",
     "pisi": "multimedia/sound/libmad",
+    "pkgsrc": "mad",
     "urpmi": "mad"
   },
   "libmad-dmo": {
@@ -86658,6 +87203,8 @@
   },
   "libmbim": {
     "alt": "libmbim-glib",
+    "apk": "libmbim-tools",
+    "chimera": "libmbim-bashcomp",
     "emerge": "net-libs/libmbim",
     "exherbo": "net-libs/libmbim",
     "gobolinux": "LibMbim",
@@ -86726,6 +87273,7 @@
     "sbopkg": "libraries/libmediaart"
   },
   "libmediainfo": {
+    "chimera": "libmediainfo-devel",
     "cygwin": "libmediainfo-debuginfo",
     "emerge": "media-libs/libmediainfo",
     "exherbo": "media-libs/libmediainfo",
@@ -86976,6 +87524,7 @@
     "alt": "perl-MIDI"
   },
   "libmikmod": {
+    "aosc": "libmikmod+32",
     "cygwin": "libmikmod-debuginfo",
     "emerge": "media-libs/libmikmod",
     "exherbo": "media-libs/libmikmod",
@@ -87438,6 +87987,7 @@
     "gobolinux": "LibModPlug",
     "haikuports": "media-libs/libmodplug",
     "msys2": "mingw-w64-clang-x86_64-libmodplug",
+    "pacman": "android-aarch64-libmodplug",
     "pisi": "multimedia/sound/libmodplug",
     "sbopkg": "libraries/libmodplug"
   },
@@ -89813,7 +90363,8 @@
     "gobolinux": "LibMPDClient",
     "haikuports": "media-libs/libmpdclient",
     "pisi": "multimedia/plugin/libmpdclient",
-    "sbopkg": "libraries/libmpdclient"
+    "sbopkg": "libraries/libmpdclient",
+    "slitaz": "libmpdclient-dev"
   },
   "libmpeg3": {
     "gobolinux": "LibMpeg3"
@@ -89906,6 +90457,7 @@
     "sbopkg": "libraries/libmspub"
   },
   "libmtp": {
+    "apk": "libmtp-examples",
     "emerge": "media-libs/libmtp",
     "exherbo": "media-libs/libmtp",
     "gobolinux": "LibMtp",
@@ -90208,7 +90760,8 @@
     "openwrt": "libnet-1.2.x",
     "pisi": "network/misc/libnet",
     "pld": "libnet1",
-    "sbopkg": "libraries/libnet"
+    "sbopkg": "libraries/libnet",
+    "urpmi": "libnet1.0.2"
   },
   "libnet-abuse-utils-perl": {
     "cpan": "Net-Abuse-Utils",
@@ -92238,6 +92791,7 @@
     "emerge": "app-crypt/libnitrokey"
   },
   "libnjb": {
+    "apk": "libnjb-examples",
     "emerge": "media-libs/libnjb",
     "gobolinux": "LibNJB"
   },
@@ -92246,12 +92800,14 @@
     "alt": "libnl3",
     "apk": "libnl3",
     "chromebrew": "libnl3",
+    "dnf": "libnl3",
     "emerge": "dev-libs/libnl",
     "exherbo": "net-libs/libnl",
     "gobolinux": "LibNL",
     "openwrt": "libnl-cli200",
     "pisi": "network/misc/libnl",
     "pld": "libnl1",
+    "prt-get": "libnl-32",
     "ptxdist": "libnl3",
     "xbps": "libnl3",
     "zypper": "libnl-doc"
@@ -92996,6 +93552,7 @@
     "emerge": "media-libs/libopenmpt",
     "haikuports": "media-libs/libopenmpt",
     "msys2": "mingw-w64-clang-x86_64-libopenmpt",
+    "pacman": "libopenmpt-svn",
     "pisi": "multimedia/sound/libopenmpt",
     "sbopkg": "libraries/libopenmpt"
   },
@@ -94268,6 +94825,7 @@
     "urpmi": "perl-PBKDF2-Tiny"
   },
   "libpcap": {
+    "adelie": "libpcap-doc",
     "emerge": "net-libs/libpcap",
     "exherbo": "dev-libs/libpcap",
     "gobolinux": "LibPcap",
@@ -94286,6 +94844,7 @@
     "gobolinux": "LibPCIAccess",
     "haikuports": "x11-libs/libpciaccess",
     "openindiana": "diagnostic/scanpci",
+    "pacman": "lib32-libpciaccess",
     "pisi": "x11/library/libpciaccess",
     "pld": "xorg-lib-libpciaccess",
     "prt-get": "xorg-libpciaccess-32",
@@ -94546,7 +95105,8 @@
     "openindiana": "library/desktop/libpeas",
     "pacman": "libpeas-2",
     "pisi": "desktop/gnome/base/libpeas",
-    "sbopkg": "libraries/libpeas"
+    "sbopkg": "libraries/libpeas",
+    "xbps": "libpeas2"
   },
   "libpeas2": {
     "adelie": "libpeas",
@@ -95534,6 +96094,7 @@
     "msys2": "mingw-w64-clang-x86_64-libpng",
     "openbsd": "png",
     "openindiana": "image/library/libpng16",
+    "pacman": "lib32-libpng",
     "pisi": "multimedia/graphics/libpng",
     "pkgsrc": "png",
     "pld": "crossmingw32-libpng",
@@ -96915,6 +97476,7 @@
     "pisi": "programming/library/libptytty"
   },
   "libpwquality": {
+    "adelie": "libpwquality-dev",
     "apk": "py3-libpwquality",
     "emerge": "dev-libs/libpwquality",
     "exherbo": "dev-libs/libpwquality",
@@ -96930,6 +97492,7 @@
     "pisi": "programming/library/libqaccessibilityclient"
   },
   "libqalculate": {
+    "apk": "qalc",
     "chimera": "libqalculate-locale",
     "emerge": "sci-libs/libqalculate",
     "exherbo": "sci-libs/libqalculate",
@@ -97212,6 +97775,7 @@
     "apk": "ratbag",
     "emerge": "dev-libs/libratbag",
     "exherbo": "dev-libs/libratbag",
+    "pacman": "libratbag-git",
     "sbopkg": "system/libratbag",
     "urpmi": "ratbagd"
   },
@@ -97869,6 +98433,7 @@
     "msys2": "mingw-w64-clang-x86_64-librest",
     "openbsd": "librest1",
     "openindiana": "library/desktop/librest",
+    "pacman": "librest-demos",
     "pisi": "desktop/gnome/base/librest-0.7",
     "pld": "rest",
     "ravenports": "rest",
@@ -97989,6 +98554,7 @@
     "sbopkg": "libraries/librevisa"
   },
   "librime": {
+    "apk": "librime-dev",
     "emerge": "app-i18n/librime",
     "freebsd": "zh-librime",
     "msys2": "mingw-w64-clang-x86_64-librime",
@@ -98256,6 +98822,7 @@
     "haikuports": "sci-libs/librsb"
   },
   "librsvg": {
+    "adelie": "librsvg-doc",
     "aix": "librsvg2",
     "apk": "rsvg-convert",
     "choco": "rsvg-convert",
@@ -98372,7 +98939,8 @@
     "haikuports": "media-libs/libsamplerate",
     "msys2": "mingw-w64-clang-x86_64-libsamplerate",
     "openindiana": "library/libsamplerate",
-    "pisi": "multimedia/sound/libsamplerate"
+    "pisi": "multimedia/sound/libsamplerate",
+    "prt-get": "libsamplerate-32"
   },
   "libsane-perl": {
     "alt": "perl-Sane",
@@ -99084,6 +99652,7 @@
     "exherbo": "sys-libs/libseccomp",
     "freebsd": "linux-rl9-libseccomp",
     "gobolinux": "LibSeccomp",
+    "pacman": "python-libseccomp",
     "pisi": "system/devel/libseccomp"
   },
   "libsecp256k1": {
@@ -100186,6 +100755,7 @@
   },
   "libsoup": {
     "alt": "libsoup3.0",
+    "aosc": "libsoup-3",
     "cygwin": "girepository-SoupGNOME2.4",
     "dnf": "libsoup3",
     "emerge": "net-libs/libsoup",
@@ -100272,6 +100842,7 @@
     "msys2": "mingw-w64-clang-x86_64-libsoup3",
     "openindiana": "library/libsoup",
     "openmamba": "libsoup",
+    "pacman": "libsoup3-docs",
     "pisi": "programming/misc/libsoup",
     "pkgsrc": "libsoup",
     "ptxdist": "libsoup",
@@ -106636,6 +107207,7 @@
     "openindiana": "codec/libtheora",
     "pacman": "android-riscv64-libtheora",
     "pisi": "multimedia/video/libtheora",
+    "prt-get": "libtheora-32",
     "xrepo": "theora"
   },
   "libtheschwartz-perl": {
@@ -107461,10 +108033,12 @@
   "libtool": {
     "adelie": "libltdl",
     "alt": "libtool_2.4",
+    "aosc": "libtool+32",
     "apk": "libltdl",
     "cygwin": "libltdl7",
     "emerge": "dev-build/libtool",
     "exherbo": "sys-devel/libtool",
+    "freebsd": "linux-rl9-libtool-ltdl",
     "gobolinux": "LibTool",
     "haikuports": "dev-build/libtool",
     "msys2": "mingw-w64-clang-x86_64-libtool",
@@ -107481,6 +108055,7 @@
   },
   "libtorrent": {
     "brew": "libtorrent-rakshasa",
+    "cygwin": "libtorrent-devel",
     "emerge": "net-libs/libtorrent",
     "exherbo": "net-p2p/libtorrent",
     "gobolinux": "LibTorrent",
@@ -107490,6 +108065,8 @@
   },
   "libtorrent-rasterbar": {
     "alt": "libtorrent-rasterbar10",
+    "apk": "py3-libtorrent-rasterbar",
+    "chimera": "libtorrent-rasterbar-devel",
     "chromebrew": "libtorrent",
     "conancenter": "libtorrent",
     "dnf": "rb_libtorrent",
@@ -107544,6 +108121,7 @@
     "emerge": "dev-libs/libtraceevent",
     "exherbo": "dev-libs/libtraceevent",
     "openwrt": "libtraceevent-extra",
+    "pacman": "libtraceevent-docs",
     "pisi": "programming/library/libtraceevent",
     "sbopkg": "libraries/libtraceevent",
     "xbps": "libtraceevent-devel"
@@ -108853,6 +109431,7 @@
   "libuv": {
     "cygwin": "libuv-debuginfo",
     "emerge": "dev-libs/libuv",
+    "eopkg": "libuv-devel",
     "exherbo": "dev-libs/libuv",
     "gobolinux": "LibUV",
     "haikuports": "dev-libs/libuv",
@@ -109062,7 +109641,8 @@
   "libverto": {
     "cygwin": "libverto-debuginfo",
     "emerge": "dev-libs/libverto",
-    "exherbo": "dev-libs/libverto"
+    "exherbo": "dev-libs/libverto",
+    "zypper": "libverto-glib"
   },
   "libvformat": {
     "emerge": "dev-libs/libvformat"
@@ -109229,7 +109809,8 @@
     "freebsd": "libvisual04",
     "gobolinux": "LibVisual",
     "openindiana": "library/desktop/libvisual",
-    "pisi": "multimedia/sound/libvisual"
+    "pisi": "multimedia/sound/libvisual",
+    "pkgsrc": "libvisual0.2"
   },
   "libvisual-plugins": {
     "chromebrew": "libvisual_plugins",
@@ -109303,7 +109884,8 @@
     "openindiana": "library/libvorbis",
     "pacman": "lib32-libvorbis",
     "pisi": "multimedia/sound/libvorbis",
-    "pld": "crossmingw32-libvorbis"
+    "pld": "crossmingw32-libvorbis",
+    "prt-get": "libvorbis-32"
   },
   "libvorbisidec": {
     "apk": "tremor",
@@ -109359,6 +109941,7 @@
     "emerge": "media-libs/libvpl-tools"
   },
   "libvpx": {
+    "apk": "libvpx-dev",
     "cygwin": "libvpx-debuginfo",
     "emerge": "media-libs/libvpx",
     "exherbo": "media-libs/libvpx",
@@ -109367,6 +109950,7 @@
     "msys2": "mingw-w64-clang-x86_64-libvpx",
     "openindiana": "library/video/libvpx",
     "openwrt": "libvpx1.14",
+    "pacman": "android-aarch64-libvpx",
     "pisi": "multimedia/video/libvpx"
   },
   "libvsapm": {
@@ -109539,6 +110123,7 @@
     "openindiana": "library/libwebp",
     "pisi": "multimedia/graphics/webp",
     "pld": "crossmingw32-libwebp",
+    "prt-get": "libwebp-32",
     "ravenports": "WebP",
     "xbps": "libsharpyuv"
   },
@@ -110434,7 +111019,8 @@
     "emerge": "xfce-base/libxfce4ui",
     "exherbo": "xfce-base/libxfce4ui",
     "gobolinux": "LibXFCE4UI",
-    "pisi": "desktop/xfce/base/libxfce4ui"
+    "pisi": "desktop/xfce/base/libxfce4ui",
+    "slitaz": "libxfce4ui-dev"
   },
   "libxfce4util": {
     "cygwin": "libxfce4util-common",
@@ -110445,6 +111031,7 @@
     "pisi": "desktop/xfce/base/libxfce4util"
   },
   "libxfce4windowing": {
+    "chimera": "libxfce4windowing-locale",
     "emerge": "xfce-base/libxfce4windowing",
     "pisi": "desktop/xfce/base/libxfce4windowing"
   },
@@ -110576,6 +111163,7 @@
     "macports": "xorg-libXi",
     "openindiana": "x11/library/libxi",
     "openmamba": "libXi",
+    "pacman": "android-riscv64-libxi",
     "pisi": "x11/library/libXi",
     "pkgsrc": "libXi",
     "pld": "xorg-lib-libXi",
@@ -110614,6 +111202,7 @@
   "libxisf": {
     "dnf": "libXISF",
     "msys2": "mingw-w64-clang-x86_64-libxisf",
+    "yacp": "libXISF",
     "zypper": "libXISF"
   },
   "libxkbcommon": {
@@ -112008,9 +112597,11 @@
     "openwrt": "libxml2-dev",
     "pacman": "lib32-libxml2",
     "pisi": "system/base/libxml2",
+    "pkgsrc": "py313-libxml2",
     "pypi": "libxml2-python",
     "t2": "libxml",
-    "winget": "org.xmlsoft.LibXML"
+    "winget": "org.xmlsoft.LibXML",
+    "xbps": "libxml2-python3"
   },
   "libxml2.9": {
     "adelie": "libxml2",
@@ -112104,10 +112695,12 @@
     "zypper": "perl-XMLRPC-Lite"
   },
   "libxmp": {
+    "brew": "libxmp-lite",
     "cygwin": "libxmp-debuginfo",
     "emerge": "media-libs/libxmp",
     "haikuports": "media-libs/libxmp",
     "msys2": "mingw-w64-clang-x86_64-libxmp",
+    "pld": "libxmp-lite",
     "sbopkg": "libraries/libxmp"
   },
   "libxmu": {
@@ -112156,6 +112749,7 @@
     "zypper": "libXp"
   },
   "libxpm": {
+    "adelie": "libxpm-doc",
     "aix": "libXpm",
     "alt": "libXpm",
     "cygwin": "libXpm-debuginfo",
@@ -112350,7 +112944,9 @@
     "msys2": "mingw-w64-clang-x86_64-libxslt",
     "openindiana": "library/libxslt",
     "openwrt": "libexslt",
-    "pisi": "system/devel/libxslt"
+    "pacman": "libxslt-docs",
+    "pisi": "system/devel/libxslt",
+    "pkgsrc": "py313-libxslt"
   },
   "libxsmm": {
     "msys2": "mingw-w64-clang-x86_64-libxsmm",
@@ -112562,6 +113158,7 @@
     "haikuports": "dev-libs/libyaml",
     "msys2": "mingw-w64-clang-x86_64-libyaml",
     "openindiana": "library/libyaml",
+    "pacman": "mingw-w64-libyaml",
     "pisi": "programming/misc/libyaml",
     "pld": "yaml",
     "slitaz": "yaml",
@@ -112891,6 +113488,9 @@
     "xrepo": "zstd",
     "zypper": "zstd"
   },
+  "libzypp": {
+    "pacman": "libzypp-docs"
+  },
   "lice": {
     "pacman": "lice-git"
   },
@@ -112998,6 +113598,7 @@
     "gobolinux": "LILO"
   },
   "lilv": {
+    "chimera": "lilv-progs-bashcomp",
     "emerge": "media-libs/lilv",
     "exherbo": "media-libs/lilv",
     "haikuports": "media-libs/lilv",
@@ -113008,6 +113609,7 @@
     "xbps": "liblilv"
   },
   "lilypond": {
+    "dnf": "lilypond-doc",
     "emerge": "media-sound/lilypond",
     "exherbo": "media-sound/lilypond",
     "freebsd": "lilypond-devel",
@@ -113106,7 +113708,8 @@
   },
   "linphone": {
     "choco": "LinPhone",
-    "gobolinux": "Linphone"
+    "gobolinux": "Linphone",
+    "xbps": "linphone-tools"
   },
   "linphone-desktop": {
     "sbopkg": "network/linphone-desktop"
@@ -114950,6 +115553,7 @@
     "adelie": "lm_sensors",
     "aerynos": "lm_sensors",
     "alt": "lm_sensors3",
+    "aosc": "lm-sensors+32",
     "chromebrew": "lm_sensors",
     "dnf": "lm_sensors",
     "emerge": "sys-apps/lm-sensors",
@@ -115025,6 +115629,8 @@
     "dnf": "tracker-miners",
     "emerge": "app-misc/localsearch",
     "exherbo": "app-pim/localsearch",
+    "openindiana": "library/desktop/search/localsearch",
+    "pacman": "localsearch-testutils",
     "pisi": "programming/library/localsearch",
     "sbopkg": "system/tracker-miners",
     "xbps": "tracker-miners",
@@ -115153,6 +115759,7 @@
     "dnf": "lomiri-download-manager-debugsource"
   },
   "lomiri-url-dispatcher": {
+    "apk": "lomiri-url-dispatcher-dev",
     "dnf": "lomiri-url-dispatcher-debuginfo"
   },
   "lomoco": {
@@ -115183,6 +115790,7 @@
     "emerge": "media-sound/loudgain"
   },
   "loudmouth": {
+    "apk": "loudmouth-dev",
     "cygwin": "libloudmouth1-devel",
     "emerge": "net-libs/loudmouth",
     "exherbo": "net-im/loudmouth",
@@ -115208,6 +115816,7 @@
     "gobolinux": "Love",
     "haikuports": "games-engines/love",
     "macports": "love-0.10",
+    "pacman": "love10",
     "pkgsrc": "love010",
     "sbopkg": "development/love-legacy072",
     "zypper": "love-0_7_2"
@@ -115457,6 +116066,7 @@
   "lua-cjson": {
     "freebsd": "lua51-cjson",
     "msys2": "mingw-w64-clang-x86_64-lua53-cjson",
+    "openbsd": "lua53-cjson",
     "openwrt": "lua-cjson-lua5.3",
     "pkgsrc": "lua54-cjson",
     "sbopkg": "libraries/lua-cjson",
@@ -115491,11 +116101,13 @@
   },
   "lua-cosmo": {
     "luarocks": "cosmo",
+    "pacman": "lua54-cosmo",
     "pkgsrc": "lua54-cosmo",
     "zypper": "lua53-cosmo"
   },
   "lua-coxpcall": {
     "luarocks": "coxpcall",
+    "pacman": "lua51-coxpcall",
     "pkgsrc": "lua54-coxpcall",
     "zypper": "lua53-coxpcall"
   },
@@ -116018,6 +116630,7 @@
     "zypper": "lua54"
   },
   "lua5.3": {
+    "adelie": "lua5.3-libs",
     "aerynos": "lua",
     "aix": "lua",
     "alt": "lua5.4",
@@ -116185,6 +116798,7 @@
     "gobolinux": "Lua",
     "haikuports": "dev-lang/lua",
     "kiss": "lua",
+    "macports": "lua55",
     "msys2": "mingw-w64-clang-x86_64-lua",
     "openbsd": "lua",
     "openindiana": "runtime/lua-54",
@@ -116217,6 +116831,7 @@
     "haikuports": "dev-cpp/luabind"
   },
   "luajit": {
+    "cygwin": "luajit-debuginfo",
     "emerge": "dev-lang/luajit",
     "exherbo": "dev-lang/LuaJIT",
     "gobolinux": "LuaJIT",
@@ -116255,6 +116870,7 @@
     "haikuports": "games-action/luanti",
     "msys2": "mingw-w64-clang-x86_64-luanti",
     "openindiana": "games/luanti",
+    "pacman": "luanti-common",
     "sbopkg": "games/luanti",
     "urpmi": "minetest",
     "zypper": "minetest"
@@ -116422,11 +117038,13 @@
     "sbopkg": "system/lv"
   },
   "lv2": {
+    "chimera": "lv2-doc",
     "cygwin": "lv2-debuginfo",
     "emerge": "media-libs/lv2",
     "exherbo": "media-libs/lv2",
     "haikuports": "media-libs/lv2",
     "msys2": "mingw-w64-clang-x86_64-lv2",
+    "pacman": "lv2-docs",
     "pisi": "multimedia/misc/lv2",
     "sbopkg": "audio/lv2"
   },
@@ -116636,6 +117254,7 @@
     "sbopkg": "desktop/lxpanel"
   },
   "lxqt-about": {
+    "cygwin": "lxqt-about-debuginfo",
     "emerge": "lxqt-base/lxqt-about",
     "exherbo": "lxqt/lxqt-about",
     "pisi": "desktop/lxqt/lxqt-about",
@@ -116681,6 +117300,7 @@
     "sbopkg": "desktop/lxqt-menu-data"
   },
   "lxqt-notificationd": {
+    "apk": "lxqt-notificationd-lang",
     "cygwin": "lxqt-notificationd-debuginfo",
     "emerge": "lxqt-base/lxqt-notificationd",
     "exherbo": "lxqt/lxqt-notificationd",
@@ -116691,6 +117311,7 @@
     "cygwin": "lxqt-openssh-askpass-debuginfo",
     "emerge": "lxqt-base/lxqt-openssh-askpass",
     "exherbo": "lxqt/lxqt-openssh-askpass",
+    "pacman": "lxqt-openssh-askpass-git",
     "pisi": "desktop/lxqt/lxqt-openssh-askpass",
     "sbopkg": "system/lxqt-openssh-askpass"
   },
@@ -117128,6 +117749,9 @@
   "magnus": {
     "sbopkg": "accessibility/magnus"
   },
+  "mago": {
+    "pacman": "mago-bin"
+  },
   "magpie": {
     "pacman": "magpie-wm",
     "pisi": "x11/wm/magpie-wm",
@@ -117171,6 +117795,7 @@
     "emerge": "net-mail/mailgraph"
   },
   "mailimporter": {
+    "chimera": "mailimporter-locale",
     "cygwin": "libKF5MailImporter-devel",
     "dnf": "kf5-mailimporter",
     "emerge": "kde-apps/mailimporter",
@@ -117646,6 +118271,7 @@
   },
   "marco": {
     "adelie": "marco-dbg",
+    "apk": "marco-dev",
     "emerge": "x11-wm/marco",
     "openindiana": "desktop/mate/marco",
     "pisi": "desktop/mate/marco",
@@ -117654,6 +118280,7 @@
   },
   "mariadb": {
     "adelie": "mariadb-common",
+    "brew": "mariadb@10.6",
     "emerge": "dev-db/mariadb",
     "eopkg": "mariadb-server",
     "exherbo": "dev-db/mariadb",
@@ -117664,6 +118291,7 @@
     "openbsd": "mariadb-client",
     "openindiana": "database/mariadb-123/library",
     "openwrt": "mariadb-server-base",
+    "pacman": "mariadb-pam",
     "pisi": "server/database/mariadb",
     "pkgsrc": "mariadb-client",
     "slitaz": "mariadb-test",
@@ -117938,6 +118566,7 @@
     "haikuports": "kde-misc/markdownpart"
   },
   "marknote": {
+    "apk": "marknote-lang",
     "emerge": "app-text/marknote",
     "exherbo": "app-text/marknote",
     "haikuports": "kde-apps/marknote"
@@ -117999,6 +118628,7 @@
     "pisi": "desktop/mate/mate-common"
   },
   "mate-control-center": {
+    "adelie": "mate-control-center-dbg",
     "emerge": "mate-base/mate-control-center",
     "openindiana": "desktop/mate/control-center",
     "pisi": "desktop/mate/mate-control-center",
@@ -118064,6 +118694,7 @@
     "pisi": "desktop/mate/mate-polkit"
   },
   "mate-power-manager": {
+    "adelie": "mate-power-manager-doc",
     "emerge": "mate-extra/mate-power-manager",
     "openindiana": "desktop/mate/mate-power-manager",
     "pisi": "desktop/mate/mate-power-manager",
@@ -118307,7 +118938,8 @@
     "haikuports": "sci-mathematics/maxima",
     "openindiana": "library/math/maxima",
     "pacman": "maxima-ecl",
-    "sbopkg": "academic/maxima"
+    "sbopkg": "academic/maxima",
+    "xbps": "xmaxima"
   },
   "maxima-sage": {
     "alt": "maxima",
@@ -118468,6 +119100,7 @@
   },
   "md4c": {
     "alt": "libmd4c",
+    "apk": "md4c-dev",
     "emerge": "dev-libs/md4c",
     "exherbo": "app-text/md4c",
     "haikuports": "dev-util/md4c",
@@ -118711,6 +119344,7 @@
     "gobolinux": "MediaInfoGUI",
     "haikuports": "media-video/mediainfo",
     "msys2": "mingw-w64-clang-x86_64-mediainfo-gui",
+    "pacman": "mediainfo-gui",
     "pisi": "multimedia/misc/mediainfo",
     "sbopkg": "multimedia/mediainfo"
   },
@@ -118899,6 +119533,7 @@
   "mesa": {
     "alt": "Mesa",
     "chimera": "mesa-doc",
+    "cygwin": "dri-drivers",
     "emerge": "dev-util/mesa_clc",
     "eopkg": "mesalib",
     "exherbo": "x11-dri/mesa",
@@ -118907,6 +119542,7 @@
     "haikuports": "sys-libs/mesa",
     "msys2": "mingw-w64-clang-x86_64-mesa",
     "openindiana": "x11/library/mesa",
+    "pacman": "lib32-vulkan-nouveau",
     "pisi": "x11/library/mesa",
     "pld": "Mesa",
     "ptxdist": "mesalib",
@@ -119384,6 +120020,7 @@
     "emerge": "dev-lang/micropython",
     "freebsd": "py312-mpremote",
     "openwrt": "micropython-lib-src",
+    "pacman": "mpremote",
     "pypi": "mpremote"
   },
   "micropython-mpremote": {
@@ -119419,6 +120056,7 @@
   },
   "midori": {
     "choco": "midori-browser",
+    "cygwin": "midori-debuginfo",
     "gobolinux": "Midori",
     "pacman": "midori-bin"
   },
@@ -119463,6 +120101,7 @@
     "sbopkg": "audio/milkytracker"
   },
   "miller": {
+    "apk": "miller-doc",
     "emerge": "sys-apps/miller"
   },
   "millipixels": {
@@ -119953,6 +120592,7 @@
   },
   "mldonkey": {
     "emerge": "net-p2p/mldonkey",
+    "freebsd": "mldonkey-core",
     "gobolinux": "MLDonkey"
   },
   "mle": {
@@ -119974,6 +120614,7 @@
     "pacman": "mingw-w64-mlpack"
   },
   "mlt": {
+    "adelie": "mlt-dev",
     "alt": "mlt7",
     "apk": "py3-mlt",
     "emerge": "media-libs/mlt",
@@ -120078,6 +120719,9 @@
     "exherbo": "app-misc/mmv",
     "haikuports": "app-misc/mmv",
     "sbopkg": "system/mmv"
+  },
+  "mnemosyne": {
+    "apk": "mnemosyne-pyc"
   },
   "moarvm": {
     "emerge": "dev-lang/moarvm",
@@ -120452,7 +121096,8 @@
   },
   "moodle": {
     "emerge": "www-apps/moodle",
-    "freebsd": "moodle45-php82"
+    "freebsd": "moodle45-php82",
+    "zypper": "moodle3_6"
   },
   "moon-buggy": {
     "chromebrew": "moon_buggy",
@@ -120499,6 +121144,7 @@
     "sbopkg": "python/more-itertools"
   },
   "moreutils": {
+    "brew": "sponge",
     "emerge": "sys-apps/moreutils",
     "exherbo": "sys-apps/moreutils",
     "haikuports": "sys-apps/moreutils",
@@ -120538,6 +121184,7 @@
     "msys2": "mingw-w64-clang-x86_64-mosquitto",
     "openindiana": "network/mosquitto",
     "openwrt": "libmosquitto-nossl",
+    "pacman": "mosquitto-git",
     "pkg": "libmosquitto",
     "sbopkg": "misc/mosquitto",
     "xbps": "libmosquitto"
@@ -120546,7 +121193,8 @@
     "emerge": "sys-apps/most",
     "exherbo": "sys-apps/most",
     "gobolinux": "Most",
-    "haikuports": "sys-apps/most"
+    "haikuports": "sys-apps/most",
+    "pacman": "most-git"
   },
   "mothur": {
     "emerge": "sci-biology/mothur"
@@ -120554,6 +121202,7 @@
   "motif": {
     "alt": "openmotif",
     "brew": "openmotif",
+    "cygwin": "libXm-devel",
     "emerge": "x11-libs/motif",
     "freebsd": "linux-c7-motif",
     "gobolinux": "OpenMotif",
@@ -121130,6 +121779,7 @@
   "mp4v2": {
     "aix": "libmp4v2",
     "alt": "libmp4v2-3",
+    "cygwin": "libmp4v2-devel",
     "dnf": "libmp4v2",
     "emerge": "media-libs/libmp4v2",
     "exherbo": "media-libs/libmp4v2",
@@ -121187,6 +121837,7 @@
     "freebsd": "musicpc",
     "gobolinux": "MPC",
     "haikuports": "media-sound/mpc",
+    "pacman": "mpc-git",
     "sbopkg": "audio/mpc",
     "t2": "mpcli",
     "zypper": "mpclient"
@@ -121277,6 +121928,7 @@
     "zypper": "mingw64-mpc"
   },
   "mpd": {
+    "apk": "mpd-openrc",
     "emerge": "media-sound/mpd",
     "exherbo": "media-sound/mpd",
     "freebsd": "musicpd",
@@ -121346,6 +121998,7 @@
     "zypper": "mpDris2"
   },
   "mpdscribble": {
+    "chimera": "mpdscribble-doc",
     "emerge": "media-sound/mpdscribble",
     "exherbo": "media-sound/mpdscribble",
     "gobolinux": "MPDScribble",
@@ -121767,6 +122420,7 @@
     "gobolinux": "MSMTP",
     "msys2": "mingw-w64-clang-x86_64-msmtp",
     "openwrt": "msmtp-mta",
+    "pacman": "msmtp-mta",
     "sbopkg": "network/msmtp"
   },
   "msn-pecan": {
@@ -121880,6 +122534,7 @@
     "gobolinux": "MTools",
     "haikuports": "sys-fs/mtools",
     "msys2": "mingw-w64-clang-x86_64-mtools",
+    "pacman": "mtools-svn",
     "pisi": "hardware/disk/mtools"
   },
   "mtpaint": {
@@ -122109,6 +122764,7 @@
     "emerge": "media-sound/musescore",
     "haikuports": "media-sound/musescore",
     "sbopkg": "multimedia/MuseScore-Legacy",
+    "scoop": "musescore3-nightly",
     "slitaz": "mscore",
     "urpmi": "mscore",
     "winget": "musescore64"
@@ -122642,6 +123298,9 @@
   "mytop": {
     "emerge": "dev-db/mytop"
   },
+  "n2n": {
+    "apk": "n2n-openrc"
+  },
   "naabu": {
     "emerge": "net-analyzer/naabu"
   },
@@ -122782,7 +123441,8 @@
     "emerge": "www-apps/nanoc"
   },
   "nanoflann": {
-    "emerge": "sci-libs/nanoflann"
+    "emerge": "sci-libs/nanoflann",
+    "pacman": "mingw-w64-nanoflann"
   },
   "nanomsg": {
     "emerge": "dev-libs/nanomsg"
@@ -122815,6 +123475,7 @@
     "exherbo": "dev-util/nant"
   },
   "nas": {
+    "cygwin": "libaudio-devel",
     "emerge": "media-libs/nas",
     "gobolinux": "NAS",
     "sbopkg": "audio/nas"
@@ -122940,6 +123601,7 @@
     "scoop": "ncftpclient"
   },
   "ncmpc": {
+    "apk": "ncmpc-dbg",
     "emerge": "media-sound/ncmpc",
     "exherbo": "media-sound/ncmpc",
     "gobolinux": "NCMPC",
@@ -122994,6 +123656,7 @@
     "sbopkg": "network/ncrack"
   },
   "ncurses": {
+    "apk": "libformw",
     "chromebrew": "musl_ncurses",
     "cygwin": "ncurses-demo",
     "emerge": "sys-libs/ncurses-compat",
@@ -123004,6 +123667,7 @@
     "msys2": "mingw-w64-clang-aarch64-ncurses",
     "openindiana": "library/ncurses",
     "openwrt": "libncurses-dev",
+    "pacman": "lib32-ncurses",
     "pisi": "system/base/ncurses",
     "slitaz": "libtic"
   },
@@ -123099,6 +123763,7 @@
     "sbopkg": "audio/nekobee"
   },
   "nemo": {
+    "apk": "nemo-dev",
     "emerge": "gnome-extra/nemo",
     "exherbo": "cinnamon-desktop/nemo",
     "pisi": "desktop/cinnamon/nemo",
@@ -123240,6 +123905,7 @@
     "openindiana": "system/management/snmp/net-snmp",
     "openwrt": "libnetsnmp",
     "pisi": "network/monitor/net-snmp",
+    "slitaz": "net-snmp-dev",
     "xbps": "libnet-snmp"
   },
   "net-tools": {
@@ -123548,6 +124214,7 @@
     "openindiana": "library/nettle",
     "openmamba": "libnettle",
     "openwrt": "libnettle8",
+    "pacman": "nettle3",
     "pisi": "system/base/nettle",
     "pkg": "libnettle",
     "urpmi": "mingw-nettle",
@@ -123844,6 +124511,7 @@
   },
   "nghttp2": {
     "alt": "libnghttp2",
+    "apk": "nghttp2-libs",
     "brew": "libnghttp2",
     "carbs": "libnghttp2",
     "chromebrew": "libnghttp2",
@@ -123883,7 +124551,9 @@
   },
   "nginx": {
     "apk": "nginx-mod-dev",
+    "chimera": "nginx-module-http_perl",
     "emerge": "www-servers/nginx",
+    "eopkg": "nginx-dbginfo",
     "exherbo": "www-servers/nginx",
     "freebsd": "nginx-devel",
     "haikuports": "www-servers/nginx",
@@ -124216,6 +124886,7 @@
     "haikuports": "net-analyzer/nmap",
     "openindiana": "diagnostic/nmap",
     "openwrt": "ncat-full",
+    "pacman": "zenmap",
     "pisi": "network/analyzer/nmap",
     "pkgsrc": "ndiff",
     "winget": "org.nmap.nmap"
@@ -126266,6 +126937,7 @@
     "emerge": "net-libs/nodejs",
     "eopkg": "nodejs-22",
     "exherbo": "dev-lang/node",
+    "freebsd": "node22",
     "gobolinux": "Node",
     "haikuports": "net-libs/nodejs",
     "kiss": "nodejs",
@@ -126344,6 +127016,7 @@
     "emerge": "games-action/noiz2sa"
   },
   "nomacs": {
+    "choco": "nomacs.portable",
     "emerge": "media-gfx/nomacs",
     "gobolinux": "Nomacs",
     "haikuports": "media-gfx/nomacs",
@@ -126373,7 +127046,8 @@
     "apk": "ncls",
     "emerge": "dev-cpp/notcurses",
     "msys2": "mingw-w64-clang-x86_64-notcurses",
-    "sbopkg": "libraries/notcurses"
+    "sbopkg": "libraries/notcurses",
+    "xbps": "notcurses-devel"
   },
   "note": {
     "emerge": "app-misc/note",
@@ -126520,6 +127194,7 @@
     "sbopkg": "system/nsca-ng"
   },
   "nsd": {
+    "chimera": "nsd-doc",
     "emerge": "net-dns/nsd",
     "openwrt": "nsd-control-setup"
   },
@@ -126541,6 +127216,7 @@
     "sbopkg": "libraries/nspluginwrapper"
   },
   "nspr": {
+    "apk": "nspr-dev",
     "cygwin": "mingw64-i686-nspr",
     "emerge": "dev-libs/nspr",
     "eopkg": "libnspr-32bit",
@@ -126563,6 +127239,7 @@
     "emerge": "dev-libs/nss",
     "eopkg": "ca-certificates-mozilla",
     "exherbo": "dev-libs/nss",
+    "freebsd": "linux-c7-nss",
     "gobolinux": "NSS",
     "haikuports": "dev-libs/nss",
     "msys2": "mingw-w64-ucrt-x86_64-nss",
@@ -128356,6 +129033,7 @@
     "pacstall": "nvm-git"
   },
   "nvme-cli": {
+    "apk": "nvme-cli-bash-completion",
     "emerge": "sys-apps/nvme-cli",
     "eopkg": "libnvme3",
     "exherbo": "sys-apps/nvme-cli",
@@ -128432,6 +129110,7 @@
   },
   "nyx": {
     "openwrt": "nyx-src",
+    "pkgsrc": "py313-nyx",
     "sbopkg": "python/nyx"
   },
   "nzb": {
@@ -128454,6 +129133,7 @@
     "pacman": "oaknut-git"
   },
   "oath-toolkit": {
+    "apk": "oath-toolkit-dev",
     "emerge": "sys-auth/oath-toolkit",
     "exherbo": "app-misc/oath-toolkit",
     "haikuports": "sys-auth/oath_toolkit",
@@ -128472,6 +129152,7 @@
     "gobolinux": "OBBY"
   },
   "obconf": {
+    "cygwin": "obconf-debuginfo",
     "emerge": "x11-misc/obconf",
     "exherbo": "x11-misc/obconf",
     "gobolinux": "ObConf",
@@ -128503,6 +129184,7 @@
   "obfs4proxy": {
     "alt": "obfs4",
     "dnf": "obfs4",
+    "pacman": "obfs4-git",
     "sbopkg": "network/obfs4proxy",
     "zypper": "obfs4"
   },
@@ -128628,6 +129310,7 @@
     "apk": "ocaml5",
     "brew": "ocaml@4",
     "chimera": "ocaml-doc",
+    "cygwin": "ocaml-ocamldoc",
     "emerge": "dev-lang/ocaml",
     "exherbo": "dev-lang/ocaml",
     "gobolinux": "OCaml",
@@ -129823,6 +130506,7 @@
     "xbps": "offlineimap"
   },
   "offpunk": {
+    "apk": "offpunk-pyc",
     "emerge": "net-client/offpunk"
   },
   "ofono": {
@@ -129976,6 +130660,7 @@
     "sbopkg": "libraries/ois"
   },
   "okteta": {
+    "adelie": "okteta-lang",
     "cygwin": "libokteta1-devel",
     "emerge": "app-editors/okteta",
     "exherbo": "kde/okteta",
@@ -130053,6 +130738,7 @@
     "pkgsrc": "omega"
   },
   "omegat": {
+    "brew": "omegat@latest",
     "exherbo": "app-text/omegat",
     "freebsd": "omegaT",
     "macports": "OmegaT",
@@ -130296,6 +130982,7 @@
     "openwrt": "open-plc-utils-amprule"
   },
   "open-vm-tools": {
+    "apk": "open-vm-tools-gtk",
     "emerge": "app-emulation/open-vm-tools",
     "openindiana": "system/virtualization/open-vm-tools",
     "openwrt": "open-vm-tools-fuse",
@@ -130325,6 +131012,7 @@
     "cygwin": "libopenal-devel",
     "emerge": "media-libs/openal",
     "exherbo": "media-libs/openal",
+    "freebsd": "linux-c7-openal-soft",
     "gobolinux": "OpenAL",
     "haikuports": "media-libs/openal",
     "msys2": "mingw-w64-clang-x86_64-openal",
@@ -130499,6 +131187,7 @@
     "openindiana": "library/math/openblas",
     "pacman": "blas-openblas",
     "sbopkg": "libraries/OpenBLAS",
+    "xbps": "openblas-devel",
     "zypper": "openblas_0_3_21-gnu-hpc"
   },
   "openboard": {
@@ -130702,6 +131391,7 @@
   },
   "opencode": {
     "emerge": "dev-util/opencode-bin",
+    "pacman": "opencode-v2-git",
     "pacstall": "opencode-bin",
     "pisi": "programming/tool/opencode"
   },
@@ -130717,9 +131407,11 @@
     "zypper": "openCOLLADA"
   },
   "opencolorio": {
+    "apk": "py3-opencolorio",
     "cygwin": "libOpenColorIO1",
     "dnf": "OpenColorIO",
     "emerge": "media-libs/opencolorio",
+    "eopkg": "opencolorio-dbginfo",
     "exherbo": "media-libs/OpenColorIO",
     "freebsd": "opencolorio-tools",
     "haikuports": "media-libs/opencolorio",
@@ -130782,6 +131474,7 @@
     "apk": "py3-opencv",
     "choco": "OpenCV",
     "cygwin": "opencv-debuginfo",
+    "dnf": "mingw-opencv",
     "emerge": "media-libs/opencv",
     "eopkg": "opencv-videoio",
     "exherbo": "media-libs/opencv",
@@ -130794,6 +131487,7 @@
     "xbps": "libopencv4"
   },
   "opendht": {
+    "freebsd": "py312-opendht",
     "sbopkg": "libraries/opendht"
   },
   "opendkim": {
@@ -130844,6 +131538,7 @@
     "pisi": "science/misc/ilmbase",
     "pld": "OpenEXR",
     "slitaz": "ilmbase",
+    "spack": "ilmbase",
     "xbps": "libopenexr"
   },
   "openexr-viewers": {
@@ -130881,6 +131576,7 @@
   },
   "openh264": {
     "alt": "libopenh264",
+    "chimera": "openh264-firefox-plugin",
     "cygwin": "libopenh264",
     "emerge": "media-libs/openh264",
     "eopkg": "openh264-dbginfo",
@@ -130933,6 +131629,7 @@
   "openimageio": {
     "dnf": "OpenImageIO",
     "emerge": "media-libs/openimageio",
+    "eopkg": "openimageio-devel",
     "exherbo": "media-libs/OpenImageIO",
     "haikuports": "media-libs/openimageio",
     "msys2": "mingw-w64-clang-x86_64-openimageio",
@@ -131179,6 +131876,7 @@
   },
   "openjdk-17": {
     "adelie": "openjdk8",
+    "aerynos": "openjdk-21",
     "alt": "java-11-openjdk",
     "aosc": "openjdk-11",
     "apk": "openjdk10-jmods",
@@ -131822,6 +132520,7 @@
     "zypper": "java-10-openjdk"
   },
   "openjfx": {
+    "aosc": "openjfx-25",
     "emerge": "dev-java/openjfx-bin",
     "eopkg": "openjfx-21",
     "freebsd": "openjfx14",
@@ -131886,6 +132585,7 @@
     "ravenports": "openjpeg",
     "serenityos": "openjpeg",
     "slackpkg": "openjpeg",
+    "slitaz": "openjpeg",
     "spack": "openjpeg",
     "t2": "openjpeg",
     "urpmi": "mingw-openjpeg2",
@@ -131903,6 +132603,7 @@
   },
   "openldap": {
     "adelie": "libldap",
+    "apk": "libldap",
     "cygwin": "libopenldap2",
     "emerge": "net-nds/openldap",
     "exherbo": "net-directory/openldap",
@@ -131916,10 +132617,14 @@
     "pacman": "lib32-libldap",
     "pisi": "server/openldap",
     "pkgsrc": "openldap-doc",
+    "prt-get": "openldap-32",
+    "slitaz": "libldap",
+    "xbps": "libldap",
     "zypper": "openldap2_5"
   },
   "openlibm": {
     "emerge": "sci-libs/openlibm",
+    "eopkg": "openlibm-devel",
     "haikuports": "sci-libs/openlibm",
     "msys2": "mingw-w64-clang-x86_64-openlibm"
   },
@@ -132018,6 +132723,9 @@
   "openmx": {
     "emerge": "sci-physics/openmx"
   },
+  "opennebula": {
+    "apk": "ruby-opennebula"
+  },
   "openni": {
     "emerge": "dev-libs/OpenNI",
     "pld": "OpenNI"
@@ -132030,6 +132738,7 @@
     "pld": "OpenNI2"
   },
   "openntpd": {
+    "apk": "openntpd-doc",
     "emerge": "net-misc/openntpd",
     "gobolinux": "OpenNTPD",
     "sbopkg": "network/openntpd"
@@ -132285,10 +132994,12 @@
     "emerge": "dev-libs/openspecfun"
   },
   "openssh": {
+    "adelie": "openssh-keygen",
     "apk": "openssh-dbg",
     "brew": "ssh-copy-id",
     "choco": "ssh-copy-id",
     "emerge": "net-misc/openssh",
+    "eopkg": "openssh-dbginfo",
     "exherbo": "net-misc/openssh",
     "freebsd": "openssh-portable",
     "gobolinux": "OpenSSH",
@@ -132418,10 +133129,12 @@
     "msys2": "mingw-w64-clang-x86_64-openssl",
     "openindiana": "library/security/openssl-3",
     "openwrt": "libopenssl-afalg",
+    "pacman": "lib32-openssl",
     "pacstall": "libssl1.1-deb",
     "pisi": "system/base/openssl",
     "ravenports": "openssl30",
     "scoop": "openssl-light",
+    "slackpkg": "openssl-solibs",
     "xbps": "libcrypto3",
     "zypper": "openssl-1_1"
   },
@@ -132627,6 +133340,7 @@
     "pacman": "opensta-git"
   },
   "opensubdiv": {
+    "chimera": "opensubdiv-devel",
     "emerge": "media-libs/opensubdiv",
     "exherbo": "media-libs/OpenSubdiv",
     "haikuports": "media-libs/opensubdiv",
@@ -132641,6 +133355,7 @@
     "sbopkg": "games/opensurge"
   },
   "opentelemetry-cpp": {
+    "apk": "opentelemetry-cpp-exporter-otlp-grpc",
     "emerge": "dev-cpp/opentelemetry-cpp",
     "msys2": "mingw-w64-clang-x86_64-opentelemetry-cpp"
   },
@@ -132851,6 +133566,7 @@
     "haikuports": "kde-apps/optiimage"
   },
   "optipng": {
+    "adelie": "optipng-dbg",
     "choco": "OptiPNG",
     "emerge": "media-gfx/optipng",
     "exherbo": "media-gfx/optipng",
@@ -132892,6 +133608,7 @@
   "opusfile": {
     "cygwin": "mingw64-i686-opusfile",
     "emerge": "media-libs/opusfile",
+    "eopkg": "opusfile-dbginfo",
     "exherbo": "media-libs/opusfile",
     "gobolinux": "OpusFile",
     "haikuports": "media-libs/opusfile",
@@ -132958,6 +133675,7 @@
     "haikuports": "dev-lang/orc",
     "msys2": "mingw-w64-clang-x86_64-orc",
     "openindiana": "library/orc",
+    "pacman": "orc-docs",
     "pisi": "multimedia/misc/orc",
     "pkg": "liborc",
     "pld": "liborc",
@@ -132966,6 +133684,7 @@
     "urpmi": "mingw-orc"
   },
   "orca": {
+    "chimera": "orca-locale",
     "emerge": "app-accessibility/orca",
     "openindiana": "gnome/accessibility/orca",
     "pisi": "accessibility/orca",
@@ -133023,7 +133742,8 @@
   },
   "orocos-kdl": {
     "emerge": "sci-libs/orocos_kdl",
-    "sbopkg": "libraries/liborocos-kdl"
+    "sbopkg": "libraries/liborocos-kdl",
+    "xbps": "python3-orocos-kdl"
   },
   "orpie": {
     "emerge": "sci-calculators/orpie"
@@ -133507,6 +134227,7 @@
   },
   "padthv1": {
     "freebsd": "padthv1-lv2",
+    "pacman": "padthv1-standalone",
     "sbopkg": "audio/padthv1"
   },
   "pafy": {
@@ -133594,6 +134315,7 @@
     "pisi": "system/base/pam",
     "prt-get": "linux-pam",
     "spack": "libpam",
+    "xbps": "pam-userdb",
     "xrepo": "libpam"
   },
   "pam-dbus": {
@@ -133770,6 +134492,7 @@
     "chromebrew": "pangomm_1_4",
     "cygwin": "mingw64-i686-pangomm1.4",
     "emerge": "dev-cpp/pangomm",
+    "eopkg": "pangomm-dbginfo",
     "exherbo": "gnome-bindings/pangomm",
     "freebsd": "pangomm24",
     "gobolinux": "PangoMM",
@@ -133782,7 +134505,8 @@
     "pkg": "libpangomm-1.4",
     "pkgsrc": "pangomm2.48",
     "pld": "crossmingw32-pangomm",
-    "urpmi": "mingw-pangomm"
+    "urpmi": "mingw-pangomm",
+    "zypper": "pangomm1_4"
   },
   "pangomm2.48": {
     "adelie": "pangomm",
@@ -133811,6 +134535,7 @@
     "pacman": "pangomm-2.48-docs",
     "pisi": "desktop/toolkit/gtk/pangomm",
     "pkg": "libpangomm-1.4",
+    "pkgsrc": "pangomm",
     "pld": "crossmingw32-pangomm",
     "prt-get": "pangomm",
     "ravenports": "pangomm",
@@ -133858,6 +134583,7 @@
   "papers": {
     "brew": "gnome-papers",
     "emerge": "app-text/papers",
+    "eopkg": "papers-previewer",
     "haikuports": "app-text/papers",
     "msys2": "mingw-w64-clang-x86_64-papers",
     "openbsd": "papers-nautilus",
@@ -133928,6 +134654,7 @@
     "gobolinux": "Parallel",
     "haikuports": "sys-process/parallel",
     "openindiana": "shell/parallel",
+    "pacman": "parallel-docs",
     "pisi": "programming/tool/parallel",
     "zypper": "gnu_parallel"
   },
@@ -134062,13 +134789,16 @@
     "gobolinux": "Parted",
     "haikuports": "sys-block/parted",
     "openindiana": "system/storage/parted",
-    "pisi": "hardware/disk/parted"
+    "openwrt": "libparted",
+    "pisi": "hardware/disk/parted",
+    "xbps": "libparted"
   },
   "partimage": {
     "emerge": "sys-block/partimage",
     "sbopkg": "system/partimage"
   },
   "partitionmanager": {
+    "chimera": "partitionmanager-doc",
     "emerge": "sys-block/partitionmanager",
     "exherbo": "kde/partitionmanager",
     "haikuports": "sys-block/partitionmanager",
@@ -134465,12 +135195,14 @@
     "exherbo": "dev-libs/pcre2",
     "gobolinux": "PCRE2",
     "haikuports": "dev-libs/libpcre2",
+    "msys2": "mingw-w64-clang-x86_64-pcre2",
     "openindiana": "library/pcre2",
     "openwrt": "libpcre2-32",
     "pacman": "lib32-pcre2",
     "pisi": "system/base/libpcre2",
     "pld": "crossmingw32-pcre2",
     "prt-get": "libpcre2",
+    "urpmi": "mingw-pcre2",
     "xbps": "libpcre2"
   },
   "pcre3": {
@@ -134616,6 +135348,7 @@
     "apk": "libpdal-base",
     "dnf": "PDAL",
     "emerge": "sci-libs/pdal",
+    "eopkg": "pdal-devel",
     "msys2": "mingw-w64-clang-x86_64-pdal",
     "pisi": "science/gis/pdal",
     "sbopkg": "gis/pdal",
@@ -134664,6 +135397,7 @@
     "exherbo": "app-text/pdfcrack"
   },
   "pdfgrep": {
+    "cygwin": "pdfgrep-debuginfo",
     "emerge": "app-text/pdfgrep",
     "sbopkg": "system/pdfgrep"
   },
@@ -134778,7 +135512,8 @@
     "openwrt": "pdns-backend-geoip",
     "pacman": "powerdns",
     "pkgsrc": "powerdns",
-    "sbopkg": "network/pdns"
+    "sbopkg": "network/pdns",
+    "zypper": "pdns-common"
   },
   "pdns-recursor": {
     "brew": "pdnsrec",
@@ -134976,7 +135711,8 @@
     "openindiana": "library/perl-5/extutils-makemaker-544",
     "pisi": "system/base/perl",
     "ravenports": "perl-5.44",
-    "serenityos": "perl5"
+    "serenityos": "perl5",
+    "slitaz": "microperl"
   },
   "perl6-readline": {
     "dnf": "rakudo-Readline"
@@ -135341,6 +136077,7 @@
   },
   "phonon": {
     "alt": "qt5-phonon",
+    "chimera": "phonon-locale",
     "cygwin": "libphonon-devel",
     "emerge": "media-libs/phonon",
     "eopkg": "phonon-qt5",
@@ -135357,6 +136094,7 @@
   },
   "phonon-backend-gstreamer": {
     "alt": "qt5-phonon-backend-gstreamer",
+    "cygwin": "phonon-backend-gstreamer-common",
     "haikuports": "media-libs/phonon_gstreamer",
     "pacman": "phonon-qt5-gstreamer",
     "pisi": "desktop/kde/phonon/qt5-phonon-backend-gstreamer",
@@ -135465,6 +136203,9 @@
     "urpmi": "photofilmstrip",
     "xbps": "photofilmstrip"
   },
+  "photoflare": {
+    "pacman": "photoflare-git"
+  },
   "photoflow": {
     "pacman": "photoflow-git"
   },
@@ -135509,6 +136250,7 @@
     "freebsd": "php82-pecl-APCu",
     "macports": "php-APCu",
     "openbsd": "pecl83-apcu",
+    "pacman": "php-legacy-apcu",
     "pkgsrc": "php56-apcu",
     "pld": "php55-pecl-apcu",
     "sbopkg": "development/php-apcu",
@@ -135768,6 +136510,7 @@
     "freebsd": "php82-pecl-gnupg",
     "pkgsrc": "php84-gnupg",
     "pld": "php52-pecl-gnupg",
+    "urpmi": "php8.4-gnupg",
     "zypper": "php8-gnupg"
   },
   "php-horde-crypt": {
@@ -136012,6 +136755,7 @@
     "macports": "php71-mcrypt",
     "openbsd": "pecl83-mcrypt",
     "openwrt": "php8-pecl-mcrypt",
+    "pacman": "php83-mcrypt",
     "pkgsrc": "php56-mcrypt",
     "pld": "php72-pecl-mcrypt"
   },
@@ -136065,6 +136809,7 @@
     "freebsd": "php82-pecl-memcached",
     "openbsd": "pecl83-memcached",
     "openindiana": "web/php-83/extension/php-memcached",
+    "pacman": "php-legacy-memcached",
     "pkgsrc": "php83-memcached",
     "pld": "php70-pecl-memcached",
     "urpmi": "php8.4-memcached",
@@ -136369,6 +137114,7 @@
     "dnf": "php-pecl-pspell",
     "exherbo": "dev-pecl/pspell",
     "freebsd": "php84-pspell",
+    "macports": "php80-pspell",
     "openbsd": "pecl84-pspell",
     "pkgsrc": "php83-pspell",
     "urpmi": "php8.4-pspell"
@@ -136680,6 +137426,7 @@
     "alt": "php8.2-xmlrpc",
     "apk": "php81-pecl-xmlrpc",
     "dnf": "php-pecl-xmlrpc",
+    "emerge": "dev-php/pecl-xmlrpc",
     "exherbo": "dev-pecl/xmlrpc",
     "freebsd": "php82-xmlrpc",
     "macports": "php74-xmlrpc",
@@ -136936,6 +137683,7 @@
     "adelie": "php7",
     "aerynos": "php",
     "aix": "php",
+    "alt": "php8.4-soap",
     "aosc": "php",
     "apk": "php82",
     "brew": "php",
@@ -137311,6 +138059,7 @@
   },
   "pidgin": {
     "adelie": "finch",
+    "aosc": "libpurple",
     "apk": "finch",
     "chromebrew": "finch",
     "emerge": "net-im/pidgin",
@@ -137325,6 +138074,7 @@
     "pisi": "network/chat/pidgin",
     "pkg": "finch",
     "pkgsrc": "pidgin-sametime",
+    "slitaz": "libpurple-dev",
     "winget": "net.sourceforge.pidgin.Pidgin",
     "xbps": "finch"
   },
@@ -137469,6 +138219,7 @@
     "emerge": "games-puzzle/pingus",
     "exherbo": "games-puzzle/pingus",
     "haikuports": "games-puzzle/pingus",
+    "pacman": "pingus-git",
     "sbopkg": "games/pingus"
   },
   "pinpoint": {
@@ -137476,6 +138227,7 @@
     "cygwin": "pinpoint-debuginfo"
   },
   "pinta": {
+    "apk": "pinta-lang",
     "choco": "Pinta",
     "emerge": "media-gfx/pinta"
   },
@@ -137600,11 +138352,13 @@
     "msys2": "mingw-w64-clang-x86_64-pixman",
     "openindiana": "library/graphics/pixman",
     "openmamba": "libpixman",
+    "pacman": "lib32-pixman",
     "pisi": "x11/library/pixman",
     "pkg": "libpixman",
     "pld": "crossmingw32-pixman",
     "prt-get": "xorg-libpixman-32",
-    "ravenports": "xorg-pixman"
+    "ravenports": "xorg-pixman",
+    "urpmi": "mingw-pixman"
   },
   "pixz": {
     "emerge": "app-arch/pixz",
@@ -137669,6 +138423,7 @@
     "exherbo": "dev-util/pkgconf",
     "gobolinux": "Pkgconf",
     "haikuports": "dev-util/pkgconf",
+    "msys2": "mingw-w64-clang-x86_64-pkgconf",
     "openindiana": "developer/build/pkgconf",
     "openwrt": "libpkgconf",
     "sbopkg": "development/pkgconf",
@@ -137757,6 +138512,7 @@
   "plasma-desktop": {
     "apk": "sddm-breeze",
     "chimera": "plasma-desktop-devtools-meta",
+    "cygwin": "plasma-desktop-debuginfo",
     "emerge": "kde-plasma/plasma-desktop",
     "exherbo": "kde/plasma-desktop",
     "freebsd": "plasma6-plasma-desktop",
@@ -137794,6 +138550,8 @@
     "pisi": "desktop/kde/plasma/plasma-disks"
   },
   "plasma-firewall": {
+    "apk": "plasma-firewall-lang",
+    "chimera": "plasma-firewall-locale",
     "emerge": "kde-plasma/plasma-firewall",
     "pisi": "desktop/kde/plasma/plasma-firewall",
     "pld": "kp5-plasma-firewall"
@@ -137851,6 +138609,7 @@
     "zypper": "plasma-nm5"
   },
   "plasma-pa": {
+    "apk": "plasma-pa-lang",
     "emerge": "kde-plasma/plasma-pa",
     "exherbo": "kde/plasma-pa",
     "freebsd": "plasma6-plasma-pa",
@@ -137916,6 +138675,7 @@
     "pld": "kf5-plasma-wayland-protocols"
   },
   "plasma-welcome": {
+    "apk": "plasma-welcome-lang",
     "emerge": "kde-plasma/plasma-welcome",
     "exherbo": "kde/plasma-welcome",
     "pisi": "desktop/kde/plasma/plasma-welcome",
@@ -137926,6 +138686,7 @@
     "emerge": "kde-plasma/plasma-workspace",
     "exherbo": "kde/plasma-workspace",
     "freebsd": "plasma6-plasma-workspace",
+    "pacman": "plasma-workspace-git",
     "pisi": "desktop/kde/plasma/plasma-workspace",
     "pkgsrc": "plasma6-plasma-workspace",
     "pld": "kp5-plasma-workspace",
@@ -137999,6 +138760,7 @@
     "gobolinux": "PLIB",
     "haikuports": "media-libs/plib",
     "openindiana": "library/plib",
+    "pacman": "mingw-w64-plib",
     "pisi": "game/misc/plib",
     "sbopkg": "libraries/plib"
   },
@@ -138089,6 +138851,7 @@
     "zypper": "mustang-plug"
   },
   "pluma": {
+    "apk": "pluma-doc",
     "cygwin": "pluma-doc",
     "emerge": "app-editors/pluma",
     "openindiana": "editor/pluma",
@@ -138166,10 +138929,13 @@
   "plymouth": {
     "emerge": "sys-boot/plymouth",
     "exherbo": "sys-boot/plymouth",
+    "pacman": "plymouth-git",
     "pisi": "system/boot/plymouth",
-    "sbopkg": "system/plymouth"
+    "sbopkg": "system/plymouth",
+    "xbps": "plymouth-data"
   },
   "plymouth-kcm": {
+    "apk": "plymouth-kcm-lang",
     "emerge": "kde-plasma/plymouth-kcm",
     "pisi": "desktop/kde/plasma/plymouth-kcm",
     "pld": "kp5-plymouth-kcm"
@@ -138225,7 +138991,8 @@
     "emerge": "sys-power/pmtools"
   },
   "pmw": {
-    "sbopkg": "misc/pmw"
+    "sbopkg": "misc/pmw",
+    "urpmi": "Pmw"
   },
   "pmx": {
     "haikuports": "dev-tex/pmx"
@@ -138360,6 +139127,7 @@
     "sbopkg": "system/podman"
   },
   "podman-compose": {
+    "apk": "podman-compose-bash-completion",
     "emerge": "app-containers/podman-compose",
     "exherbo": "app-virtualization/podman-compose",
     "freebsd": "py312-podman-compose",
@@ -138497,6 +139265,7 @@
     "sbopkg": "network/polipo"
   },
   "polkit-kde-agent-1": {
+    "adelie": "polkit-kde-agent-1-dbg",
     "dnf": "polkit-kde-agent-1-kf5",
     "freebsd": "plasma6-polkit-kde-agent-1"
   },
@@ -138576,7 +139345,9 @@
   "poppler": {
     "adelie": "poppler-doc",
     "alt": "poppler-current",
+    "apk": "poppler-qt5",
     "brew": "poppler-qt6",
+    "chimera": "poppler-qt6-libs",
     "cygwin": "mingw64-i686-poppler-cpp",
     "dnf": "mingw-poppler",
     "emerge": "app-text/poppler",
@@ -138604,6 +139375,7 @@
   },
   "popt": {
     "alt": "libpopt",
+    "apk": "popt-static",
     "chimera": "popt-devel",
     "cygwin": "mingw64-i686-popt",
     "emerge": "dev-libs/popt",
@@ -138746,6 +139518,7 @@
   },
   "postfix": {
     "apk": "postfix-ldap",
+    "cygwin": "postfix-tools",
     "emerge": "mail-mta/postfix",
     "exherbo": "mail-mta/postfix",
     "freebsd": "postfix-current",
@@ -138777,6 +139550,7 @@
     "pisi": "science/gis/postgis",
     "pkgsrc": "postgresql16-postgis",
     "sbopkg": "gis/postgis",
+    "xbps": "postgis-postgresql18",
     "zypper": "postgresql12-postgis"
   },
   "postgis-tiger-geocoder": {
@@ -138923,6 +139697,7 @@
     "aerynos": "postgresql",
     "aix": "postgresql",
     "alt": "postgresql14",
+    "aosc": "postgresql-18",
     "apk": "libpq-oauth",
     "brew": "postgresql@14",
     "chimera": "postgresql-postgresql16-oid2name-default",
@@ -139362,6 +140137,7 @@
     "emerge": "mail-filter/postsrsd"
   },
   "potrace": {
+    "cygwin": "libpotrace-devel",
     "emerge": "media-gfx/potrace",
     "exherbo": "media-gfx/potrace",
     "freebsd": "libpotrace",
@@ -139416,6 +140192,7 @@
     "emerge": "kde-plasma/powerdevil",
     "exherbo": "kde/powerdevil",
     "freebsd": "plasma6-powerdevil",
+    "pacman": "powerdevil-git",
     "pisi": "desktop/kde/plasma/powerdevil",
     "pkgsrc": "plasma6-powerdevil",
     "pld": "kp5-powerdevil",
@@ -139506,11 +140283,13 @@
     "msys2": "mingw-w64-clang-x86_64-ppl"
   },
   "ppp": {
+    "adelie": "ppp-openrc",
     "emerge": "net-dialup/ppp",
     "exherbo": "net-dialup/ppp",
     "gobolinux": "PPP",
     "openwrt": "chat",
-    "pisi": "network/connection/ppp"
+    "pisi": "network/connection/ppp",
+    "slitaz": "ppp-dev"
   },
   "pppconfig": {
     "emerge": "net-dialup/pppconfig"
@@ -139740,7 +140519,9 @@
     "pisi": "desktop/kde/framework/prison",
     "pkg": "kf6-prison",
     "pkgsrc": "kf6-prison",
+    "pld": "kf5-prison",
     "ravenports": "kf6-prison",
+    "urpmi": "kf5-prison",
     "xbps": "kf6-prison",
     "zypper": "prison-qt5"
   },
@@ -139832,6 +140613,7 @@
   "procps": {
     "adelie": "libproc",
     "apk": "libproc2",
+    "brew": "watch",
     "carbs": "procps-ng",
     "cygwin": "libproc2-devel",
     "distri": "procps-ng",
@@ -139905,6 +140687,7 @@
   },
   "proj": {
     "alt": "libproj",
+    "cygwin": "libproj-devel",
     "emerge": "sci-libs/proj",
     "exherbo": "sci-libs/proj",
     "gobolinux": "Proj",
@@ -139913,7 +140696,8 @@
     "msys2": "mingw-w64-clang-x86_64-proj",
     "openindiana": "library/proj",
     "pisi": "science/gis/proj",
-    "sbopkg": "gis/proj"
+    "sbopkg": "gis/proj",
+    "urpmi": "mingw-proj"
   },
   "project-x": {
     "dnf": "ProjectX",
@@ -139952,6 +140736,7 @@
     "emerge": "app-metrics/prometheus",
     "exherbo": "monitor/prometheus",
     "freebsd": "prometheus1",
+    "pacman": "prometheus-bin",
     "sbopkg": "system/prometheus"
   },
   "prometheus-alertmanager": {
@@ -140084,6 +140869,7 @@
     "emerge": "sci-chemistry/propka"
   },
   "prosody": {
+    "chimera": "prosody-man",
     "emerge": "net-im/prosody",
     "exherbo": "net-im/prosody",
     "sbopkg": "network/prosody"
@@ -140214,7 +141000,8 @@
     "emerge": "net-misc/proxytunnel"
   },
   "prrte": {
-    "emerge": "sys-cluster/prrte"
+    "emerge": "sys-cluster/prrte",
+    "pacman": "prrte-docs"
   },
   "ps2eps": {
     "emerge": "app-text/ps2eps",
@@ -140264,11 +141051,13 @@
   },
   "psgplay-dmo": {
     "aosc": "psgplay",
+    "emerge": "media-libs/psgplay",
     "pacman": "psgplay-git",
     "zypper": "psgplay"
   },
   "psi": {
     "gobolinux": "PSI",
+    "pacman": "psi-l10n",
     "sbopkg": "network/psi",
     "winget": "org.psiim.Psi"
   },
@@ -140471,6 +141260,7 @@
   "pulseaudio": {
     "apk": "libpulse",
     "chimera": "libpulse",
+    "cygwin": "libpulse-doc",
     "emerge": "media-libs/libpulse",
     "exherbo": "media-sound/pulseaudio",
     "gobolinux": "PulseAudio",
@@ -140479,6 +141269,7 @@
     "openwrt": "pulseaudio-daemon-avahi",
     "pacman": "pulseaudio-zeroconf",
     "pisi": "multimedia/sound/pulseaudio",
+    "prt-get": "pulseaudio-32",
     "xbps": "libpulseaudio"
   },
   "pulseaudio-dlna": {
@@ -140641,6 +141432,7 @@
     "emerge": "app-admin/puppetserver"
   },
   "pure-ftpd": {
+    "cygwin": "pure-ftpd-debuginfo",
     "emerge": "net-ftp/pure-ftpd",
     "exherbo": "ftp-servers/pure-ftpd",
     "gobolinux": "Pure-FTPD",
@@ -140720,6 +141512,7 @@
     "zypper": "domino-chain"
   },
   "putty": {
+    "choco": "putty.portable",
     "emerge": "net-misc/putty",
     "freebsd": "putty-nogtk",
     "haikuports": "net-misc/putty",
@@ -140863,6 +141656,7 @@
     "chimera": "python-pybind11",
     "chromebrew": "py3_pybind11",
     "cygwin": "python312-pybind11",
+    "dnf": "python3.12-pybind11",
     "emerge": "dev-python/pybind11",
     "exherbo": "dev-libs/pybind11",
     "freebsd": "py312-pybind11",
@@ -140940,6 +141734,7 @@
     "pld": "python-pycairo",
     "prt-get": "python3-cairo",
     "ravenports": "python-pycairo",
+    "slackpkg": "py3cairo",
     "spack": "py-pycairo",
     "urpmi": "python-cairo",
     "winget": "org.pygtk.PyCairo",
@@ -141455,6 +142250,7 @@
   "pypy": {
     "choco": "pypy3",
     "emerge": "dev-lang/pypy",
+    "pacman": "pypy3",
     "sbopkg": "python/PyPy3",
     "scoop": "pypy2"
   },
@@ -141804,6 +142600,7 @@
     "macports": "py-acme",
     "openbsd": "certbot",
     "openmamba": "certbot",
+    "pacman": "certbot",
     "pkgsrc": "py313-acme",
     "pld": "python3-acme",
     "prt-get": "certbot-dns-rfc2136",
@@ -141811,7 +142608,8 @@
     "sbopkg": "system/letsencrypt",
     "t2": "acme",
     "urpmi": "certbot",
-    "xbps": "certbot"
+    "xbps": "certbot",
+    "zypper": "python-certbot-dns-dnsmadeeasy"
   },
   "python-acora": {
     "emerge": "dev-python/acora",
@@ -143639,6 +144437,7 @@
     "openbsd": "py3-bcrypt",
     "openindiana": "library/python/bcrypt",
     "openwrt": "python3-bcrypt-src",
+    "pacman": "python2-bcrypt",
     "pisi": "programming/language/python/python-bcrypt",
     "pkgsrc": "py313-bcrypt",
     "pld": "python3-bcrypt",
@@ -144328,6 +145127,7 @@
     "openbsd": "py3-cattrs",
     "openindiana": "library/python/cattrs-314",
     "pkgsrc": "py314-cattrs",
+    "pld": "python3-cattrs",
     "pypi": "cattrs",
     "sbopkg": "python/python3-cattrs",
     "spack": "py-cattrs",
@@ -144752,6 +145552,7 @@
     "openbsd": "py3-certifi",
     "openindiana": "library/python/certifi",
     "openwrt": "python3-certifi-src",
+    "pacman": "python2-certifi",
     "pisi": "programming/language/python/python-certifi",
     "pkgsrc": "py313-certifi",
     "pld": "python3-certifi",
@@ -144759,6 +145560,7 @@
     "pypi": "certifi",
     "sagemath": "certifi",
     "spack": "py-certifi",
+    "urpmi": "python3-certifi",
     "xbps": "python3-certifi"
   },
   "python-certstream": {
@@ -144928,6 +145730,9 @@
     "emerge": "dev-python/cherrypy-cors",
     "freebsd": "py312-cherrypy-cors",
     "pypi": "cherrypy-cors"
+  },
+  "python-chess-com-api": {
+    "pypi": "chess-com-api"
   },
   "python-chevron": {
     "alt": "python3-module-chevron",
@@ -145274,6 +146079,7 @@
     "openbsd": "py3-colorama",
     "openindiana": "library/python/colorama",
     "openwrt": "python3-colorama",
+    "pacman": "python2-colorama",
     "pisi": "programming/language/python/python-colorama",
     "pkgsrc": "py313-colorama",
     "pld": "python3-colorama",
@@ -146010,6 +146816,7 @@
     "msys2": "mingw-w64-clang-x86_64-python-dateutil",
     "openbsd": "py3-dateutil",
     "openwrt": "python3-dateutil-src",
+    "pacman": "python2-dateutil",
     "pisi": "programming/language/python/python-dateutil",
     "pkgsrc": "py313-dateutil",
     "prt-get": "python3-dateutil",
@@ -146400,6 +147207,7 @@
     "prt-get": "python3-distro",
     "pypi": "distro",
     "spack": "py-distro",
+    "urpmi": "python3-distro",
     "xbps": "python3-distro"
   },
   "python-distutils-extra": {
@@ -146427,6 +147235,7 @@
     "macports": "py-django",
     "msys2": "mingw-w64-clang-x86_64-python-django",
     "openwrt": "python3-django-src",
+    "pacman": "python2-django",
     "pkgsrc": "py313-django",
     "pld": "python3-django",
     "prt-get": "python3-django",
@@ -147234,6 +148043,7 @@
     "msys2": "mingw-w64-clang-x86_64-python-editables",
     "openbsd": "py3-editables",
     "openindiana": "library/python/editables",
+    "pacman": "pypy3-editables",
     "pacstall": "python3-editables",
     "pisi": "programming/language/python3/python3-editables",
     "pkgsrc": "py313-editables",
@@ -147663,6 +148473,7 @@
     "openbsd": "py3-executing",
     "openindiana": "library/python/executing",
     "pkgsrc": "py313-executing",
+    "pld": "python3-executing",
     "ptxdist": "python3-executing",
     "pypi": "executing",
     "sagemath": "executing",
@@ -147800,6 +148611,7 @@
     "openbsd": "py3-fasteners",
     "pisi": "programming/language/python3/python3-fasteners",
     "pkgsrc": "py313-fasteners",
+    "pld": "python3-fasteners",
     "prt-get": "python3-fasteners",
     "pypi": "fasteners",
     "sbopkg": "python/python3-fasteners",
@@ -147880,6 +148692,7 @@
     "msys2": "mingw-w64-clang-x86_64-python-fido2",
     "openbsd": "py3-fido2",
     "pkgsrc": "py313-fido2",
+    "pld": "python3-fido2",
     "pypi": "fido2",
     "sbopkg": "python/python-fido2",
     "xbps": "python3-fido2"
@@ -147914,6 +148727,7 @@
     "msys2": "mingw-w64-clang-x86_64-python-filelock",
     "openbsd": "py3-filelock",
     "openindiana": "library/python/filelock-314",
+    "pacman": "python2-filelock",
     "pisi": "programming/language/python3/python3-filelock",
     "pkgsrc": "py313-filelock",
     "pld": "python3-filelock",
@@ -148036,6 +148850,7 @@
     "openbsd": "py3-flaky",
     "openindiana": "library/python/flaky",
     "pkgsrc": "py314-flaky",
+    "pld": "python3-flaky",
     "pypi": "flaky",
     "spack": "py-flaky",
     "xbps": "python3-flaky"
@@ -148474,6 +149289,9 @@
     "freebsd": "py312-genty",
     "pypi": "genty"
   },
+  "python-geocachingapi": {
+    "pypi": "geocachingapi"
+  },
   "python-geographiclib": {
     "alt": "python3-module-geographiclib",
     "apk": "py3-geographiclib",
@@ -148718,6 +149536,7 @@
   "python-gnupg": {
     "alt": "python3-module-gnupg",
     "apk": "py3-gnupg",
+    "chimera": "python-gnupg-pycache",
     "cygwin": "python3-gnupg",
     "macports": "py-gnupg",
     "openbsd": "py3-gnupg",
@@ -149702,6 +150521,7 @@
     "pypi": "idna",
     "sagemath": "idna",
     "spack": "py-idna",
+    "urpmi": "python3-idna",
     "xbps": "python3-idna"
   },
   "python-ifaddr": {
@@ -149733,6 +150553,7 @@
     "freebsd": "py312-igraph",
     "macports": "py-igraph",
     "msys2": "mingw-w64-clang-x86_64-python-igraph",
+    "pypi": "igraph",
     "sagemath": "python_igraph",
     "spack": "py-igraph"
   },
@@ -149955,6 +150776,7 @@
     "apk": "py3-iniconfig",
     "chromebrew": "py3_iniconfig",
     "cygwin": "python38-iniconfig",
+    "dnf": "python3.11-iniconfig",
     "emerge": "dev-python/iniconfig",
     "exherbo": "dev-python/iniconfig",
     "freebsd": "py312-iniconfig",
@@ -150372,6 +151194,7 @@
     "alt": "python3-module-jaraco.functools",
     "aosc": "jaraco.functools",
     "apk": "py3-jaraco.functools",
+    "chimera": "python-jaraco.functools-pycache",
     "cygwin": "python312-jaraco_functools",
     "dnf": "python-jaraco-functools",
     "emerge": "dev-python/jaraco-functools",
@@ -150791,6 +151614,7 @@
     "alt": "python3-module-keyring",
     "aosc": "keyring",
     "apk": "py3-keyring",
+    "chimera": "python-keyring-doc",
     "chromebrew": "py3_keyring",
     "emerge": "dev-python/keyring",
     "exherbo": "dev-python/keyring",
@@ -150902,6 +151726,7 @@
   "python-lap": {
     "apk": "py3-lap",
     "emerge": "dev-python/lap",
+    "eopkg": "python-lap-dbginfo",
     "exherbo": "dev-python/lap",
     "freebsd": "py312-lap",
     "macports": "py-lap",
@@ -151082,6 +151907,7 @@
     "alt": "python3-module-Levenshtein",
     "aosc": "levenshtein",
     "apk": "py3-levenshtein",
+    "dnf": "python-Levenshtein",
     "emerge": "dev-python/levenshtein",
     "freebsd": "py312-levenshtein",
     "macports": "py-levenshtein",
@@ -151451,6 +152277,7 @@
   "python-looseversion": {
     "alt": "python3-module-looseversion",
     "apk": "py3-looseversion",
+    "chimera": "python-looseversion-pycache",
     "emerge": "dev-python/looseversion",
     "freebsd": "py312-looseversion",
     "macports": "py-looseversion",
@@ -152236,6 +153063,7 @@
     "apk": "py3-mock",
     "chromebrew": "py3_mock",
     "cygwin": "python3-mock",
+    "dnf": "python3-mock",
     "emerge": "dev-python/mock",
     "exherbo": "dev-python/mock",
     "freebsd": "py312-mock",
@@ -152721,6 +153549,7 @@
     "macports": "py-nbxmpp",
     "openbsd": "py3-nbxmpp",
     "pkgsrc": "py313-nbxmpp",
+    "pld": "python3-nbxmpp",
     "pypi": "nbxmpp",
     "sbopkg": "python/python-nbxmpp",
     "xbps": "python3-nbxmpp"
@@ -154505,6 +155334,7 @@
     "openindiana": "library/python/pkgconfig-314",
     "pisi": "programming/language/python3/python3-pkgconfig",
     "pkgsrc": "py313-pkgconfig",
+    "pld": "python3-pkgconfig",
     "pypi": "pkgconfig",
     "sbopkg": "python/python2-pkgconfig",
     "spack": "py-pkgconfig",
@@ -154929,6 +155759,7 @@
     "alt": "python3-module-propcache",
     "aosc": "propcache",
     "apk": "py3-propcache",
+    "chimera": "python-propcache-pycache",
     "emerge": "dev-python/propcache",
     "exherbo": "dev-python/propcache",
     "freebsd": "py312-propcache",
@@ -155084,6 +155915,7 @@
     "alt": "python3-module-publicsuffix2",
     "aosc": "publicsuffix2",
     "apk": "py3-publicsuffix2",
+    "chimera": "python-publicsuffix2-pycache",
     "emerge": "dev-python/publicsuffix2",
     "exherbo": "dev-python/publicsuffix2",
     "freebsd": "py312-publicsuffix2",
@@ -155496,6 +156328,7 @@
     "alt": "python3-module-pygit2",
     "aosc": "pygit2",
     "apk": "py3-pygit2",
+    "chimera": "python-pygit2-doc",
     "emerge": "dev-python/pygit2",
     "freebsd": "py312-pygit2",
     "haikuports": "dev-python/pygit2",
@@ -156258,6 +157091,7 @@
     "macports": "py-pytest-timeout",
     "msys2": "mingw-w64-clang-x86_64-python-pytest-timeout",
     "openindiana": "library/python/pytest-timeout",
+    "pld": "python3-pytest-timeout",
     "pypi": "pytest-timeout",
     "sbopkg": "python/python3-pytest-timeout",
     "spack": "py-pytest-timeout",
@@ -156811,6 +157645,7 @@
     "openindiana": "library/python/regex-314",
     "pacman": "python-regex-git",
     "pkgsrc": "py313-regex",
+    "pld": "python3-regex",
     "pypi": "regex",
     "sbopkg": "python/python3-regex",
     "spack": "py-regex",
@@ -157539,6 +158374,7 @@
     "macports": "py-scipy",
     "msys2": "mingw-w64-clang-x86_64-python-scipy",
     "openbsd": "py3-scipy",
+    "pacman": "python-scipy-mkl-bin",
     "pkgsrc": "py313-scipy",
     "pld": "python3-scipy",
     "ptxdist": "python3-scipy",
@@ -157786,6 +158622,7 @@
     "pypi": "serializable"
   },
   "python-serialx": {
+    "pld": "python3-serialx",
     "pypi": "serialx"
   },
   "python-serverfiles": {
@@ -157945,6 +158782,7 @@
     "openbsd": "py3-sh",
     "openindiana": "library/python/sh",
     "pkgsrc": "py313-sh",
+    "pld": "python3-sh",
     "prt-get": "python3-sh",
     "pypi": "sh",
     "sbopkg": "python/python-sh",
@@ -158380,6 +159218,9 @@
     "pkgsrc": "py313-softlayer",
     "pypi": "SoftLayer"
   },
+  "python-solaredge-web": {
+    "pypi": "solaredge-web"
+  },
   "python-solax": {
     "pypi": "solax"
   },
@@ -158765,6 +159606,7 @@
     "alt": "python3-module-strictyaml",
     "freebsd": "py312-strictyaml",
     "openindiana": "library/python/strictyaml",
+    "pisi": "programming/language/python3/python3-strictyaml",
     "pypi": "strictyaml"
   },
   "python-stringcase": {
@@ -159321,6 +160163,7 @@
   "python-time-machine": {
     "alt": "python3-module-time-machine",
     "apk": "py3-time-machine",
+    "chimera": "python-time-machine-doc",
     "emerge": "dev-python/time-machine",
     "exherbo": "dev-python/time-machine",
     "freebsd": "py312-time-machine",
@@ -159463,6 +160306,7 @@
     "msys2": "mingw-w64-clang-x86_64-python-tomli",
     "openbsd": "py3-tomli",
     "openindiana": "library/python/tomli",
+    "pacman": "python3-tomli",
     "pisi": "programming/language/python3/python3-tomli",
     "pkgsrc": "py313-tomli",
     "pld": "python3-tomli",
@@ -160753,6 +161597,7 @@
     "alt": "python3-module-werkzeug",
     "aosc": "werkzeug",
     "apk": "py3-werkzeug",
+    "chimera": "python-werkzeug-pycache",
     "chromebrew": "py3_werkzeug",
     "emerge": "dev-python/werkzeug",
     "exherbo": "dev-python/Werkzeug",
@@ -161036,6 +161881,7 @@
     "prt-get": "python3-xlib",
     "pypi": "xlib",
     "sbopkg": "python/python3-xlib",
+    "urpmi": "python3-xlib",
     "xbps": "python3-xlib"
   },
   "python-xlrd": {
@@ -161302,6 +162148,10 @@
     "pypi": "XStatic-objectpath",
     "zypper": "python-XStatic-objectpath"
   },
+  "python-xstatic-pygments": {
+    "freebsd": "py312-xstatic-pygments",
+    "pypi": "XStatic-Pygments"
+  },
   "python-xstatic-qunit": {
     "dnf": "python-XStatic-QUnit",
     "pypi": "XStatic-QUnit"
@@ -161507,6 +162357,7 @@
     "openwrt": "python3-zipp-src",
     "pisi": "programming/language/python/python-zipp",
     "pkgsrc": "py313-zipp",
+    "pld": "python3-zipp",
     "prt-get": "python3-zipp",
     "ptxdist": "python3-zipp",
     "pypi": "zipp",
@@ -162468,6 +163319,7 @@
     "emerge": "app-emulation/q4wine"
   },
   "qalculate-gtk": {
+    "chimera": "qalculate-gtk-locale",
     "emerge": "sci-calculators/qalculate-gtk",
     "exherbo": "sci-apps/qalculate-gtk",
     "gobolinux": "Qalculate-GTK",
@@ -162851,7 +163703,8 @@
     "gobolinux": "QGIS",
     "haikuports": "sci-geosciences/qgis",
     "msys2": "mingw-w64-clang-x86_64-qgis",
-    "sbopkg": "gis/qgis"
+    "sbopkg": "gis/qgis",
+    "winget": "qgis64"
   },
   "qgit": {
     "emerge": "dev-vcs/qgit",
@@ -163101,13 +163954,15 @@
     "xbps": "qownnotes"
   },
   "qpdf": {
+    "adelie": "qpdf-dev",
     "cygwin": "qpdf-debuginfo",
     "emerge": "app-text/qpdf",
     "exherbo": "app-text/qpdf",
     "gobolinux": "Qpdf",
     "msys2": "mingw-w64-clang-x86_64-qpdf",
     "openindiana": "print/qpdf",
-    "pisi": "office/misc/qpdf"
+    "pisi": "office/misc/qpdf",
+    "xbps": "libqpdf"
   },
   "qpdfview": {
     "emerge": "app-text/qpdfview",
@@ -163126,6 +163981,8 @@
     "sbopkg": "multimedia/qprompt"
   },
   "qps": {
+    "adelie": "qps-doc",
+    "apk": "qps-doc",
     "emerge": "x11-misc/qps",
     "exherbo": "lxqt/qps",
     "pisi": "desktop/lxqt/qps",
@@ -163529,11 +164386,13 @@
     "urpmi": "qtscxml5",
     "vcpkg": "qt3d",
     "winget": "qt-linguist",
-    "xbps": "libqt6shadertools"
+    "xbps": "libqt6shadertools",
+    "zypper": "libqt5-qt3d"
   },
   "qt6-5compat": {
     "adelie": "qdbus",
     "aerynos": "qt6-tools",
+    "alt": "qt6-3d",
     "aosc": "qt-6",
     "apk": "qt6-qttools",
     "brew": "qt",
@@ -163967,6 +164826,7 @@
     "pkg": "qt6-qt5compat",
     "pkgsrc": "qt6-qtwebchannel",
     "pld": "qt5-qtdoc",
+    "prt-get": "qt6-connectivity",
     "ptxdist": "qt5",
     "ravenports": "qt6-qtquicktimeline",
     "sbopkg": "libraries/qt6",
@@ -164373,6 +165233,7 @@
     "openbsd": "qt3d",
     "openindiana": "library/qt6",
     "openmamba": "qt5-qtquick3d",
+    "pacman": "qt5-scxml",
     "pisi": "desktop/toolkit/qt6/qt6-sensors",
     "pkg": "qt6-qt5compat",
     "pkgsrc": "qt6-qtwebchannel",
@@ -164683,6 +165544,7 @@
   },
   "qt6-tools": {
     "adelie": "qdbus",
+    "aerynos": "qt6-shadertools",
     "alt": "qt6-5compat",
     "aosc": "qt-6",
     "apk": "qt6-qttools",
@@ -165703,6 +166565,7 @@
     "pkgsrc": "qt5-qtkeychain",
     "pld": "Qt5Keychain",
     "sbopkg": "libraries/qt6keychain",
+    "vcpkg": "qtkeychain-qt6",
     "xbps": "qtkeychain-qt5",
     "zypper": "qtkeychain-qt5"
   },
@@ -166066,7 +166929,8 @@
     "freebsd": "qTox",
     "haikuports": "net-im/qtox",
     "pisi": "network/chat/qtox",
-    "sbopkg": "network/qTox"
+    "sbopkg": "network/qTox",
+    "winget": "qtox64"
   },
   "qtpass": {
     "emerge": "app-admin/qtpass",
@@ -167245,6 +168109,7 @@
     "emerge": "games-puzzle/quadrapassel"
   },
   "quagga": {
+    "apk": "quagga-doc",
     "openwrt": "quagga-ospf6d",
     "pacman": "quagga-git",
     "sbopkg": "network/quagga"
@@ -167430,10 +168295,12 @@
     "slackpkg": "falkon",
     "t2": "falkon",
     "urpmi": "falkon",
+    "winget": "falkon64",
     "xbps": "falkon",
     "zypper": "falkon"
   },
   "qutebrowser": {
+    "chimera": "qutebrowser-man",
     "emerge": "www-client/qutebrowser",
     "exherbo": "net-www/qutebrowser",
     "haikuports": "www-client/qutebrowser",
@@ -167659,7 +168526,8 @@
   },
   "r-bioc-biocbaseutils": {
     "macports": "R-BiocBaseUtils",
-    "pacman": "r-biocbaseutils"
+    "pacman": "r-biocbaseutils",
+    "spack": "r-biocbaseutils"
   },
   "r-bioc-bioccheck": {
     "macports": "R-BiocCheck",
@@ -175984,8 +176852,10 @@
     "emerge": "dev-scheme/racket",
     "freebsd": "racket-minimal",
     "openbsd": "racket-minimal",
+    "pacman": "racket-minimal",
     "sbopkg": "development/racket",
-    "scoop": "racket-minimal"
+    "scoop": "racket-minimal",
+    "winget": "racket64"
   },
   "radare": {
     "alt": "radare2",
@@ -176000,6 +176870,7 @@
     "gobolinux": "Radare2",
     "haikuports": "dev-util/radare2",
     "macports": "radare2",
+    "msys2": "mingw-w64-clang-x86_64-radare2",
     "openbsd": "radare2",
     "pacman": "radare2",
     "pkg": "radare2",
@@ -176017,6 +176888,7 @@
     "emerge": "dev-util/radare2",
     "gobolinux": "Radare2",
     "haikuports": "dev-util/radare2",
+    "msys2": "mingw-w64-clang-x86_64-radare2",
     "sbopkg": "development/radare2"
   },
   "radare2-bindings": {
@@ -176119,6 +176991,7 @@
     "exherbo": "dev-util/ragel",
     "gobolinux": "Ragel",
     "haikuports": "dev-util/ragel",
+    "macports": "ragel-devel",
     "msys2": "mingw-w64-clang-x86_64-ragel",
     "openindiana": "developer/ragel",
     "pisi": "programming/misc/ragel",
@@ -176384,6 +177257,9 @@
     "sbopkg": "libraries/rasqal",
     "xbps": "librasqal"
   },
+  "rassumfrassum": {
+    "pacman": "rassumfrassum-git"
+  },
   "raster3d": {
     "emerge": "sci-chemistry/raster3d"
   },
@@ -176439,6 +177315,7 @@
     "zypper": "python-rawkit"
   },
   "rawtherapee": {
+    "apk": "rawtherapee-dbg",
     "emerge": "media-gfx/rawtherapee",
     "exherbo": "media-gfx/rawtherapee",
     "gobolinux": "RawTherapee",
@@ -176642,6 +177519,7 @@
   },
   "readline": {
     "apk": "libhistory",
+    "chimera": "readline-devel-man",
     "cygwin": "mingw64-i686-readline",
     "emerge": "sys-libs/readline",
     "eopkg": "readline-32bit",
@@ -176653,7 +177531,9 @@
     "openmamba": "libreadline",
     "openwrt": "libreadline8",
     "pisi": "system/base/readline",
-    "vcpkg": "readline-unix"
+    "urpmi": "mingw-readline",
+    "vcpkg": "readline-unix",
+    "xbps": "libhistory8"
   },
   "readline5": {
     "aerynos": "readline",
@@ -177229,7 +178109,8 @@
     "exherbo": "gnome-desktop/rhythmbox",
     "gobolinux": "Rhythmbox",
     "openindiana": "gnome/media/rhythmbox",
-    "sbopkg": "audio/rhythmbox"
+    "sbopkg": "audio/rhythmbox",
+    "xbps": "librhythmbox"
   },
   "rhythmbox-ampache": {
     "pacman": "rhythmbox-plugin-ampache-git"
@@ -177447,6 +178328,7 @@
     "emerge": "sci-mathematics/rkward",
     "exherbo": "sci-apps/rkward",
     "haikuports": "sci-mathematics/rkward",
+    "pacman": "rkward-git",
     "pisi": "science/mathematics/rkward"
   },
   "rlog": {
@@ -178094,6 +178976,7 @@
     "msys2": "mingw-w64-clang-x86_64-rtmpdump",
     "openindiana": "video/rtmpdump",
     "pisi": "multimedia/stream/rtmpdump",
+    "prt-get": "rtmpdump-32",
     "sbopkg": "multimedia/rtmpdump",
     "vcpkg": "librtmp",
     "xbps": "librtmp"
@@ -186270,6 +187153,7 @@
     "exherbo": "dev-ruby/sinatra",
     "freebsd": "rubygem-sinatra",
     "macports": "rb19-sinatra",
+    "pacman": "ruby-rack-protection",
     "pkgsrc": "ruby33-sinatra",
     "rubygems": "sinatra",
     "zypper": "rubygem-sinatra"
@@ -188278,6 +189162,7 @@
     "urpmi": "ruby-gems"
   },
   "ruff": {
+    "chimera": "ruff-pycache",
     "chromebrew": "py3_ruff",
     "emerge": "dev-util/ruff",
     "eopkg": "python-ruff",
@@ -189803,6 +190688,7 @@
     "slackpkg": "blake3",
     "spack": "blake3",
     "t2": "b3sum",
+    "urpmi": "blake3",
     "vcpkg": "blake3",
     "xbps": "b3sum",
     "xrepo": "blake3",
@@ -191931,6 +192817,9 @@
   "rust-diesel": {
     "crates_io": "diesel"
   },
+  "rust-diesel-attribute-parser": {
+    "crates_io": "diesel_attribute_parser"
+  },
   "rust-diesel-derives": {
     "crates_io": "diesel_derives",
     "dnf": "rust-diesel_derives",
@@ -193048,6 +193937,12 @@
   },
   "rust-float16": {
     "crates_io": "float16"
+  },
+  "rust-flub": {
+    "crates_io": "flub"
+  },
+  "rust-flub-derive": {
+    "crates_io": "flub-derive"
   },
   "rust-fluent": {
     "crates_io": "fluent"
@@ -196077,6 +196972,7 @@
     "slitaz": "librsvg",
     "spack": "librsvg",
     "t2": "librsvg",
+    "urpmi": "librsvg",
     "vcpkg": "librsvg",
     "xbps": "librsvg",
     "zypper": "librsvg"
@@ -196395,6 +197291,7 @@
     "pkgsrc": "lsd",
     "scoop": "lsd",
     "spack": "lsd",
+    "urpmi": "lsd",
     "xbps": "lsd",
     "zypper": "lsd"
   },
@@ -196658,6 +197555,9 @@
   },
   "rust-maybe-async": {
     "crates_io": "maybe-async"
+  },
+  "rust-maybe-async-cfg": {
+    "crates_io": "maybe-async-cfg"
   },
   "rust-maybe-dangling": {
     "crates_io": "maybe-dangling"
@@ -208320,6 +209220,7 @@
     "pkgsrc": "py313-sip5",
     "pld": "sip",
     "prt-get": "sip",
+    "pypi": "sip",
     "ravenports": "python-sip",
     "slackpkg": "sip",
     "slitaz": "sip",
@@ -216228,6 +217129,7 @@
     "xbps": "kf6-threadweaver"
   },
   "thrift": {
+    "apk": "libthrift",
     "dnf": "thrift0.25",
     "emerge": "dev-python/thrift",
     "freebsd": "py312-thrift",
@@ -217650,6 +218552,7 @@
     "exherbo": "app-pim/localsearch",
     "freebsd": "localsearch",
     "openbsd": "localsearch",
+    "openindiana": "library/desktop/search/localsearch",
     "openmamba": "localsearch",
     "pacman": "localsearch",
     "pisi": "programming/library/localsearch",
@@ -220778,7 +221681,8 @@
     "t2": "linux",
     "urpmi": "kernel",
     "xbps": "linux-mainline",
-    "xrepo": "linux-tools"
+    "xrepo": "linux-tools",
+    "zypper": "cpupower"
   },
   "usbmuxd": {
     "emerge": "app-pda/usbmuxd",
@@ -226281,6 +227185,7 @@
     "aosc": "kodi",
     "apk": "py3-kodi",
     "brew": "kodi",
+    "choco": "kodi",
     "dnf": "kodi",
     "emerge": "media-tv/kodi",
     "exherbo": "media/kodi",
