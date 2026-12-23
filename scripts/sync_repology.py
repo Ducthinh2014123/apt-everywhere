@@ -162,9 +162,9 @@ def map_repo_to_backend(repo: str) -> str | None:
     return None
 
 
-def fetch_projects(start_from: str, limit: int, retries: int = 5) -> dict:
+def fetch_projects(start_from: str, retries: int = 5) -> dict:
     encoded = urllib.parse.quote(start_from.lstrip("\ufeff"), safe="/:")
-    url = f"https://repology.org/api/v1/projects/{encoded}?limit={limit}"
+    url = f"https://repology.org/api/v1/projects/{encoded}"
     req = urllib.request.Request(
         url,
         headers={
@@ -378,7 +378,7 @@ def main() -> None:
             break
 
         try:
-            data = fetch_projects(cursor, 200)
+            data = fetch_projects(cursor)
         except Exception as exc:
             print(f"Fetch paused at cursor={cursor}: {exc}")
             time.sleep(5)
