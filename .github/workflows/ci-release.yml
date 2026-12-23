@@ -10,6 +10,7 @@ on:
       - "CLOUDFLARE_SETUP.md"
       - ".dev.vars.example"
       - "docs/**"
+      - "assets/**"
       - "functions/**"
       - ".github/workflows/pr-check.yml"
       - ".github/workflows/pr-bot.yml"

@@ -4,6 +4,8 @@ A lightweight Rust CLI wrapper that translates standard `apt` commands and Debia
 
 Yes, `apt-everywhere moo` works.
 
+![apt-everywhere running on openSUSE Tumbleweed](assets/demo.gif)
+
 ## Supported Backends
 
 | Platform | Detected Backends |
