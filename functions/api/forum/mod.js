@@ -114,11 +114,11 @@ export async function onRequestPost(context) {
     }
 
     let bannedUntil;
-    if (permanent) {
+    if (permanent || days === Infinity || (Number.isFinite(days) && days > 36500)) {
       bannedUntil = -1;
     } else {
-      if (!Number.isFinite(days) || days <= 0 || days > 36500) {
-        return jsonResponse({ error: "Custom ban duration must be between 1 and 36500 days." }, 400);
+      if (!Number.isFinite(days) || days <= 0) {
+        return jsonResponse({ error: "Custom ban duration must be greater than 0 days." }, 400);
       }
       bannedUntil = Math.floor(Date.now() / 1000) + Math.round(days * 86400);
     }
