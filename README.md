@@ -139,3 +139,7 @@ alias apt='apt-everywhere'
 ## License
 
 MIT
+
+---
+
+*Assisted-by: LLM (helped with cross-distro packaging setup, documentation, and tricky edge-case debugging).*
