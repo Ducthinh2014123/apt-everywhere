@@ -50,7 +50,7 @@ export async function onRequestPost(context) {
   const now = Math.floor(Date.now() / 1000);
 
   const result = await env.FORUM_DB.prepare(
-    "INSERT INTO users (username, email, password_hash, password_salt, karma, created_at) VALUES (?, ?, ?, ?, 1, ?)"
+    "INSERT INTO users (username, email, password_hash, password_salt, karma, role, created_at) VALUES (?, ?, ?, ?, 1, 'member', ?)"
   )
     .bind(username, email, hash, salt, now)
     .run();
@@ -59,6 +59,7 @@ export async function onRequestPost(context) {
     id: result.meta.last_row_id,
     username,
     karma: 1,
+    role: "member",
   };
 
   const cookie = await setForumCookie(request, env, user);

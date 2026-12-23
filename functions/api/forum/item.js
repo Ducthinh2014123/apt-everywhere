@@ -17,7 +17,7 @@ export async function onRequestGet(context) {
 
   const post = await env.FORUM_DB.prepare(`
     SELECT p.id, p.category, p.title, p.url, p.text, p.points, p.comment_count, p.created_at,
-           u.username AS author,
+           u.username AS author, u.role AS author_role,
            EXISTS(SELECT 1 FROM votes v WHERE v.post_id = p.id AND v.user_id = ?) AS voted
     FROM posts p
     JOIN users u ON u.id = p.user_id
@@ -32,7 +32,7 @@ export async function onRequestGet(context) {
   }
 
   const { results } = await env.FORUM_DB.prepare(`
-    SELECT c.id, c.post_id, c.parent_id, c.text, c.created_at, u.username AS author
+    SELECT c.id, c.post_id, c.parent_id, c.text, c.created_at, u.username AS author, u.role AS author_role
     FROM comments c
     JOIN users u ON u.id = c.user_id
     WHERE c.post_id = ?

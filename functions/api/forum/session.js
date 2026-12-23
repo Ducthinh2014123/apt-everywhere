@@ -12,7 +12,7 @@ export async function onRequestGet(context) {
   if (missingDb) return jsonResponse({ user: { id: session.uid, username: session.username, karma: 1 } });
 
   const row = await env.FORUM_DB.prepare(
-    "SELECT id, username, karma FROM users WHERE id = ? LIMIT 1"
+    "SELECT id, username, karma, role FROM users WHERE id = ? LIMIT 1"
   )
     .bind(session.uid)
     .first();

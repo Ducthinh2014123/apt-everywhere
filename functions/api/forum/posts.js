@@ -15,7 +15,7 @@ export async function onRequestGet(context) {
 
   let query = `
     SELECT p.id, p.category, p.title, p.url, p.text, p.points, p.comment_count, p.created_at,
-           u.username AS author,
+           u.username AS author, u.role AS author_role,
            EXISTS(SELECT 1 FROM votes v WHERE v.post_id = p.id AND v.user_id = ?) AS voted
     FROM posts p
     JOIN users u ON u.id = p.user_id

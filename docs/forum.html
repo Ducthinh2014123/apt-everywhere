@@ -610,10 +610,14 @@
         });
       }
 
+      function roleBadge(role) {
+        return role === "co-owner" ? ` <span class="post-tag">co-owner</span>` : "";
+      }
+
       function renderAuthBar() {
         if (currentUser) {
           authBar.innerHTML =
-            `<span class="mono">${esc(currentUser.username)} (${currentUser.karma})</span>` +
+            `<span class="mono">${esc(currentUser.username)} (${currentUser.karma})</span>${roleBadge(currentUser.role)}` +
             `<span class="sep">|</span>` +
             `<button type="button" id="logoutBtn">logout</button>`;
           document.getElementById("logoutBtn").addEventListener("click", async () => {
@@ -771,7 +775,7 @@
                   ${tagHtml}
                 </div>
                 <div class="post-meta">
-                  <span class="mono">${p.points}</span> ${p.points === 1 ? "point" : "points"} by ${esc(p.author)} · ${timeAgo(p.created_at)} |
+                  <span class="mono">${p.points}</span> ${p.points === 1 ? "point" : "points"} by ${esc(p.author)}${roleBadge(p.author_role)} · ${timeAgo(p.created_at)} |
                   <button type="button" data-item="${p.id}">${p.comment_count} ${p.comment_count === 1 ? "comment" : "comments"}</button>
                 </div>
               </div>
@@ -813,7 +817,7 @@
         board.innerHTML = comments.map((c) => `
           <div class="comment-node" style="padding: 8px 0; border-bottom: 1px solid var(--hairline);">
             <div class="comment-meta">
-              <span class="comment-author">${esc(c.author)}</span> · ${timeAgo(c.created_at)} |
+              <span class="comment-author">${esc(c.author)}</span>${roleBadge(c.author_role)} · ${timeAgo(c.created_at)} |
               on: <button type="button" class="reply-link" data-item="${c.post_id}">${esc(c.post_title)}</button>
             </div>
             <div class="comment-text">${esc(c.text)}</div>
@@ -935,7 +939,7 @@
           return list.map((c) => `
             <div class="comment-node">
               <div class="comment-meta">
-                <span class="comment-author">${esc(c.author)}</span> · ${timeAgo(c.created_at)}
+                <span class="comment-author">${esc(c.author)}</span>${roleBadge(c.author_role)} · ${timeAgo(c.created_at)}
               </div>
               <div class="comment-text">${esc(c.text)}</div>
               <button type="button" class="reply-link" data-reply="${c.id}">reply</button>
@@ -952,7 +956,7 @@
               ${domain ? `<span class="post-domain">(${esc(domain)})</span>` : ""}
             </div>
             <div class="post-meta">
-              <span class="mono">${p.points}</span> ${p.points === 1 ? "point" : "points"} by ${esc(p.author)} · ${timeAgo(p.created_at)} | ${p.comment_count} comments
+              <span class="mono">${p.points}</span> ${p.points === 1 ? "point" : "points"} by ${esc(p.author)}${roleBadge(p.author_role)} · ${timeAgo(p.created_at)} | ${p.comment_count} comments
             </div>
             ${p.text ? `<div class="item-body">${esc(p.text)}</div>` : ""}
           </div>

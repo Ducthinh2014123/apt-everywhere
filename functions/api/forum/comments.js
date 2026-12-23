@@ -8,7 +8,7 @@ export async function onRequestGet(context) {
 
   const { results } = await env.FORUM_DB.prepare(`
     SELECT c.id, c.post_id, c.text, c.created_at,
-           u.username AS author,
+           u.username AS author, u.role AS author_role,
            p.title AS post_title
     FROM comments c
     JOIN users u ON u.id = c.user_id

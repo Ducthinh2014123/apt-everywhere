@@ -5,6 +5,7 @@ CREATE TABLE IF NOT EXISTS users (
   password_hash TEXT NOT NULL,
   password_salt TEXT NOT NULL,
   karma INTEGER NOT NULL DEFAULT 1,
+  role TEXT NOT NULL DEFAULT 'member',
   created_at INTEGER NOT NULL
 );
 

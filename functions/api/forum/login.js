@@ -25,7 +25,7 @@ export async function onRequestPost(context) {
   }
 
   const row = await env.FORUM_DB.prepare(
-    "SELECT id, username, password_hash, password_salt, karma FROM users WHERE username = ? LIMIT 1"
+    "SELECT id, username, password_hash, password_salt, karma, role FROM users WHERE username = ? LIMIT 1"
   )
     .bind(username)
     .first();
@@ -43,6 +43,7 @@ export async function onRequestPost(context) {
     id: row.id,
     username: row.username,
     karma: row.karma,
+    role: row.role || "member",
   };
 
   const cookie = await setForumCookie(request, env, user);
