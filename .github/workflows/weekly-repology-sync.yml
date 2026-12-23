@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "0 0 * * 0"
   workflow_dispatch:
+    inputs:
+      fresh_sync:
+        description: "Rebuild mappings.json cleanly from A-Z"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -15,8 +20,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Fresh full A-Z Repology sync
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.fresh_sync }}
+        run: |
+          rm -f .repology-cursor-fresh mappings.new.json
+          python3 scripts/sync_repology.py --fresh --pages 0 --max-minutes 345 --cursor-file .repology-cursor-fresh --manual-mappings scripts/manual_mappings.json --output mappings.new.json
+          if [ ! -s .repology-cursor-fresh ]; then
+            mv mappings.new.json mappings.json
+            : > .repology-cursor
+            rm -f .repology-cursor-fresh
+            echo "Fresh A-Z sync completed and replaced mappings.json."
+          else
+            echo "Fresh sync did not reach end of catalog within time budget; keeping existing mappings.json."
+            rm -f mappings.new.json .repology-cursor-fresh
+            exit 1
+          fi
+
       - name: Sync all remaining Repology mappings (stops gracefully at 5h45m)
-        run: python3 scripts/sync_repology.py --pages 0 --max-minutes 345 --cursor-file .repology-cursor --output mappings.json
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.fresh_sync) }}
+        run: python3 scripts/sync_repology.py --pages 0 --max-minutes 345 --cursor-file .repology-cursor --manual-mappings scripts/manual_mappings.json --output mappings.json
 
       - name: Commit updated mappings.json without triggering release
         run: |

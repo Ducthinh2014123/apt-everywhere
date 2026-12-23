@@ -352,10 +352,20 @@ def main() -> None:
         default=os.path.expanduser("~/.config/apt-everywhere/repology-mappings.json"),
         help="Output JSON path",
     )
+    parser.add_argument(
+        "--fresh",
+        action="store_true",
+        help="Ignore existing output/cursor and rebuild from A-Z cleanly",
+    )
+    parser.add_argument(
+        "--manual-mappings",
+        default="",
+        help="Optional JSON file of curated mappings to preserve on top of Repology sync",
+    )
     args = parser.parse_args()
 
     table = {}
-    if os.path.exists(args.output):
+    if not args.fresh and os.path.exists(args.output):
         try:
             with open(args.output, "r", encoding="utf-8") as f:
                 loaded = json.load(f)
@@ -365,8 +375,27 @@ def main() -> None:
         except Exception:
             pass
 
+    manual_table: dict[str, dict[str, str]] = {}
+    if args.manual_mappings and os.path.exists(args.manual_mappings):
+        try:
+            with open(args.manual_mappings, "r", encoding="utf-8") as f:
+                loaded_manual = json.load(f)
+                if isinstance(loaded_manual, dict):
+                    manual_table = loaded_manual
+            print(f"Loaded {len(manual_table)} manual curated mappings")
+        except Exception:
+            pass
+
+    def apply_manual(target: dict) -> None:
+        for pkg, backends in manual_table.items():
+            if not isinstance(backends, dict):
+                continue
+            entry = target.setdefault(pkg, {})
+            for backend, mapped in backends.items():
+                entry[backend] = mapped
+
     cursor = ""
-    if args.cursor_file and os.path.exists(args.cursor_file):
+    if not args.fresh and args.cursor_file and os.path.exists(args.cursor_file):
         with open(args.cursor_file, "r", encoding="utf-8-sig") as cf:
             cursor = cf.read().strip().lstrip("\ufeff")
 
@@ -400,11 +429,13 @@ def main() -> None:
         cursor = next_cursor
         page += 1
         if page % 10 == 0:
+            apply_manual(table)
             save_checkpoint(args.output, table, args.cursor_file, cursor)
             print(f"[page {page}] checkpoint saved: {len(table)} packages (cursor={cursor})")
 
         time.sleep(1.1)
 
+    apply_manual(table)
     save_checkpoint(args.output, table, args.cursor_file, cursor)
     print(f"Saved {len(table)} total mappings to {args.output} (cursor={cursor})")
 
