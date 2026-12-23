@@ -1,0 +1,124 @@
+name: Accounting Bot
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  pull-requests: write
+  issues: write
+  checks: read
+
+jobs:
+  accounting-report:
+    name: Accounting / report
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate and publish PR accounting report
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const prNumber = context.payload.pull_request.number;
+
+            const { data: pr } = await github.rest.pulls.get({
+              owner,
+              repo,
+              pull_number: prNumber,
+            });
+
+            const checkRuns = await github.paginate(github.rest.checks.listForRef, {
+              owner,
+              repo,
+              ref: pr.head.sha,
+              per_page: 100,
+            });
+
+            const relevantChecks = checkRuns.filter((c) => c.name !== "Accounting / report");
+            let passed = 0;
+            let failed = 0;
+            let pending = 0;
+            let other = 0;
+
+            for (const run of relevantChecks) {
+              if (run.status !== "completed") {
+                pending += 1;
+              } else if (["success", "neutral", "skipped"].includes(run.conclusion)) {
+                passed += 1;
+              } else if (["failure", "timed_out", "action_required", "startup_failure"].includes(run.conclusion)) {
+                failed += 1;
+              } else {
+                other += 1;
+              }
+            }
+
+            const totalChecks = relevantChecks.length;
+            const checkRows = relevantChecks.length
+              ? relevantChecks
+                  .map((c) => {
+                    const state = c.status === "completed" ? (c.conclusion || "completed") : c.status;
+                    return `- \`${c.name}\`: \`${state}\``;
+                  })
+                  .join("\n")
+              : "- No CI check runs reported yet.";
+
+            let cfoNote = "All reported CI checks passed. Books are balanced for review.";
+            if (failed > 0) {
+              cfoNote = `⚠️ ${failed} CI check(s) failed. Investigate before merging.`;
+            } else if (pending > 0) {
+              cfoNote = `⏳ ${pending} CI check(s) still pending. Final audit awaits completion.`;
+            } else if (other > 0) {
+              cfoNote = `ℹ️ ${other} CI check(s) ended with a non-standard state (cancelled or stale).`;
+            }
+
+            const timestamp = new Date().toISOString();
+            const marker = "<!-- apt-everywhere-accounting-bot -->";
+            const body = [
+              marker,
+              "### 🧾 apt-everywhere Accounting Report",
+              "",
+              "| Item | Total |",
+              "|---|---:|",
+              `| Files changed | ${pr.changed_files} |`,
+              `| Lines added | +${pr.additions} |`,
+              `| Lines deleted | -${pr.deletions} |`,
+              `| Commits | ${pr.commits} |`,
+              `| CI checks | ${totalChecks} |`,
+              `| Passed | ${passed} |`,
+              `| Failed | ${failed} |`,
+              `| Pending | ${pending} |`,
+              `| Other | ${other} |`,
+              "",
+              "### Check Runs",
+              checkRows,
+              "",
+              "### CFO Notes",
+              "",
+              cfoNote,
+              "",
+              `*Report timestamp: \`${timestamp}\` · Automated report by apt-everywhere Accounting Bot.*`,
+            ].join("\n");
+
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner,
+              repo,
+              issue_number: prNumber,
+              per_page: 100,
+            });
+
+            const existing = comments.find((c) => c.body && c.body.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner,
+                repo,
+                comment_id: existing.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner,
+                repo,
+                issue_number: prNumber,
+                body,
+              });
+            }
