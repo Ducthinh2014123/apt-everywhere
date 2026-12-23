@@ -12,14 +12,25 @@ export async function onRequestGet(context) {
   if (missingDb) return jsonResponse({ user: { id: session.uid, username: session.username, karma: 1 } });
 
   const row = await env.FORUM_DB.prepare(
-    "SELECT id, username, karma, role, banned_until FROM users WHERE id = ? LIMIT 1"
+    "SELECT id, username, karma, role, banned_until, ban_reason FROM users WHERE id = ? LIMIT 1"
   )
     .bind(session.uid)
     .first();
 
-  const now = Math.floor(Date.now() / 1000);
-  if (!row || row.banned_until === -1 || (row.banned_until && row.banned_until > now)) {
+  if (!row) {
     return jsonResponse({ user: null });
+  }
+
+  const now = Math.floor(Date.now() / 1000);
+  if (row.banned_until === -1 || (row.banned_until && row.banned_until > now)) {
+    return jsonResponse({
+      user: null,
+      ban: {
+        username: row.username,
+        reason: row.ban_reason || "",
+        banned_until: row.banned_until,
+      },
+    });
   }
 
   return jsonResponse({

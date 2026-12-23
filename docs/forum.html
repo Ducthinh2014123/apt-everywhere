@@ -610,7 +610,7 @@
         </div>
         <div class="field" id="banCustomField" style="display:none;">
           <label for="banCustomDays">Custom days</label>
-          <input id="banCustomDays" type="number" min="1" max="36500" placeholder="e.g. 14">
+          <input id="banCustomDays" type="number" min="1" placeholder="e.g. 14">
         </div>
         <div class="field">
           <label for="banReason">Reason (optional)</label>
@@ -618,6 +618,31 @@
         </div>
         <button type="submit" class="btn-primary" id="banSubmitBtn">Confirm ban</button>
       </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="bannedModal" role="alertdialog" aria-modal="true" aria-labelledby="bannedTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="bannedTitle">Account suspended</h2>
+      </div>
+      <p style="margin:0 0 12px; color:var(--text-secondary); font-size:13px;">
+        Your account <span class="mono" id="bannedUser"></span> is currently suspended from posting, commenting, and voting.
+      </p>
+      <div style="background:var(--bg); border:1px solid var(--hairline); border-radius:6px; padding:12px; font-size:13px; margin-bottom:16px;">
+        <div style="margin-bottom:8px;">
+          <span style="color:var(--text-muted); display:block; font-size:11px;">Reason</span>
+          <span id="bannedReasonText" style="color:var(--text);">No reason specified</span>
+        </div>
+        <div>
+          <span style="color:var(--text-muted); display:block; font-size:11px;">Duration</span>
+          <span id="bannedUntilText" class="mono" style="color:var(--text);"></span>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" class="btn-ghost" id="bannedLogoutBtn">Log out</button>
+        <button type="button" class="btn-primary" id="bannedOkBtn">Okay</button>
+      </div>
     </div>
   </div>
 
@@ -760,6 +785,11 @@
           });
           const data = await res.json();
           if (!res.ok) {
+            if (data.ban) {
+              closeModal();
+              showBannedModal(data.ban);
+              return;
+            }
             if (data.requiresSha256 && authMode === "login") {
               sha256Field.style.display = "block";
               authSha256.required = true;
@@ -783,11 +813,40 @@
         }
       });
 
+      const bannedModal = document.getElementById("bannedModal");
+      const bannedUserEl = document.getElementById("bannedUser");
+      const bannedReasonEl = document.getElementById("bannedReasonText");
+      const bannedUntilEl = document.getElementById("bannedUntilText");
+
+      function showBannedModal(ban) {
+        if (!ban) return;
+        bannedUserEl.textContent = ban.username || "";
+        bannedReasonEl.textContent = ban.reason || "No reason specified";
+        bannedUntilEl.textContent = ban.banned_until === -1
+          ? "Permanent"
+          : `Until ${new Date(ban.banned_until * 1000).toISOString().slice(0, 16).replace("T", " ")} UTC`;
+        bannedModal.classList.add("is-open");
+      }
+
+      document.getElementById("bannedOkBtn").addEventListener("click", () => {
+        bannedModal.classList.remove("is-open");
+      });
+
+      document.getElementById("bannedLogoutBtn").addEventListener("click", async () => {
+        await fetch("/api/forum/logout", { method: "POST" });
+        currentUser = null;
+        bannedModal.classList.remove("is-open");
+        renderAuthBar();
+      });
+
       async function fetchSession() {
         try {
           const res = await fetch("/api/forum/session");
           const data = await res.json();
           currentUser = data.user || null;
+          if (data.ban) {
+            showBannedModal(data.ban);
+          }
         } catch {
           currentUser = null;
         }

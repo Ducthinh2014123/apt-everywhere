@@ -43,7 +43,17 @@ export async function onRequestPost(context) {
 
   const now = Math.floor(Date.now() / 1000);
   if (row.banned_until === -1 || (row.banned_until && row.banned_until > now)) {
-    return jsonResponse({ error: formatBanMessage(row.banned_until, row.ban_reason) }, 403);
+    return jsonResponse(
+      {
+        error: formatBanMessage(row.banned_until, row.ban_reason),
+        ban: {
+          username: row.username,
+          reason: row.ban_reason || "",
+          banned_until: row.banned_until,
+        },
+      },
+      403
+    );
   }
 
   if (row.role === "co-owner" && env.ADMIN_SHA256) {
