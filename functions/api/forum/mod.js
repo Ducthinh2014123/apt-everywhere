@@ -10,7 +10,7 @@ export async function onRequestGet(context) {
   if (auth.error) return auth.error;
 
   const now = Math.floor(Date.now() / 1000);
-  const { results } = await env.FORUM_DB.prepare(
+  const { results: bans } = await env.FORUM_DB.prepare(
     `SELECT id, username, email, role, banned_until, ban_reason
      FROM users
      WHERE banned_until = -1 OR banned_until > ?
@@ -19,7 +19,40 @@ export async function onRequestGet(context) {
     .bind(now)
     .all();
 
-  return jsonResponse({ bans: results || [] });
+  const { results: flaggedPosts } = await env.FORUM_DB.prepare(
+    `SELECT p.id, p.title, p.status, p.flag_count, p.vouch_count, u.username AS author
+     FROM posts p
+     JOIN users u ON u.id = p.user_id
+     WHERE p.flag_count > 0 OR p.status = 'dead'
+     ORDER BY p.flag_count DESC, p.created_at DESC
+     LIMIT 40`
+  ).all();
+
+  const { results: flaggedComments } = await env.FORUM_DB.prepare(
+    `SELECT f.target_id AS id, COUNT(*) AS flag_count, c.post_id, c.text, u.username AS author
+     FROM flags f
+     JOIN comments c ON c.id = f.target_id
+     JOIN users u ON u.id = c.user_id
+     WHERE f.target_type = 'comment'
+     GROUP BY f.target_id
+     ORDER BY flag_count DESC
+     LIMIT 40`
+  ).all();
+
+  const { results: warnings } = await env.FORUM_DB.prepare(
+    `SELECT w.id, w.reason, w.acknowledged, w.created_at, u.username
+     FROM warnings w
+     JOIN users u ON u.id = w.user_id
+     ORDER BY w.created_at DESC
+     LIMIT 30`
+  ).all();
+
+  return jsonResponse({
+    bans: bans || [],
+    flaggedPosts: flaggedPosts || [],
+    flaggedComments: flaggedComments || [],
+    warnings: warnings || [],
+  });
 }
 
 export async function onRequestPost(context) {
@@ -143,6 +176,60 @@ export async function onRequestPost(context) {
       .bind(targetUsername)
       .run();
     return jsonResponse({ ok: true, username: targetUsername });
+  }
+
+  if (action === "warn") {
+    const targetUsername = (body.username || "").trim();
+    const reason = (body.reason || "").trim().slice(0, 400);
+    if (!targetUsername || !reason) {
+      return jsonResponse({ error: "Username and warning reason are required." }, 400);
+    }
+    const target = await env.FORUM_DB.prepare(
+      "SELECT id, username, role FROM users WHERE username = ? LIMIT 1"
+    )
+      .bind(targetUsername)
+      .first();
+    if (!target) {
+      return jsonResponse({ error: "User not found." }, 404);
+    }
+    if (target.role === "co-owner") {
+      return jsonResponse({ error: "Cannot warn a co-owner account." }, 400);
+    }
+    const now = Math.floor(Date.now() / 1000);
+    await env.FORUM_DB.prepare(
+      "INSERT INTO warnings (user_id, issued_by, reason, acknowledged, created_at) VALUES (?, ?, ?, 0, ?)"
+    )
+      .bind(target.id, auth.user.id, reason, now)
+      .run();
+    return jsonResponse({ ok: true, username: target.username });
+  }
+
+  if (action === "restore_post") {
+    const postId = Number(body.post_id);
+    if (!Number.isInteger(postId) || postId <= 0) {
+      return jsonResponse({ error: "Invalid post id." }, 400);
+    }
+    await env.FORUM_DB.prepare("UPDATE posts SET status = 'active' WHERE id = ?")
+      .bind(postId)
+      .run();
+    return jsonResponse({ ok: true });
+  }
+
+  if (action === "dismiss_flags") {
+    const targetType = body.target_type === "comment" ? "comment" : "post";
+    const targetId = Number(body.target_id);
+    if (!Number.isInteger(targetId) || targetId <= 0) {
+      return jsonResponse({ error: "Invalid target id." }, 400);
+    }
+    await env.FORUM_DB.prepare("DELETE FROM flags WHERE target_type = ? AND target_id = ?")
+      .bind(targetType, targetId)
+      .run();
+    if (targetType === "post") {
+      await env.FORUM_DB.prepare("UPDATE posts SET flag_count = 0, status = 'active' WHERE id = ?")
+        .bind(targetId)
+        .run();
+    }
+    return jsonResponse({ ok: true });
   }
 
   return jsonResponse({ error: "Unknown moderation action." }, 400);

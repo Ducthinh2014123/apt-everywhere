@@ -1,7 +1,7 @@
 import { jsonResponse } from "../../_lib/auth.js";
 import { getActiveUser, getForumSession, readJsonBody, requireDb } from "../../_lib/forum.js";
 
-const VALID_CATEGORIES = new Set(["story", "ask", "show", "jobs"]);
+const VALID_CATEGORIES = new Set(["story", "ask", "show", "tell", "jobs"]);
 
 export async function onRequestGet(context) {
   const { request, env } = context;
@@ -9,36 +9,74 @@ export async function onRequestGet(context) {
   if (missingDb) return missingDb;
 
   const url = new URL(request.url);
-  const tab = (url.searchParams.get("tab") || "new").toLowerCase();
+  const tab = (url.searchParams.get("tab") || "top").toLowerCase();
+  const search = (url.searchParams.get("q") || "").trim();
+  const showDead = url.searchParams.get("showdead") === "1";
   const session = await getForumSession(request, env);
   const uid = session ? session.uid : 0;
+  const now = Math.floor(Date.now() / 1000);
 
   let query = `
-    SELECT p.id, p.category, p.title, p.url, p.text, p.points, p.comment_count, p.pinned, p.locked, p.created_at,
+    SELECT p.id, p.category, p.title, p.url, p.text, p.points, p.comment_count,
+           p.pinned, p.locked, p.status, p.flag_count, p.vouch_count, p.created_at,
            u.username AS author, u.role AS author_role,
-           EXISTS(SELECT 1 FROM votes v WHERE v.post_id = p.id AND v.user_id = ?) AS voted
+           EXISTS(SELECT 1 FROM votes v WHERE v.post_id = p.id AND v.user_id = ?) AS voted,
+           EXISTS(SELECT 1 FROM favorites f WHERE f.post_id = p.id AND f.user_id = ?) AS favorited,
+           EXISTS(SELECT 1 FROM flags fl WHERE fl.target_type = 'post' AND fl.target_id = p.id AND fl.user_id = ?) AS flagged,
+           EXISTS(SELECT 1 FROM vouches vc WHERE vc.post_id = p.id AND vc.user_id = ?) AS vouched
     FROM posts p
     JOIN users u ON u.id = p.user_id
   `;
-  const params = [uid];
+  const params = [uid, uid, uid, uid];
+  const where = [];
 
-  if (tab === "ask" || tab === "show" || tab === "jobs") {
-    query += " WHERE p.category = ?";
+  if (!showDead) {
+    where.push("p.status = 'active'");
+  }
+  if (uid > 0 && tab !== "favorites") {
+    where.push("NOT EXISTS(SELECT 1 FROM hidden_posts h WHERE h.post_id = p.id AND h.user_id = ?)");
+    params.push(uid);
+  }
+
+  if (tab === "ask" || tab === "show" || tab === "tell" || tab === "jobs") {
+    where.push("p.category = ?");
     params.push(tab);
   } else if (tab === "past") {
-    const cutoff = Math.floor(Date.now() / 1000) - 86400;
-    query += " WHERE p.created_at < ?";
-    params.push(cutoff);
+    where.push("p.created_at < ?");
+    params.push(now - 86400);
+  } else if (tab === "noobstories") {
+    where.push("u.karma <= 5");
   } else if (tab === "threads") {
     if (!session) {
       return jsonResponse({ posts: [], requiresAuth: true });
     }
-    query += " WHERE p.user_id = ? OR EXISTS(SELECT 1 FROM comments c WHERE c.post_id = p.id AND c.user_id = ?)";
+    where.push("(p.user_id = ? OR EXISTS(SELECT 1 FROM comments c WHERE c.post_id = p.id AND c.user_id = ?))");
     params.push(uid, uid);
+  } else if (tab === "favorites") {
+    if (!session) {
+      return jsonResponse({ posts: [], requiresAuth: true });
+    }
+    where.push("EXISTS(SELECT 1 FROM favorites f WHERE f.post_id = p.id AND f.user_id = ?)");
+    params.push(uid);
   }
 
-  if (tab === "past") {
+  if (search) {
+    where.push("(p.title LIKE ? OR COALESCE(p.text, '') LIKE ?)");
+    const pat = `%${search}%`;
+    params.push(pat, pat);
+  }
+
+  if (where.length) {
+    query += " WHERE " + where.join(" AND ");
+  }
+
+  if (tab === "top") {
+    query += " ORDER BY p.pinned DESC, (p.points * 1000000.0) / (((? - p.created_at) / 3600.0 + 2.0) * ((? - p.created_at) / 3600.0 + 2.0)) DESC LIMIT 60";
+    params.push(now, now);
+  } else if (tab === "best" || tab === "past") {
     query += " ORDER BY p.pinned DESC, p.points DESC, p.created_at DESC LIMIT 60";
+  } else if (tab === "active") {
+    query += " ORDER BY p.pinned DESC, p.comment_count DESC, p.created_at DESC LIMIT 60";
   } else {
     query += " ORDER BY p.pinned DESC, p.created_at DESC LIMIT 60";
   }
@@ -94,6 +132,7 @@ export async function onRequestPost(context) {
     const lower = title.toLowerCase();
     if (lower.startsWith("ask ")) category = "ask";
     else if (lower.startsWith("show ")) category = "show";
+    else if (lower.startsWith("tell ")) category = "tell";
   }
 
   const now = Math.floor(Date.now() / 1000);

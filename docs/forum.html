@@ -512,7 +512,9 @@
           <span>apt-everywhere</span>
         </a>
         <nav class="hn-nav" aria-label="Forum navigation">
-          <button type="button" data-tab="new" class="is-active">new</button>
+          <button type="button" data-tab="top" class="is-active">top</button>
+          <span class="sep">|</span>
+          <button type="button" data-tab="new">new</button>
           <span class="sep">|</span>
           <button type="button" data-tab="threads">threads</button>
           <span class="sep">|</span>
@@ -523,6 +525,8 @@
           <button type="button" data-tab="ask">ask</button>
           <span class="sep">|</span>
           <button type="button" data-tab="show">show</button>
+          <span class="sep">|</span>
+          <button type="button" data-tab="tell">tell</button>
           <span class="sep">|</span>
           <button type="button" data-tab="jobs">jobs</button>
           <span class="sep">|</span>
@@ -541,8 +545,16 @@
     </main>
 
     <footer class="footer">
-      <div>apt-everywhere forum · Layout inspired by <a href="https://news.ycombinator.com" target="_blank" rel="noreferrer">Hacker News</a>, thank you</div>
+      <div style="display:flex; align-items:center; flex-wrap:wrap; gap:10px;">
+        <span>apt-everywhere forum · Layout inspired by <a href="https://news.ycombinator.com" target="_blank" rel="noreferrer">Hacker News</a>, thank you</span>
+        <form id="searchForm" style="display:inline-flex; gap:6px; align-items:center;">
+          <input id="searchInput" type="search" placeholder="Search" aria-label="Search posts" style="background:var(--surface); border:1px solid var(--hairline-strong); border-radius:4px; padding:3px 8px; color:var(--text); font-size:12px; width:150px;">
+        </form>
+      </div>
       <div>
+        <button type="button" data-static="guidelines">Guidelines</button> ·
+        <button type="button" data-static="faq">FAQ</button> ·
+        <button type="button" data-static="lists">Lists</button> ·
         <a href="https://apt-everywhere.cc.cd">Home</a> ·
         <a href="https://github.com/Ducthinh2014123/apt-everywhere" target="_blank" rel="noreferrer">GitHub</a>
       </div>
@@ -646,6 +658,45 @@
     </div>
   </div>
 
+  <div class="modal-backdrop" id="warnIssueModal" role="dialog" aria-modal="true" aria-labelledby="warnIssueTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="warnIssueTitle">Warn user</h2>
+        <button type="button" class="btn-ghost" id="closeWarnIssueBtn" aria-label="Close">Close</button>
+      </div>
+      <div id="warnIssueError" class="status-banner is-error" style="display:none;"></div>
+      <form id="warnIssueForm">
+        <div class="field">
+          <label for="warnUsername">Username</label>
+          <input id="warnUsername" type="text" required minlength="3" maxlength="24">
+        </div>
+        <div class="field">
+          <label for="warnReason">Warning message</label>
+          <textarea id="warnReason" required maxlength="400" placeholder="Please follow the community guidelines..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary">Send warning</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="warningNoticeModal" role="alertdialog" aria-modal="true" aria-labelledby="warningNoticeTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="warningNoticeTitle">Account warning</h2>
+      </div>
+      <p style="margin:0 0 12px; color:var(--text-secondary); font-size:13px;">
+        A moderator issued a warning on your account.
+      </p>
+      <div style="background:var(--bg); border:1px solid var(--hairline); border-radius:6px; padding:12px; font-size:13px; margin-bottom:16px;">
+        <span style="color:var(--text-muted); display:block; font-size:11px; margin-bottom:4px;">Reason</span>
+        <span id="warningNoticeReason" style="color:var(--text);"></span>
+      </div>
+      <div style="display:flex; justify-content:flex-end;">
+        <button type="button" class="btn-primary" id="warningAckBtn">Acknowledge</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
       const board = document.getElementById("board");
@@ -665,7 +716,8 @@
 
       let currentUser = null;
       let authMode = "login";
-      let currentTab = "new";
+      let currentTab = "top";
+      let activeWarningId = null;
 
       function esc(str) {
         return String(str || "")
@@ -715,9 +767,10 @@
 
         if (currentUser) {
           authBar.innerHTML =
-            `<span class="mono">${esc(currentUser.username)} (${currentUser.karma})</span>${roleBadge(currentUser.role)}` +
+            `<button type="button" class="mono" data-user="${esc(currentUser.username)}">${esc(currentUser.username)}</button> <span class="mono">(${currentUser.karma})</span>${roleBadge(currentUser.role)}` +
             `<span class="sep">|</span>` +
             `<button type="button" id="logoutBtn">logout</button>`;
+          authBar.querySelector("[data-user]").addEventListener("click", () => loadUser(currentUser.username));
           document.getElementById("logoutBtn").addEventListener("click", async () => {
             await fetch("/api/forum/logout", { method: "POST" });
             currentUser = null;
@@ -839,6 +892,21 @@
         renderAuthBar();
       });
 
+      const warningNoticeModal = document.getElementById("warningNoticeModal");
+      const warningNoticeReason = document.getElementById("warningNoticeReason");
+
+      document.getElementById("warningAckBtn").addEventListener("click", async () => {
+        if (activeWarningId) {
+          await fetch("/api/forum/interact", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "ack_warning", warning_id: activeWarningId }),
+          });
+          activeWarningId = null;
+        }
+        warningNoticeModal.classList.remove("is-open");
+      });
+
       async function fetchSession() {
         try {
           const res = await fetch("/api/forum/session");
@@ -846,6 +914,10 @@
           currentUser = data.user || null;
           if (data.ban) {
             showBannedModal(data.ban);
+          } else if (data.warning) {
+            activeWarningId = data.warning.id;
+            warningNoticeReason.textContent = data.warning.reason;
+            warningNoticeModal.classList.add("is-open");
           }
         } catch {
           currentUser = null;
@@ -853,11 +925,17 @@
         renderAuthBar();
       }
 
-      async function loadTab(tab) {
+      async function loadTab(tab, extraParams = {}) {
         setActiveTab(tab);
         const url = new URL(window.location.href);
         url.searchParams.delete("id");
+        url.searchParams.delete("user");
+        url.searchParams.delete("page");
         url.searchParams.set("tab", tab);
+        if (extraParams.q) url.searchParams.set("q", extraParams.q);
+        else url.searchParams.delete("q");
+        if (extraParams.showdead) url.searchParams.set("showdead", "1");
+        else url.searchParams.delete("showdead");
         window.history.replaceState({}, "", url.toString());
 
         if (tab === "submit") {
@@ -883,17 +961,20 @@
         }
 
         board.innerHTML = `<div class="empty-state">Loading posts...</div>`;
-        const res = await fetch(`/api/forum/posts?tab=${encodeURIComponent(tab)}`);
+        const qs = new URLSearchParams({ tab });
+        if (extraParams.q) qs.set("q", extraParams.q);
+        if (extraParams.showdead) qs.set("showdead", "1");
+        const res = await fetch(`/api/forum/posts?${qs.toString()}`);
         const data = await res.json();
         if (!res.ok) {
           board.innerHTML = `<div class="status-banner is-error">${esc(data.error || "Failed to load posts.")}</div>`;
           return;
         }
         if (data.requiresAuth) {
-          board.innerHTML = `<div class="empty-state">Log in to view your threads.</div>`;
+          board.innerHTML = `<div class="empty-state">Log in to view this list.</div>`;
           return;
         }
-        renderPostList(data.posts || [], tab);
+        renderPostList(data.posts || [], extraParams.q ? `search "${extraParams.q}"` : tab);
       }
 
       function renderPostList(posts, tab) {
@@ -913,11 +994,22 @@
             : "";
           const pinHtml = p.pinned ? `<span class="post-tag">pinned</span>` : "";
           const lockHtml = p.locked ? `<span class="post-tag">locked</span>` : "";
+          const deadHtml = p.status === "dead" ? `<span class="post-tag" style="color:var(--danger); background:rgba(229,107,111,0.12);">dead</span>` : "";
+
+          const userActions = currentUser
+            ? ` | <button type="button" data-interact="hide" data-post-id="${p.id}">hide</button>` +
+              ` · <button type="button" data-interact="${p.favorited ? "unfavorite" : "favorite"}" data-post-id="${p.id}">${p.favorited ? "unfav" : "favorite"}</button>` +
+              ` · <button type="button" data-flag-post="${p.id}">${p.flagged ? "flagged" : "flag"}</button>` +
+              (p.status === "dead" ? ` · <button type="button" data-interact="vouch" data-post-id="${p.id}">${p.vouched ? "vouched" : "vouch"}</button>` : "")
+            : "";
+
           const modActions = isCoOwner()
             ? ` | <button type="button" data-mod-action="${p.pinned ? "unpin" : "pin"}" data-post-id="${p.id}">${p.pinned ? "unpin" : "pin"}</button>` +
               ` · <button type="button" data-mod-action="${p.locked ? "unlock" : "lock"}" data-post-id="${p.id}">${p.locked ? "unlock" : "lock"}</button>` +
               ` · <button type="button" data-mod-action="delete_post" data-post-id="${p.id}">delete</button>` +
-              (p.author_role !== "co-owner" ? ` · <button type="button" data-ban-user="${esc(p.author)}">ban</button>` : "")
+              (p.author_role !== "co-owner"
+                ? ` · <button type="button" data-warn-user="${esc(p.author)}">warn</button> · <button type="button" data-ban-user="${esc(p.author)}">ban</button>`
+                : "")
             : "";
 
           return `
@@ -930,11 +1022,13 @@
                   ${domainHtml}
                   ${pinHtml}
                   ${lockHtml}
+                  ${deadHtml}
                   ${tagHtml}
                 </div>
                 <div class="post-meta">
-                  <span class="mono">${p.points}</span> ${p.points === 1 ? "point" : "points"} by ${esc(p.author)}${roleBadge(p.author_role)} · ${timeAgo(p.created_at)} |
-                  <button type="button" data-item="${p.id}">${p.comment_count} ${p.comment_count === 1 ? "comment" : "comments"}</button>${modActions}
+                  <span class="mono">${p.points}</span> ${p.points === 1 ? "point" : "points"} by
+                  <button type="button" data-user="${esc(p.author)}">${esc(p.author)}</button>${roleBadge(p.author_role)} · ${timeAgo(p.created_at)} |
+                  <button type="button" data-item="${p.id}">${p.comment_count} ${p.comment_count === 1 ? "comment" : "comments"}</button>${userActions}${modActions}
                 </div>
               </div>
             </li>
@@ -943,6 +1037,7 @@
 
         board.innerHTML = `<ol class="post-list">${items}</ol>`;
         bindModActions(board, () => loadTab(currentTab));
+        bindCommonLinks(board, () => loadTab(currentTab));
 
         board.querySelectorAll("button[data-item]").forEach((btn) => {
           btn.addEventListener("click", () => loadItem(Number(btn.dataset.item)));
@@ -1007,7 +1102,7 @@
             <div id="submitError" class="status-banner is-error" style="display:none;"></div>
             <form id="submitForm">
               <div class="field">
-                <label for="postTitle">Title (use "Show AE:" or "Ask AE:" for Show/Ask posts)</label>
+                <label for="postTitle">Title (use "Show AE:", "Ask AE:", or "Tell AE:" prefix)</label>
                 <input id="postTitle" type="text" required minlength="4" maxlength="160" placeholder="Show AE: Use apt commands across 40+ package managers">
               </div>
               <div class="field">
@@ -1016,6 +1111,7 @@
                   <option value="story">News / Link</option>
                   <option value="ask">Ask</option>
                   <option value="show">Show</option>
+                  <option value="tell">Tell</option>
                   <option value="jobs">Jobs</option>
                 </select>
               </div>
@@ -1300,6 +1396,270 @@
         container.querySelectorAll("button[data-ban-user]").forEach((btn) => {
           btn.addEventListener("click", () => openBanModal(btn.dataset.banUser, onRefresh));
         });
+
+        container.querySelectorAll("button[data-warn-user]").forEach((btn) => {
+          btn.addEventListener("click", () => openWarnModal(btn.dataset.warnUser, onRefresh));
+        });
+      }
+
+      function bindCommonLinks(container, onRefresh) {
+        container.querySelectorAll("button[data-user]").forEach((btn) => {
+          btn.addEventListener("click", () => loadUser(btn.dataset.user));
+        });
+
+        container.querySelectorAll("button[data-interact]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            if (!currentUser) {
+              openModal("login");
+              return;
+            }
+            const res = await fetch("/api/forum/interact", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                action: btn.dataset.interact,
+                post_id: Number(btn.dataset.postId),
+              }),
+            });
+            if (res.ok) onRefresh();
+          });
+        });
+
+        container.querySelectorAll("button[data-flag-post]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            if (!currentUser) {
+              openModal("login");
+              return;
+            }
+            const res = await fetch("/api/forum/interact", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                action: "flag",
+                target_type: "post",
+                target_id: Number(btn.dataset.flagPost),
+              }),
+            });
+            if (res.ok) onRefresh();
+          });
+        });
+      }
+
+      const warnIssueModal = document.getElementById("warnIssueModal");
+      const warnIssueForm = document.getElementById("warnIssueForm");
+      const warnIssueError = document.getElementById("warnIssueError");
+      const warnUsernameInput = document.getElementById("warnUsername");
+      const warnReasonInput = document.getElementById("warnReason");
+      let warnRefreshCb = null;
+
+      function openWarnModal(username, onDone) {
+        warnRefreshCb = onDone || null;
+        warnIssueError.style.display = "none";
+        warnUsernameInput.value = username || "";
+        warnReasonInput.value = "";
+        warnIssueModal.classList.add("is-open");
+      }
+
+      document.getElementById("closeWarnIssueBtn").addEventListener("click", () => {
+        warnIssueModal.classList.remove("is-open");
+      });
+
+      warnIssueForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        warnIssueError.style.display = "none";
+        const res = await fetch("/api/forum/mod", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "warn",
+            username: warnUsernameInput.value.trim(),
+            reason: warnReasonInput.value.trim(),
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          warnIssueError.textContent = data.error || "Failed to send warning.";
+          warnIssueError.style.display = "block";
+          return;
+        }
+        warnIssueModal.classList.remove("is-open");
+        if (warnRefreshCb) warnRefreshCb();
+      });
+
+      async function loadUser(username) {
+        setActiveTab("");
+        const url = new URL(window.location.href);
+        url.searchParams.delete("tab");
+        url.searchParams.delete("id");
+        url.searchParams.delete("page");
+        url.searchParams.set("user", username);
+        window.history.replaceState({}, "", url.toString());
+
+        board.innerHTML = `<div class="empty-state">Loading user profile...</div>`;
+        const res = await fetch(`/api/forum/user?username=${encodeURIComponent(username)}`);
+        const data = await res.json();
+        if (!res.ok) {
+          board.innerHTML = `<div class="status-banner is-error">${esc(data.error || "User not found.")}</div>`;
+          return;
+        }
+
+        const prof = data.profile;
+        const isSelf = currentUser && currentUser.username.toLowerCase() === prof.username.toLowerCase();
+        const createdStr = new Date(prof.created_at * 1000).toISOString().slice(0, 10);
+        const postsHtml = (data.posts || []).length
+          ? data.posts.map((p) => `
+              <li class="post-row" style="grid-template-columns: 1fr auto;">
+                <div>
+                  <button type="button" class="post-title" data-item="${p.id}">${esc(p.title)}</button>
+                  <div class="post-meta">${p.points} points · ${p.comment_count} comments · ${timeAgo(p.created_at)}</div>
+                </div>
+              </li>
+            `).join("")
+          : `<div class="empty-state">No submissions yet.</div>`;
+
+        board.innerHTML = `
+          <div class="form-panel">
+            <h2>${esc(prof.username)}${roleBadge(prof.role)}</h2>
+            <div class="post-meta" style="margin-bottom:12px;">
+              Created: <span class="mono">${createdStr}</span> · Karma: <span class="mono">${prof.karma}</span>
+              ${isSelf ? ` · <button type="button" id="openFavoritesBtn" style="text-decoration:underline;">favorites</button>` : ""}
+            </div>
+            ${isSelf ? `
+              <form id="aboutForm">
+                <div class="field">
+                  <label for="aboutText">About</label>
+                  <textarea id="aboutText" maxlength="1000" placeholder="Short bio, distro, or projects...">${esc(prof.about)}</textarea>
+                </div>
+                <button type="submit" class="btn-primary">Update profile</button>
+                <span id="aboutSavedMsg" style="margin-left:8px; font-size:12px; color:var(--accent); display:none;">Saved</span>
+              </form>
+            ` : `<div class="item-body" style="margin-bottom:16px;">${esc(prof.about || "No bio yet.")}</div>`}
+          </div>
+          <div style="margin-top:16px;">
+            <h3 style="margin:0 0 8px; font-size:14px;">Submissions</h3>
+            <ul class="post-list">${postsHtml}</ul>
+          </div>
+        `;
+
+        board.querySelectorAll("button[data-item]").forEach((btn) => {
+          btn.addEventListener("click", () => loadItem(Number(btn.dataset.item)));
+        });
+
+        const favBtn = document.getElementById("openFavoritesBtn");
+        if (favBtn) favBtn.addEventListener("click", () => loadTab("favorites"));
+
+        const aboutForm = document.getElementById("aboutForm");
+        if (aboutForm) {
+          aboutForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const r = await fetch("/api/forum/user", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ about: document.getElementById("aboutText").value }),
+            });
+            if (r.ok) {
+              const msg = document.getElementById("aboutSavedMsg");
+              msg.style.display = "inline";
+              setTimeout(() => { msg.style.display = "none"; }, 2000);
+            }
+          });
+        }
+      }
+
+      function renderStaticPage(page) {
+        setActiveTab("");
+        const url = new URL(window.location.href);
+        url.searchParams.delete("tab");
+        url.searchParams.delete("id");
+        url.searchParams.delete("user");
+        url.searchParams.set("page", page);
+        window.history.replaceState({}, "", url.toString());
+
+        if (page === "guidelines") {
+          board.innerHTML = `
+            <div class="form-panel" style="max-width:680px;">
+              <h2>Guidelines</h2>
+              <p style="color:var(--text-secondary);">Share software, Linux packaging notes, ARM device bring-up updates, and technical discussions.</p>
+              <ul style="color:var(--text-secondary); padding-left:18px; line-height:1.7;">
+                <li><strong>Show AE:</strong> Share something you built or packaged for others to try.</li>
+                <li><strong>Ask AE:</strong> Ask technical, distro, or packaging questions.</li>
+                <li><strong>Tell AE:</strong> Share observations, benchmarks, or project updates.</li>
+                <li>Keep titles factual without clickbait or exclamation marks.</li>
+                <li>Flag spam or abuse; accounts with repeated violations may receive warnings or bans.</li>
+              </ul>
+            </div>
+          `;
+        } else if (page === "faq") {
+          board.innerHTML = `
+            <div class="form-panel" style="max-width:680px;">
+              <h2>FAQ</h2>
+              <p style="color:var(--text-secondary);"><strong>How is ranking calculated?</strong><br>The <code>top</code> feed combines upvotes and post age; <code>new</code> sorts chronologically; <code>best</code> sorts by total points.</p>
+              <p style="color:var(--text-secondary);"><strong>How do flags and vouches work?</strong><br>Posts receiving 3 or more community flags are marked <code>[dead]</code> and hidden from default feeds. Trusted members can vouch on <code>?showdead=1</code> to restore valid posts (2 vouches, or 1 from a co-owner).</p>
+              <p style="color:var(--text-secondary);"><strong>Do I have to use apt-everywhere to post?</strong><br>No. Any technical, Linux, BSD, macOS, or systems topic is welcome.</p>
+            </div>
+          `;
+        } else if (page === "lists") {
+          board.innerHTML = `
+            <div class="form-panel">
+              <h2>Lists</h2>
+              <ul style="color:var(--text-secondary); padding-left:18px; line-height:1.9;">
+                <li><button type="button" class="reply-link" data-list-tab="top">top</button> — Ranked by points and recency</li>
+                <li><button type="button" class="reply-link" data-list-tab="new">new</button> — Most recent submissions</li>
+                <li><button type="button" class="reply-link" data-list-tab="best">best</button> — Highest-voted posts of all time</li>
+                <li><button type="button" class="reply-link" data-list-tab="active">active</button> — Most discussed threads</li>
+                <li><button type="button" class="reply-link" data-list-tab="favorites">favorites</button> — Your bookmarked posts</li>
+                <li><button type="button" class="reply-link" data-list-tab="noobstories">noobstories</button> — Posts from newer contributors</li>
+                <li><button type="button" class="reply-link" id="openLeadersBtn">leaders</button> — Top contributors by karma</li>
+                <li><button type="button" class="reply-link" id="openShowDead">showdead</button> — Include flagged <code>[dead]</code> posts for vouching</li>
+              </ul>
+            </div>
+          `;
+          board.querySelectorAll("button[data-list-tab]").forEach((b) => {
+            b.addEventListener("click", () => loadTab(b.dataset.listTab));
+          });
+          document.getElementById("openLeadersBtn").addEventListener("click", () => loadLeaders());
+          document.getElementById("openShowDead").addEventListener("click", () => loadTab("new", { showdead: true }));
+        }
+      }
+
+      async function loadLeaders() {
+        setActiveTab("");
+        const url = new URL(window.location.href);
+        url.searchParams.delete("tab");
+        url.searchParams.delete("id");
+        url.searchParams.delete("user");
+        url.searchParams.set("page", "leaders");
+        window.history.replaceState({}, "", url.toString());
+
+        board.innerHTML = `<div class="empty-state">Loading leaders...</div>`;
+        const res = await fetch("/api/forum/user?leaders=1");
+        const data = await res.json();
+        if (!res.ok) {
+          board.innerHTML = `<div class="status-banner is-error">${esc(data.error || "Failed to load leaders.")}</div>`;
+          return;
+        }
+        const leaders = data.leaders || [];
+        const rows = leaders.length
+          ? leaders.map((u, idx) => `
+              <li class="post-row" style="grid-template-columns: 32px 1fr auto;">
+                <span class="post-rank">${idx + 1}.</span>
+                <div>
+                  <button type="button" class="post-title" data-user="${esc(u.username)}">${esc(u.username)}</button>${roleBadge(u.role)}
+                </div>
+                <span class="mono" style="color:var(--text-secondary);">${u.karma} karma</span>
+              </li>
+            `).join("")
+          : `<div class="empty-state">No users yet.</div>`;
+
+        board.innerHTML = `
+          <div class="form-panel" style="max-width:100%;">
+            <h2>Leaders</h2>
+            <ol class="post-list">${rows}</ol>
+          </div>
+        `;
+        board.querySelectorAll("button[data-user]").forEach((btn) => {
+          btn.addEventListener("click", () => loadUser(btn.dataset.user));
+        });
       }
 
       async function renderModTab() {
@@ -1315,6 +1675,9 @@
           return;
         }
         const bans = data.bans || [];
+        const flaggedPosts = data.flaggedPosts || [];
+        const flaggedComments = data.flaggedComments || [];
+
         const banRows = bans.length
           ? bans.map((b) => {
               const untilText = b.banned_until === -1
@@ -1335,13 +1698,61 @@
             }).join("")
           : `<div class="empty-state">No active bans.</div>`;
 
+        const flagPostRows = flaggedPosts.length
+          ? flaggedPosts.map((fp) => `
+              <li class="post-row" style="grid-template-columns: 1fr auto;">
+                <div>
+                  <div class="post-title-line">
+                    <span class="post-title">${esc(fp.title)}</span>
+                    <span class="post-tag">${esc(fp.status)}</span>
+                    <span class="post-domain">flags: ${fp.flag_count} · vouches: ${fp.vouch_count}</span>
+                  </div>
+                  <div class="post-meta">by ${esc(fp.author)}</div>
+                </div>
+                <div style="display:flex; gap:6px;">
+                  <button type="button" class="btn-ghost" data-dismiss-post="${fp.id}">dismiss</button>
+                  <button type="button" class="btn-ghost" data-mod-action="delete_post" data-post-id="${fp.id}">delete</button>
+                </div>
+              </li>
+            `).join("")
+          : `<div class="empty-state">No flagged posts.</div>`;
+
+        const flagCommentRows = flaggedComments.length
+          ? flaggedComments.map((fc) => `
+              <li class="post-row" style="grid-template-columns: 1fr auto;">
+                <div>
+                  <div class="post-title-line">
+                    <span class="post-title">${esc(fc.text.slice(0, 120))}</span>
+                    <span class="post-domain">flags: ${fc.flag_count}</span>
+                  </div>
+                  <div class="post-meta">by ${esc(fc.author)}</div>
+                </div>
+                <div style="display:flex; gap:6px;">
+                  <button type="button" class="btn-ghost" data-dismiss-comment="${fc.id}">dismiss</button>
+                  <button type="button" class="btn-ghost" data-mod-action="delete_comment" data-comment-id="${fc.id}">delete</button>
+                </div>
+              </li>
+            `).join("")
+          : `<div class="empty-state">No flagged comments.</div>`;
+
         board.innerHTML = `
           <div class="form-panel">
             <h2>Moderation</h2>
             <p style="color:var(--text-secondary); margin:0 0 12px; font-size:13px;">
-              Pin, lock, or delete posts and comments inline, or ban/unban accounts below.
+              Issue warnings, review flagged items, or ban/unban accounts.
             </p>
-            <button type="button" class="btn-primary" id="openManualBanBtn">Ban user</button>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn-primary" id="openManualWarnBtn">Warn user</button>
+              <button type="button" class="btn-primary" id="openManualBanBtn">Ban user</button>
+            </div>
+          </div>
+          <div style="margin-top:16px;">
+            <h3 style="margin:0 0 8px; font-size:14px;">Flagged / Dead posts (${flaggedPosts.length})</h3>
+            <ul class="post-list">${flagPostRows}</ul>
+          </div>
+          <div style="margin-top:16px;">
+            <h3 style="margin:0 0 8px; font-size:14px;">Flagged comments (${flaggedComments.length})</h3>
+            <ul class="post-list">${flagCommentRows}</ul>
           </div>
           <div style="margin-top:16px;">
             <h3 style="margin:0 0 8px; font-size:14px;">Active bans (${bans.length})</h3>
@@ -1349,8 +1760,35 @@
           </div>
         `;
 
+        document.getElementById("openManualWarnBtn").addEventListener("click", () => {
+          openWarnModal("", () => renderModTab());
+        });
         document.getElementById("openManualBanBtn").addEventListener("click", () => {
           openBanModal("", () => renderModTab());
+        });
+
+        bindModActions(board, () => renderModTab());
+
+        board.querySelectorAll("button[data-dismiss-post]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            await fetch("/api/forum/mod", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ action: "dismiss_flags", target_type: "post", target_id: Number(btn.dataset.dismissPost) }),
+            });
+            renderModTab();
+          });
+        });
+
+        board.querySelectorAll("button[data-dismiss-comment]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            await fetch("/api/forum/mod", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ action: "dismiss_flags", target_type: "comment", target_id: Number(btn.dataset.dismissComment) }),
+            });
+            renderModTab();
+          });
         });
 
         board.querySelectorAll("button[data-unban]").forEach((btn) => {
@@ -1365,13 +1803,23 @@
         });
       }
 
+      document.getElementById("searchForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const q = document.getElementById("searchInput").value.trim();
+        loadTab("new", { q });
+      });
+
+      document.querySelectorAll("button[data-static]").forEach((btn) => {
+        btn.addEventListener("click", () => renderStaticPage(btn.dataset.static));
+      });
+
       navButtons.forEach((btn) => {
         btn.addEventListener("click", () => loadTab(btn.dataset.tab));
       });
 
       document.querySelector(".hn-brand").addEventListener("click", (e) => {
         e.preventDefault();
-        loadTab("new");
+        loadTab("top");
       });
 
       (async function init() {
@@ -1382,8 +1830,25 @@
           loadItem(itemId);
           return;
         }
-        const tab = params.get("tab") || "new";
-        loadTab(tab);
+        const userParam = params.get("user");
+        if (userParam) {
+          loadUser(userParam);
+          return;
+        }
+        const pageParam = params.get("page");
+        if (pageParam === "leaders") {
+          loadLeaders();
+          return;
+        }
+        if (pageParam) {
+          renderStaticPage(pageParam);
+          return;
+        }
+        const tab = params.get("tab") || "top";
+        loadTab(tab, {
+          q: params.get("q") || "",
+          showdead: params.get("showdead") === "1",
+        });
       })();
     })();
   </script>

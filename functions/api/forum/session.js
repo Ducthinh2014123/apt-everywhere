@@ -33,7 +33,14 @@ export async function onRequestGet(context) {
     });
   }
 
+  const warning = await env.FORUM_DB.prepare(
+    "SELECT id, reason, created_at FROM warnings WHERE user_id = ? AND acknowledged = 0 ORDER BY created_at DESC LIMIT 1"
+  )
+    .bind(row.id)
+    .first();
+
   return jsonResponse({
     user: { id: row.id, username: row.username, karma: row.karma, role: row.role },
+    warning: warning || null,
   });
 }
