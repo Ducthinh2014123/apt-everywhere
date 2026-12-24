@@ -15,8 +15,8 @@ const CACHE_TTL: Duration = Duration::from_secs(7 * 24 * 60 * 60);
 
 pub type MappingTable = HashMap<String, HashMap<String, String>>;
 
-/// Load Tier 1 embedded mappings and merge optional Tier 2 caches
-/// (`remote-mappings.json`, `repology-mappings.json`, `mappings.json`) in append-only mode.
+/// Load Tier 1 embedded mappings and overlay optional Tier 2 caches
+/// (`remote-mappings.json`, `repology-mappings.json`, `mappings.json`) so synced updates override stale embedded entries.
 pub fn load_mappings() -> MappingTable {
     let mut table: MappingTable = serde_json::from_str(EMBEDDED_MAPPINGS).unwrap_or_default();
 
@@ -31,7 +31,7 @@ pub fn load_mappings() -> MappingTable {
                     for (pkg, per_backend) in custom {
                         let entry = table.entry(pkg).or_default();
                         for (backend, target_pkg) in per_backend {
-                            entry.entry(backend).or_insert(target_pkg);
+                            entry.insert(backend, target_pkg);
                         }
                     }
                 }
