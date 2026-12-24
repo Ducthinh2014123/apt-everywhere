@@ -601,6 +601,61 @@
     </div>
   </div>
 
+  <div class="modal-backdrop" id="forgotModal" role="dialog" aria-modal="true" aria-labelledby="forgotTitle">
+    <div class="modal" style="max-width:560px; max-height:90vh; overflow-y:auto;">
+      <div class="modal-head">
+        <h2 id="forgotTitle">Account recovery</h2>
+        <button type="button" class="btn-ghost" id="closeForgotBtn" aria-label="Close">Close</button>
+      </div>
+      <p style="margin:0 0 12px; color:var(--text-secondary); font-size:13px;">
+        Choose one of the two recovery methods below:
+      </p>
+
+      <div style="background:var(--bg); border:1px solid var(--hairline); border-radius:6px; padding:12px; margin-bottom:14px;">
+        <div style="font-weight:600; font-size:13px; margin-bottom:4px;">Method 1: Email admin@zenne-noitu.me</div>
+        <p style="margin:0 0 10px; color:var(--text-secondary); font-size:12px;">
+          Send an email from your registered address using one of the forms below. Replace each <span class="mono">[placeholder]</span> and remove the <span class="mono">[ ]</span> brackets before sending.
+        </p>
+
+        <div style="margin-bottom:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="font-size:12px; color:var(--text-secondary);">Form 1: With SHA-256 key &amp; security answer</strong>
+            <button type="button" class="btn-ghost" id="copyForm1Btn" style="padding:3px 8px; font-size:12px;">Copy Form 1</button>
+          </div>
+          <pre id="forgotForm1" class="mono" style="margin:0; background:var(--surface); border:1px solid var(--hairline-strong); border-radius:6px; padding:10px; font-size:12px; white-space:pre-wrap; color:var(--text-secondary);">Recovery Type: SHA-256 + Security Answer
+Username: [your username]
+SHA-256 Recovery Key: [your 64-char SHA-256 key]
+Security Answer: [your security question answer]
+Recent Activity (upvoted / favorited / hidden post): [one post title, or none]
+Reason for Reset: [brief reason]</pre>
+        </div>
+
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="font-size:12px; color:var(--text-secondary);">Form 2: No SHA-256 key (manual verification)</strong>
+            <button type="button" class="btn-ghost" id="copyForm2Btn" style="padding:3px 8px; font-size:12px;">Copy Form 2</button>
+          </div>
+          <pre id="forgotForm2" class="mono" style="margin:0; background:var(--surface); border:1px solid var(--hairline-strong); border-radius:6px; padding:10px; font-size:12px; white-space:pre-wrap; color:var(--text-secondary);">Recovery Type: Manual Verification (No SHA-256)
+Username: [your username]
+Registered Email: [your registered email]
+Security Question &amp; Answer: [your question and answer, or forgot]
+Account Info: [approximate creation date and current karma]
+Private Activity (favorited / hidden / upvoted posts): [1-2 post titles]
+Public Activity (submitted / commented posts): [1-2 post titles, or none]
+How Access Was Lost: [brief explanation]</pre>
+        </div>
+      </div>
+
+      <div style="background:var(--bg); border:1px solid var(--hairline); border-radius:6px; padding:12px;">
+        <div style="font-weight:600; font-size:13px; margin-bottom:4px;">Method 2: GitHub Pull Request</div>
+        <p style="margin:0 0 10px; color:var(--text-secondary); font-size:12px;">
+          If you have a GitHub account, fork <span class="mono" style="color:var(--text);">Ducthinh2014123/apt-everywhere-recover</span> and follow the steps in <span class="mono">README.md</span> to submit your recovery file via Pull Request.
+        </p>
+        <a class="btn-primary" href="https://github.com/Ducthinh2014123/apt-everywhere-recover" target="_blank" rel="noreferrer" style="display:inline-block;">Open apt-everywhere-recover on GitHub</a>
+      </div>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="banModal" role="dialog" aria-modal="true" aria-labelledby="banTitle">
     <div class="modal">
       <div class="modal-head">
@@ -894,10 +949,17 @@
         authSubmitBtn.textContent = isReg ? "Register" : "Log in";
         authSwitchRow.innerHTML = isReg
           ? `Already have an account? <button type="button" id="toggleAuthMode">Log in</button>`
-          : `No account? <button type="button" id="toggleAuthMode">Create account</button><div style="margin-top:6px; color:var(--text-muted);">Forgot password? Email <span class="mono">admin@zenne-noitu.me</span> with your SHA-256 recovery key.</div>`;
+          : `No account? <button type="button" id="toggleAuthMode">Create account</button> · <button type="button" id="openForgotBtn">Forgot password?</button>`;
         document.getElementById("toggleAuthMode").addEventListener("click", () => {
           openModal(isReg ? "login" : "register");
         });
+        const openForgotBtn = document.getElementById("openForgotBtn");
+        if (openForgotBtn) {
+          openForgotBtn.addEventListener("click", () => {
+            closeModal();
+            document.getElementById("forgotModal").classList.add("is-open");
+          });
+        }
         authModal.classList.add("is-open");
         document.getElementById("authUsername").focus();
       }
@@ -1928,6 +1990,26 @@
       const recoverResultBox = document.getElementById("recoverResultBox");
       const recoverTempPwd = document.getElementById("recoverTempPwd");
       const recoverVerifyBanner = document.getElementById("recoverVerifyBanner");
+      const forgotModal = document.getElementById("forgotModal");
+
+      document.getElementById("closeForgotBtn").addEventListener("click", () => {
+        forgotModal.classList.remove("is-open");
+      });
+      forgotModal.addEventListener("click", (e) => {
+        if (e.target === forgotModal) forgotModal.classList.remove("is-open");
+      });
+      document.getElementById("copyForm1Btn").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(document.getElementById("forgotForm1").textContent);
+          document.getElementById("copyForm1Btn").textContent = "Copied";
+        } catch {}
+      });
+      document.getElementById("copyForm2Btn").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(document.getElementById("forgotForm2").textContent);
+          document.getElementById("copyForm2Btn").textContent = "Copied";
+        } catch {}
+      });
 
       function showRecoveryCodeModal(code) {
         recoveryCodeValue.textContent = code;
