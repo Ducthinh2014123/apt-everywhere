@@ -1,6 +1,6 @@
 [package]
 name = "apt-everywhere"
-version = "0.2.0"
+version = "0.6.0"
 edition = "2021"
 description = "Use apt commands everywhere — translates apt into zypper, pacman, dnf, apk, xbps, brew, winget, pkg, and more (with Debian-style humor)."
 license = "MIT"
