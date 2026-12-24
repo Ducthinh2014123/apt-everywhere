@@ -22,6 +22,8 @@ export async function onRequestPost(context) {
   const username = (body.username || "").trim();
   const email = (body.email || "").trim().toLowerCase();
   const password = body.password || "";
+  const securityQuestion = (body.security_question || "").trim();
+  const securityAnswer = (body.security_answer || "").trim().toLowerCase();
 
   if (!validateUsername(username)) {
     return jsonResponse(
@@ -34,6 +36,12 @@ export async function onRequestPost(context) {
   }
   if (typeof password !== "string" || password.length < 8 || password.length > 128) {
     return jsonResponse({ error: "Password must be between 8 and 128 characters." }, 400);
+  }
+  if (securityQuestion.length < 3 || securityQuestion.length > 120) {
+    return jsonResponse({ error: "Security question must be between 3 and 120 characters." }, 400);
+  }
+  if (securityAnswer.length < 2 || securityAnswer.length > 120) {
+    return jsonResponse({ error: "Security answer must be between 2 and 120 characters." }, 400);
   }
 
   const existing = await env.FORUM_DB.prepare(
@@ -51,12 +59,13 @@ export async function onRequestPost(context) {
   const recoveryDigest = new Uint8Array(await crypto.subtle.digest("SHA-256", rawRecovery));
   const recoveryCode = Array.from(recoveryDigest, (b) => b.toString(16).padStart(2, "0")).join("");
   const { salt: recSalt, hash: recHash } = await hashPassword(recoveryCode);
+  const { salt: secSalt, hash: secHash } = await hashPassword(securityAnswer);
   const now = Math.floor(Date.now() / 1000);
 
   const result = await env.FORUM_DB.prepare(
-    "INSERT INTO users (username, email, password_hash, password_salt, karma, role, recovery_hash, recovery_salt, must_reset_password, created_at) VALUES (?, ?, ?, ?, 1, 'member', ?, ?, 0, ?)"
+    "INSERT INTO users (username, email, password_hash, password_salt, karma, role, recovery_hash, recovery_salt, security_question, security_answer_hash, security_answer_salt, must_reset_password, created_at) VALUES (?, ?, ?, ?, 1, 'member', ?, ?, ?, ?, ?, 0, ?)"
   )
-    .bind(username, email, hash, salt, recHash, recSalt, now)
+    .bind(username, email, hash, salt, recHash, recSalt, securityQuestion, secHash, secSalt, now)
     .run();
 
   const user = {

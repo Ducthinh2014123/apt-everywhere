@@ -235,12 +235,13 @@ export async function onRequestPost(context) {
   if (action === "verify_recovery") {
     const targetUsername = (body.username || "").trim();
     const recoveryCode = (body.recovery_code || "").trim().toLowerCase();
+    const securityAnswer = (body.security_answer || "").trim().toLowerCase();
     if (!targetUsername) {
       return jsonResponse({ error: "Username is required." }, 400);
     }
 
     const target = await env.FORUM_DB.prepare(
-      "SELECT id, username, email, role, recovery_hash, recovery_salt FROM users WHERE username = ? LIMIT 1"
+      "SELECT id, username, email, role, recovery_hash, recovery_salt, security_question, security_answer_hash, security_answer_salt FROM users WHERE username = ? LIMIT 1"
     )
       .bind(targetUsername)
       .first();
@@ -252,25 +253,56 @@ export async function onRequestPost(context) {
       return jsonResponse({ error: "Cannot recover a co-owner account." }, 400);
     }
 
-    if (!recoveryCode) {
-      return jsonResponse({
-        ok: true,
-        username: target.username,
-        email: target.email,
-        has_recovery_key: Boolean(target.recovery_hash),
-        matched: null,
-      });
+    let matched = null;
+    if (recoveryCode) {
+      if (!target.recovery_hash || !target.recovery_salt) {
+        return jsonResponse({ error: "This account has no SHA-256 recovery key on file." }, 400);
+      }
+      matched = await verifyPassword(recoveryCode, target.recovery_salt, target.recovery_hash);
     }
 
-    if (!target.recovery_hash || !target.recovery_salt) {
-      return jsonResponse({ error: "This account has no SHA-256 recovery key on file." }, 400);
+    let securityAnswerMatched = null;
+    if (securityAnswer) {
+      if (!target.security_answer_hash || !target.security_answer_salt) {
+        securityAnswerMatched = false;
+      } else {
+        securityAnswerMatched = await verifyPassword(
+          securityAnswer,
+          target.security_answer_salt,
+          target.security_answer_hash
+        );
+      }
     }
-    const matched = await verifyPassword(recoveryCode, target.recovery_salt, target.recovery_hash);
+
+    const { results: hiddenPosts } = await env.FORUM_DB.prepare(
+      "SELECT p.title FROM hidden_posts h JOIN posts p ON p.id = h.post_id WHERE h.user_id = ? ORDER BY h.created_at DESC LIMIT 10"
+    )
+      .bind(target.id)
+      .all();
+
+    const { results: upvotedPosts } = await env.FORUM_DB.prepare(
+      "SELECT p.title FROM votes v JOIN posts p ON p.id = v.post_id WHERE v.user_id = ? ORDER BY v.created_at DESC LIMIT 10"
+    )
+      .bind(target.id)
+      .all();
+
+    const { results: favoritedPosts } = await env.FORUM_DB.prepare(
+      "SELECT p.title FROM favorites f JOIN posts p ON p.id = f.post_id WHERE f.user_id = ? ORDER BY f.created_at DESC LIMIT 10"
+    )
+      .bind(target.id)
+      .all();
+
     return jsonResponse({
       ok: true,
       username: target.username,
       email: target.email,
+      has_recovery_key: Boolean(target.recovery_hash),
       matched,
+      security_question: target.security_question || "",
+      security_answer_matched: securityAnswerMatched,
+      hidden_posts: (hiddenPosts || []).map((r) => r.title),
+      upvoted_posts: (upvotedPosts || []).map((r) => r.title),
+      favorited_posts: (favoritedPosts || []).map((r) => r.title),
     });
   }
 

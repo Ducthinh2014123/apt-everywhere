@@ -581,6 +581,14 @@
           <label for="authPassword">Password</label>
           <input id="authPassword" name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128">
         </div>
+        <div class="field" id="secQuestionField" style="display:none;">
+          <label for="authSecQuestion">Favorite security question (required)</label>
+          <input id="authSecQuestion" name="security_question" type="text" maxlength="120" placeholder="e.g. Favorite Linux distro or first pet?">
+        </div>
+        <div class="field" id="secAnswerField" style="display:none;">
+          <label for="authSecAnswer">Your answer (required)</label>
+          <input id="authSecAnswer" name="security_answer" type="text" maxlength="120" placeholder="Write your own answer">
+        </div>
         <div class="field" id="sha256Field" style="display:none;">
           <label for="authSha256">Admin SHA-256 key</label>
           <input id="authSha256" name="admin_sha256" type="password" autocomplete="off" placeholder="Paste your 64-char SHA-256 key">
@@ -758,6 +766,10 @@
           <label for="recoverSha256">User's SHA-256 recovery key (optional to verify)</label>
           <input id="recoverSha256" type="text" placeholder="Paste 64-char SHA-256 key">
         </div>
+        <div class="field">
+          <label for="recoverSecAnswer">User's security question answer (optional to verify)</label>
+          <input id="recoverSecAnswer" type="text" placeholder="Paste user's answer">
+        </div>
         <div id="recoverVerifyBanner" class="status-banner" style="display:none;"></div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button type="button" class="btn-ghost" id="verifyRecoveryBtn">Verify key / Lookup email</button>
@@ -785,6 +797,10 @@
       const emailField = document.getElementById("emailField");
       const authEmail = document.getElementById("authEmail");
       const authPassword = document.getElementById("authPassword");
+      const secQuestionField = document.getElementById("secQuestionField");
+      const authSecQuestion = document.getElementById("authSecQuestion");
+      const secAnswerField = document.getElementById("secAnswerField");
+      const authSecAnswer = document.getElementById("authSecAnswer");
       const sha256Field = document.getElementById("sha256Field");
       const authSha256 = document.getElementById("authSha256");
       const authSubmitBtn = document.getElementById("authSubmitBtn");
@@ -867,6 +883,10 @@
         authTitle.textContent = isReg ? "Create account" : "Log in";
         emailField.style.display = isReg ? "block" : "none";
         authEmail.required = isReg;
+        secQuestionField.style.display = isReg ? "block" : "none";
+        authSecQuestion.required = isReg;
+        secAnswerField.style.display = isReg ? "block" : "none";
+        authSecAnswer.required = isReg;
         sha256Field.style.display = "none";
         authSha256.required = false;
         authSha256.value = "";
@@ -902,6 +922,8 @@
         };
         if (authMode === "register") {
           payload.email = authEmail.value.trim();
+          payload.security_question = authSecQuestion.value.trim();
+          payload.security_answer = authSecAnswer.value.trim();
         } else if (sha256Field.style.display !== "none") {
           payload.admin_sha256 = authSha256.value.trim();
         }
@@ -1986,6 +2008,7 @@
         recoverVerifyBanner.style.display = "none";
         const username = document.getElementById("recoverUsername").value.trim();
         const recoveryCode = document.getElementById("recoverSha256").value.trim();
+        const securityAnswer = document.getElementById("recoverSecAnswer").value.trim();
         if (!username) {
           recoverUserError.textContent = "Enter a username first.";
           recoverUserError.style.display = "block";
@@ -1994,7 +2017,12 @@
         const res = await fetch("/api/forum/mod", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ action: "verify_recovery", username, recovery_code: recoveryCode }),
+          body: JSON.stringify({
+            action: "verify_recovery",
+            username,
+            recovery_code: recoveryCode,
+            security_answer: securityAnswer,
+          }),
         });
         const data = await res.json();
         if (!res.ok) {
@@ -2002,16 +2030,17 @@
           recoverUserError.style.display = "block";
           return;
         }
-        if (data.matched === true) {
-          recoverVerifyBanner.textContent = `OK: SHA-256 key matches ${data.username} (${data.email}).`;
-          recoverVerifyBanner.style.color = "var(--accent)";
-        } else if (data.matched === false) {
-          recoverVerifyBanner.textContent = `Mismatch: SHA-256 key does NOT match ${data.username}.`;
-          recoverVerifyBanner.style.color = "var(--danger)";
-        } else {
-          recoverVerifyBanner.textContent = `User ${data.username} · Email on file: ${data.email}`;
-          recoverVerifyBanner.style.color = "var(--text-secondary)";
-        }
+        const shaStatus = data.matched === true ? "MATCH" : (data.matched === false ? "MISMATCH" : "not checked");
+        const secStatus = data.security_answer_matched === true ? "MATCH" : (data.security_answer_matched === false ? "MISMATCH" : "not checked");
+        const listStr = (arr) => (arr && arr.length ? arr.map(esc).join(" | ") : "none");
+        recoverVerifyBanner.style.color = "var(--text-secondary)";
+        recoverVerifyBanner.innerHTML =
+          `<div><strong>User:</strong> <span class="mono">${esc(data.username)}</span> (${esc(data.email)})</div>` +
+          `<div><strong>SHA-256 key:</strong> ${shaStatus}</div>` +
+          `<div><strong>Security question:</strong> ${esc(data.security_question || "none set")} (${secStatus})</div>` +
+          `<div><strong>Hidden posts:</strong> ${listStr(data.hidden_posts)}</div>` +
+          `<div><strong>Upvoted posts:</strong> ${listStr(data.upvoted_posts)}</div>` +
+          `<div><strong>Favorited posts:</strong> ${listStr(data.favorited_posts)}</div>`;
         recoverVerifyBanner.style.display = "block";
       });
 
