@@ -697,6 +697,83 @@
     </div>
   </div>
 
+  <div class="modal-backdrop" id="recoveryCodeModal" role="alertdialog" aria-modal="true" aria-labelledby="recoveryCodeTitle">
+    <div class="modal" style="max-width:460px;">
+      <div class="modal-head">
+        <h2 id="recoveryCodeTitle">Save your recovery key</h2>
+      </div>
+      <p style="margin:0 0 12px; color:var(--text-secondary); font-size:13px;">
+        Save this SHA-256 recovery key somewhere safe. If you ever lose your password, email this key to <span class="mono" style="color:var(--text);">admin@zenne-noitu.me</span> to verify your account.
+      </p>
+      <div style="background:var(--bg); border:1px solid var(--hairline-strong); border-radius:6px; padding:10px 12px; margin-bottom:14px;">
+        <code id="recoveryCodeValue" class="mono" style="font-size:12px; word-break:break-all; color:var(--accent);"></code>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" class="btn-ghost" id="copyRecoveryBtn">Copy</button>
+        <button type="button" class="btn-primary" id="closeRecoveryBtn">I saved it</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="resetPasswordModal" role="dialog" aria-modal="true" aria-labelledby="resetPasswordTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="resetPasswordTitle">Set new password</h2>
+        <button type="button" class="btn-ghost" id="closeResetPwdBtn" aria-label="Close">Close</button>
+      </div>
+      <p style="margin:0 0 12px; color:var(--text-secondary); font-size:13px;">
+        You signed in with a one-time recovery password. Choose a new password to finish logging in.
+      </p>
+      <div id="resetPwdError" class="status-banner is-error" style="display:none;"></div>
+      <form id="resetPwdForm">
+        <div class="field">
+          <label for="newPwdInput">New password</label>
+          <input id="newPwdInput" type="password" autocomplete="new-password" required minlength="8" maxlength="128">
+        </div>
+        <div class="field">
+          <label for="confirmPwdInput">Confirm new password</label>
+          <input id="confirmPwdInput" type="password" autocomplete="new-password" required minlength="8" maxlength="128">
+        </div>
+        <button type="submit" class="btn-primary" id="resetPwdSubmitBtn">Set password &amp; Log in</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="recoverUserModal" role="dialog" aria-modal="true" aria-labelledby="recoverUserTitle">
+    <div class="modal" style="max-width:440px;">
+      <div class="modal-head">
+        <h2 id="recoverUserTitle">Recover user password</h2>
+        <button type="button" class="btn-ghost" id="closeRecoverUserBtn" aria-label="Close">Close</button>
+      </div>
+      <p style="margin:0 0 12px; color:var(--text-secondary); font-size:13px;">
+        Verify the user's SHA-256 recovery key (optional) and generate a one-time login password.
+      </p>
+      <div id="recoverUserError" class="status-banner is-error" style="display:none;"></div>
+      <form id="recoverUserForm">
+        <div class="field">
+          <label for="recoverUsername">Username</label>
+          <input id="recoverUsername" type="text" required minlength="3" maxlength="24">
+        </div>
+        <div class="field">
+          <label for="recoverSha256">User's SHA-256 recovery key (optional to verify)</label>
+          <input id="recoverSha256" type="text" placeholder="Paste 64-char SHA-256 key">
+        </div>
+        <div id="recoverVerifyBanner" class="status-banner" style="display:none;"></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-ghost" id="verifyRecoveryBtn">Verify key / Lookup email</button>
+          <button type="submit" class="btn-primary" id="recoverSubmitBtn">Generate one-time password</button>
+        </div>
+      </form>
+      <div id="recoverResultBox" style="display:none; margin-top:14px; background:var(--bg); border:1px solid var(--hairline-strong); border-radius:6px; padding:12px; font-size:13px;">
+        <div style="color:var(--text-muted); font-size:11px; margin-bottom:4px;">One-time password (send to user)</div>
+        <code id="recoverTempPwd" class="mono" style="color:var(--accent); font-size:13px; word-break:break-all;"></code>
+        <div style="margin-top:8px;">
+          <button type="button" class="btn-ghost" id="copyTempPwdBtn">Copy password</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
       const board = document.getElementById("board");
@@ -797,7 +874,7 @@
         authSubmitBtn.textContent = isReg ? "Register" : "Log in";
         authSwitchRow.innerHTML = isReg
           ? `Already have an account? <button type="button" id="toggleAuthMode">Log in</button>`
-          : `No account? <button type="button" id="toggleAuthMode">Create account</button>`;
+          : `No account? <button type="button" id="toggleAuthMode">Create account</button><div style="margin-top:6px; color:var(--text-muted);">Forgot password? Email <span class="mono">admin@zenne-noitu.me</span> with your SHA-256 recovery key.</div>`;
         document.getElementById("toggleAuthMode").addEventListener("click", () => {
           openModal(isReg ? "login" : "register");
         });
@@ -853,10 +930,20 @@
             authError.style.display = "block";
             return;
           }
+          if (data.requiresPasswordReset && data.reset_token) {
+            pendingResetToken = data.reset_token;
+            authForm.reset();
+            closeModal();
+            openResetPwdModal();
+            return;
+          }
           currentUser = data.user;
           authForm.reset();
           closeModal();
           renderAuthBar();
+          if (data.recovery_code) {
+            showRecoveryCodeModal(data.recovery_code);
+          }
           loadTab(currentTab);
         } catch {
           authError.textContent = "Network error while contacting server.";
@@ -1741,9 +1828,10 @@
             <p style="color:var(--text-secondary); margin:0 0 12px; font-size:13px;">
               Issue warnings, review flagged items, or ban/unban accounts.
             </p>
-            <div style="display:flex; gap:8px;">
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button type="button" class="btn-primary" id="openManualWarnBtn">Warn user</button>
               <button type="button" class="btn-primary" id="openManualBanBtn">Ban user</button>
+              <button type="button" class="btn-primary" id="openRecoverUserBtn">Recover password</button>
             </div>
           </div>
           <div style="margin-top:16px;">
@@ -1765,6 +1853,9 @@
         });
         document.getElementById("openManualBanBtn").addEventListener("click", () => {
           openBanModal("", () => renderModTab());
+        });
+        document.getElementById("openRecoverUserBtn").addEventListener("click", () => {
+          openRecoverUserModal();
         });
 
         bindModActions(board, () => renderModTab());
@@ -1802,6 +1893,161 @@
           });
         });
       }
+
+      let pendingResetToken = "";
+      const recoveryCodeModal = document.getElementById("recoveryCodeModal");
+      const recoveryCodeValue = document.getElementById("recoveryCodeValue");
+      const resetPasswordModal = document.getElementById("resetPasswordModal");
+      const resetPwdForm = document.getElementById("resetPwdForm");
+      const resetPwdError = document.getElementById("resetPwdError");
+      const recoverUserModal = document.getElementById("recoverUserModal");
+      const recoverUserForm = document.getElementById("recoverUserForm");
+      const recoverUserError = document.getElementById("recoverUserError");
+      const recoverResultBox = document.getElementById("recoverResultBox");
+      const recoverTempPwd = document.getElementById("recoverTempPwd");
+      const recoverVerifyBanner = document.getElementById("recoverVerifyBanner");
+
+      function showRecoveryCodeModal(code) {
+        recoveryCodeValue.textContent = code;
+        recoveryCodeModal.classList.add("is-open");
+      }
+
+      document.getElementById("copyRecoveryBtn").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(recoveryCodeValue.textContent);
+          document.getElementById("copyRecoveryBtn").textContent = "Copied";
+        } catch {}
+      });
+
+      document.getElementById("closeRecoveryBtn").addEventListener("click", () => {
+        recoveryCodeModal.classList.remove("is-open");
+      });
+
+      function openResetPwdModal() {
+        resetPwdError.style.display = "none";
+        resetPwdForm.reset();
+        resetPasswordModal.classList.add("is-open");
+        document.getElementById("newPwdInput").focus();
+      }
+
+      document.getElementById("closeResetPwdBtn").addEventListener("click", () => {
+        resetPasswordModal.classList.remove("is-open");
+        pendingResetToken = "";
+      });
+
+      resetPwdForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        resetPwdError.style.display = "none";
+        const p1 = document.getElementById("newPwdInput").value;
+        const p2 = document.getElementById("confirmPwdInput").value;
+        if (p1 !== p2) {
+          resetPwdError.textContent = "Passwords do not match.";
+          resetPwdError.style.display = "block";
+          return;
+        }
+        const btn = document.getElementById("resetPwdSubmitBtn");
+        btn.disabled = true;
+        try {
+          const res = await fetch("/api/forum/reset-password", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ reset_token: pendingResetToken, new_password: p1 }),
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            resetPwdError.textContent = data.error || "Failed to reset password.";
+            resetPwdError.style.display = "block";
+            return;
+          }
+          pendingResetToken = "";
+          currentUser = data.user;
+          resetPasswordModal.classList.remove("is-open");
+          renderAuthBar();
+          loadTab(currentTab);
+        } catch {
+          resetPwdError.textContent = "Network error while resetting password.";
+          resetPwdError.style.display = "block";
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      function openRecoverUserModal() {
+        recoverUserError.style.display = "none";
+        recoverResultBox.style.display = "none";
+        recoverVerifyBanner.style.display = "none";
+        recoverUserForm.reset();
+        recoverUserModal.classList.add("is-open");
+        document.getElementById("recoverUsername").focus();
+      }
+
+      document.getElementById("verifyRecoveryBtn").addEventListener("click", async () => {
+        recoverUserError.style.display = "none";
+        recoverVerifyBanner.style.display = "none";
+        const username = document.getElementById("recoverUsername").value.trim();
+        const recoveryCode = document.getElementById("recoverSha256").value.trim();
+        if (!username) {
+          recoverUserError.textContent = "Enter a username first.";
+          recoverUserError.style.display = "block";
+          return;
+        }
+        const res = await fetch("/api/forum/mod", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "verify_recovery", username, recovery_code: recoveryCode }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          recoverUserError.textContent = data.error || "Lookup failed.";
+          recoverUserError.style.display = "block";
+          return;
+        }
+        if (data.matched === true) {
+          recoverVerifyBanner.textContent = `OK: SHA-256 key matches ${data.username} (${data.email}).`;
+          recoverVerifyBanner.style.color = "var(--accent)";
+        } else if (data.matched === false) {
+          recoverVerifyBanner.textContent = `Mismatch: SHA-256 key does NOT match ${data.username}.`;
+          recoverVerifyBanner.style.color = "var(--danger)";
+        } else {
+          recoverVerifyBanner.textContent = `User ${data.username} · Email on file: ${data.email}`;
+          recoverVerifyBanner.style.color = "var(--text-secondary)";
+        }
+        recoverVerifyBanner.style.display = "block";
+      });
+
+      document.getElementById("closeRecoverUserBtn").addEventListener("click", () => {
+        recoverUserModal.classList.remove("is-open");
+      });
+
+      document.getElementById("copyTempPwdBtn").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(recoverTempPwd.textContent);
+          document.getElementById("copyTempPwdBtn").textContent = "Copied";
+        } catch {}
+      });
+
+      recoverUserForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        recoverUserError.style.display = "none";
+        recoverResultBox.style.display = "none";
+        const res = await fetch("/api/forum/mod", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "issue_temp_password",
+            username: document.getElementById("recoverUsername").value.trim(),
+            recovery_code: document.getElementById("recoverSha256").value.trim(),
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          recoverUserError.textContent = data.error || "Failed to generate one-time password.";
+          recoverUserError.style.display = "block";
+          return;
+        }
+        recoverTempPwd.textContent = data.temp_password;
+        recoverResultBox.style.display = "block";
+      });
 
       document.getElementById("searchForm").addEventListener("submit", (e) => {
         e.preventDefault();

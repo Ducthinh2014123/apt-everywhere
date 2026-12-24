@@ -7,6 +7,9 @@ CREATE TABLE IF NOT EXISTS users (
   karma INTEGER NOT NULL DEFAULT 1,
   role TEXT NOT NULL DEFAULT 'member',
   about TEXT,
+  recovery_hash TEXT,
+  recovery_salt TEXT,
+  must_reset_password INTEGER NOT NULL DEFAULT 0,
   banned_until INTEGER,
   ban_reason TEXT,
   created_at INTEGER NOT NULL

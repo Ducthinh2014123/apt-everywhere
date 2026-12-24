@@ -1,4 +1,4 @@
-import { jsonResponse } from "../../_lib/auth.js";
+import { encryptPayload, jsonResponse } from "../../_lib/auth.js";
 import {
   formatBanMessage,
   readJsonBody,
@@ -27,7 +27,7 @@ export async function onRequestPost(context) {
   }
 
   const row = await env.FORUM_DB.prepare(
-    "SELECT id, username, password_hash, password_salt, karma, role, banned_until, ban_reason FROM users WHERE username = ? LIMIT 1"
+    "SELECT id, username, password_hash, password_salt, karma, role, must_reset_password, banned_until, ban_reason FROM users WHERE username = ? LIMIT 1"
   )
     .bind(username)
     .first();
@@ -71,6 +71,19 @@ export async function onRequestPost(context) {
         401
       );
     }
+  }
+
+  if (row.must_reset_password) {
+    const resetToken = await encryptPayload(
+      {
+        uid: row.id,
+        username: row.username,
+        purpose: "pwd_reset",
+        exp: Date.now() + 10 * 60 * 1000,
+      },
+      env.SESSION_SECRET
+    );
+    return jsonResponse({ requiresPasswordReset: true, reset_token: resetToken }, 200);
   }
 
   const user = {

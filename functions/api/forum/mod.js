@@ -1,5 +1,5 @@
 import { jsonResponse } from "../../_lib/auth.js";
-import { readJsonBody, requireCoOwner, requireDb } from "../../_lib/forum.js";
+import { hashPassword, readJsonBody, requireCoOwner, requireDb, verifyPassword } from "../../_lib/forum.js";
 
 export async function onRequestGet(context) {
   const { request, env } = context;
@@ -230,6 +230,91 @@ export async function onRequestPost(context) {
         .run();
     }
     return jsonResponse({ ok: true });
+  }
+
+  if (action === "verify_recovery") {
+    const targetUsername = (body.username || "").trim();
+    const recoveryCode = (body.recovery_code || "").trim().toLowerCase();
+    if (!targetUsername) {
+      return jsonResponse({ error: "Username is required." }, 400);
+    }
+
+    const target = await env.FORUM_DB.prepare(
+      "SELECT id, username, email, role, recovery_hash, recovery_salt FROM users WHERE username = ? LIMIT 1"
+    )
+      .bind(targetUsername)
+      .first();
+
+    if (!target) {
+      return jsonResponse({ error: "User not found." }, 404);
+    }
+    if (target.role === "co-owner") {
+      return jsonResponse({ error: "Cannot recover a co-owner account." }, 400);
+    }
+
+    if (!recoveryCode) {
+      return jsonResponse({
+        ok: true,
+        username: target.username,
+        email: target.email,
+        has_recovery_key: Boolean(target.recovery_hash),
+        matched: null,
+      });
+    }
+
+    if (!target.recovery_hash || !target.recovery_salt) {
+      return jsonResponse({ error: "This account has no SHA-256 recovery key on file." }, 400);
+    }
+    const matched = await verifyPassword(recoveryCode, target.recovery_salt, target.recovery_hash);
+    return jsonResponse({
+      ok: true,
+      username: target.username,
+      email: target.email,
+      matched,
+    });
+  }
+
+  if (action === "issue_temp_password") {
+    const targetUsername = (body.username || "").trim();
+    const recoveryCode = (body.recovery_code || "").trim().toLowerCase();
+    if (!targetUsername) {
+      return jsonResponse({ error: "Username is required." }, 400);
+    }
+
+    const target = await env.FORUM_DB.prepare(
+      "SELECT id, username, role, recovery_hash, recovery_salt FROM users WHERE username = ? LIMIT 1"
+    )
+      .bind(targetUsername)
+      .first();
+
+    if (!target) {
+      return jsonResponse({ error: "User not found." }, 404);
+    }
+    if (target.role === "co-owner") {
+      return jsonResponse({ error: "Cannot issue one-time password for a co-owner account." }, 400);
+    }
+
+    if (recoveryCode) {
+      if (!target.recovery_hash || !target.recovery_salt) {
+        return jsonResponse({ error: "This account has no SHA-256 recovery key on file." }, 400);
+      }
+      const matched = await verifyPassword(recoveryCode, target.recovery_salt, target.recovery_hash);
+      if (!matched) {
+        return jsonResponse({ error: "Recovery SHA-256 key does not match this user." }, 400);
+      }
+    }
+
+    const bytes = crypto.getRandomValues(new Uint8Array(10));
+    const tempPassword = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+    const { salt, hash } = await hashPassword(tempPassword);
+
+    await env.FORUM_DB.prepare(
+      "UPDATE users SET password_hash = ?, password_salt = ?, must_reset_password = 1 WHERE id = ?"
+    )
+      .bind(hash, salt, target.id)
+      .run();
+
+    return jsonResponse({ ok: true, username: target.username, temp_password: tempPassword });
   }
 
   return jsonResponse({ error: "Unknown moderation action." }, 400);

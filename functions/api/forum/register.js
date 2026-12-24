@@ -47,12 +47,16 @@ export async function onRequestPost(context) {
   }
 
   const { salt, hash } = await hashPassword(password);
+  const rawRecovery = crypto.getRandomValues(new Uint8Array(32));
+  const recoveryDigest = new Uint8Array(await crypto.subtle.digest("SHA-256", rawRecovery));
+  const recoveryCode = Array.from(recoveryDigest, (b) => b.toString(16).padStart(2, "0")).join("");
+  const { salt: recSalt, hash: recHash } = await hashPassword(recoveryCode);
   const now = Math.floor(Date.now() / 1000);
 
   const result = await env.FORUM_DB.prepare(
-    "INSERT INTO users (username, email, password_hash, password_salt, karma, role, created_at) VALUES (?, ?, ?, ?, 1, 'member', ?)"
+    "INSERT INTO users (username, email, password_hash, password_salt, karma, role, recovery_hash, recovery_salt, must_reset_password, created_at) VALUES (?, ?, ?, ?, 1, 'member', ?, ?, 0, ?)"
   )
-    .bind(username, email, hash, salt, now)
+    .bind(username, email, hash, salt, recHash, recSalt, now)
     .run();
 
   const user = {
@@ -63,5 +67,5 @@ export async function onRequestPost(context) {
   };
 
   const cookie = await setForumCookie(request, env, user);
-  return jsonResponse({ user }, 201, { "Set-Cookie": cookie });
+  return jsonResponse({ user, recovery_code: recoveryCode }, 201, { "Set-Cookie": cookie });
 }
