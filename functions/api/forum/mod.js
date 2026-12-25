@@ -340,13 +340,23 @@ export async function onRequestPost(context) {
     const tempPassword = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
     const { salt, hash } = await hashPassword(tempPassword);
 
+    const rawRec = crypto.getRandomValues(new Uint8Array(32));
+    const recDigest = new Uint8Array(await crypto.subtle.digest("SHA-256", rawRec));
+    const newRecoveryCode = Array.from(recDigest, (b) => b.toString(16).padStart(2, "0")).join("");
+    const { salt: newRecSalt, hash: newRecHash } = await hashPassword(newRecoveryCode);
+
     await env.FORUM_DB.prepare(
-      "UPDATE users SET password_hash = ?, password_salt = ?, must_reset_password = 1 WHERE id = ?"
+      "UPDATE users SET password_hash = ?, password_salt = ?, recovery_hash = ?, recovery_salt = ?, must_reset_password = 1 WHERE id = ?"
     )
-      .bind(hash, salt, target.id)
+      .bind(hash, salt, newRecHash, newRecSalt, target.id)
       .run();
 
-    return jsonResponse({ ok: true, username: target.username, temp_password: tempPassword });
+    return jsonResponse({
+      ok: true,
+      username: target.username,
+      temp_password: tempPassword,
+      new_recovery_code: newRecoveryCode,
+    });
   }
 
   return jsonResponse({ error: "Unknown moderation action." }, 400);

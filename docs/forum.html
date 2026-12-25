@@ -834,8 +834,11 @@ How Access Was Lost: [brief explanation]</pre>
       <div id="recoverResultBox" style="display:none; margin-top:14px; background:var(--bg); border:1px solid var(--hairline-strong); border-radius:6px; padding:12px; font-size:13px;">
         <div style="color:var(--text-muted); font-size:11px; margin-bottom:4px;">One-time password (send to user)</div>
         <code id="recoverTempPwd" class="mono" style="color:var(--accent); font-size:13px; word-break:break-all;"></code>
-        <div style="margin-top:8px;">
+        <div style="color:var(--text-muted); font-size:11px; margin:10px 0 4px;">New SHA-256 recovery key (old key invalidated — send to user)</div>
+        <code id="recoverNewSha256" class="mono" style="color:var(--accent); font-size:12px; word-break:break-all;"></code>
+        <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
           <button type="button" class="btn-ghost" id="copyTempPwdBtn">Copy password</button>
+          <button type="button" class="btn-ghost" id="copyNewSha256Btn">Copy new SHA-256</button>
         </div>
       </div>
     </div>
@@ -1989,6 +1992,7 @@ How Access Was Lost: [brief explanation]</pre>
       const recoverUserError = document.getElementById("recoverUserError");
       const recoverResultBox = document.getElementById("recoverResultBox");
       const recoverTempPwd = document.getElementById("recoverTempPwd");
+      const recoverNewSha256 = document.getElementById("recoverNewSha256");
       const recoverVerifyBanner = document.getElementById("recoverVerifyBanner");
       const forgotModal = document.getElementById("forgotModal");
 
@@ -2137,6 +2141,13 @@ How Access Was Lost: [brief explanation]</pre>
         } catch {}
       });
 
+      document.getElementById("copyNewSha256Btn").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(recoverNewSha256.textContent);
+          document.getElementById("copyNewSha256Btn").textContent = "Copied";
+        } catch {}
+      });
+
       recoverUserForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         recoverUserError.style.display = "none";
@@ -2157,6 +2168,7 @@ How Access Was Lost: [brief explanation]</pre>
           return;
         }
         recoverTempPwd.textContent = data.temp_password;
+        recoverNewSha256.textContent = data.new_recovery_code || "";
         recoverResultBox.style.display = "block";
       });
 
