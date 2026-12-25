@@ -142,7 +142,7 @@ export async function onRequestPost(context) {
     if (!target) {
       return jsonResponse({ error: "User not found." }, 404);
     }
-    if (target.role === "co-owner" || target.role === "example" || target.id === auth.user.id) {
+    if (target.role === "co-owner" || target.role === "example" || target.role === "reserved" || target.id === auth.user.id) {
       return jsonResponse({ error: "Cannot ban a protected account." }, 400);
     }
 
@@ -192,7 +192,7 @@ export async function onRequestPost(context) {
     if (!target) {
       return jsonResponse({ error: "User not found." }, 404);
     }
-    if (target.role === "co-owner" || target.role === "example") {
+    if (target.role === "co-owner" || target.role === "example" || target.role === "reserved") {
       return jsonResponse({ error: "Cannot warn a protected account." }, 400);
     }
     const now = Math.floor(Date.now() / 1000);
@@ -249,7 +249,7 @@ export async function onRequestPost(context) {
     if (!target) {
       return jsonResponse({ error: "User not found." }, 404);
     }
-    if (target.role === "co-owner" || target.role === "example") {
+    if (target.role === "co-owner" || target.role === "example" || target.role === "reserved") {
       return jsonResponse({ error: "Cannot recover a protected account." }, 400);
     }
 
@@ -322,7 +322,7 @@ export async function onRequestPost(context) {
     if (!target) {
       return jsonResponse({ error: "User not found." }, 404);
     }
-    if (target.role === "co-owner" || target.role === "example") {
+    if (target.role === "co-owner" || target.role === "example" || target.role === "reserved") {
       return jsonResponse({ error: "Cannot issue one-time password for a protected account." }, 400);
     }
 

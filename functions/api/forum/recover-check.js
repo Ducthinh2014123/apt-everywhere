@@ -58,7 +58,7 @@ export async function onRequestPost(context) {
     return jsonResponse({ found: false });
   }
 
-  if (user.role === "co-owner" || user.role === "example") {
+  if (user.role === "co-owner" || user.role === "example" || user.role === "reserved") {
     return jsonResponse({ found: true, role: user.role, blocked: true });
   }
 

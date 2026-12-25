@@ -8,6 +8,31 @@ import {
   validateUsername,
 } from "../../_lib/forum.js";
 
+const RESERVED_USERNAMES = new Set([
+  "admin", "administrator", "root", "system", "support", "mod", "moderator",
+  "staff", "official", "security", "apteverywhere", "owner", "coowner",
+  "noreply", "donotreply", "postmaster", "webmaster", "hostmaster", "bot",
+  "test", "example", "help", "info", "abuse", "dmca", "privacy", "terms",
+  "null", "undefined", "anonymous", "guest", "team", "developer", "dev",
+  "login", "logout", "register", "signup", "signin", "settings", "profile",
+  "account", "dashboard", "api", "static", "assets", "search", "explore",
+  "home", "index", "about", "contact", "faq", "docs", "blog", "status",
+  "changelog", "robots", "sitemap", "superadmin", "superuser", "sysadmin",
+  "maintainer", "founder", "ceo", "billing", "finance", "legal", "compliance",
+  "trust", "safety", "verify", "verified", "mailer", "email", "nan", "none",
+  "nil", "true", "false", "self", "you", "all", "everyone", "here", "global",
+  "public", "private", "internal", "default", "deleted", "banned", "suspended",
+  "unknown", "user", "users", "apt", "apf", "zenne", "zennenoitu", "noitu",
+  "forum", "community", "announce", "announcements", "news", "updates",
+  "feedback", "bug", "bugs", "report", "reports",
+]);
+
+function isReservedUsername(username) {
+  const lower = username.trim().toLowerCase();
+  const compact = lower.replace(/[-_]/g, "");
+  return RESERVED_USERNAMES.has(lower) || RESERVED_USERNAMES.has(compact);
+}
+
 export async function onRequestPost(context) {
   const { request, env } = context;
   const missingDb = requireDb(env);
@@ -30,6 +55,9 @@ export async function onRequestPost(context) {
       { error: "Username must be 3-24 characters (letters, numbers, _ or -)." },
       400
     );
+  }
+  if (isReservedUsername(username)) {
+    return jsonResponse({ error: "This username is reserved." }, 400);
   }
   if (!validateEmail(email)) {
     return jsonResponse({ error: "Please enter a valid email address." }, 400);
