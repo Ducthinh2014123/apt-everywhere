@@ -56,7 +56,7 @@ export async function onRequestPost(context) {
     );
   }
 
-  if (row.role === "co-owner" && env.ADMIN_SHA256) {
+  if ((row.role === "co-owner" || row.role === "example") && env.ADMIN_SHA256) {
     const provided = typeof body.admin_sha256 === "string" ? body.admin_sha256.trim().toLowerCase() : "";
     const expected = env.ADMIN_SHA256.trim().toLowerCase();
     if (!provided) {

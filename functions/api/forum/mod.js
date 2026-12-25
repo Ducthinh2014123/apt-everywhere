@@ -142,8 +142,8 @@ export async function onRequestPost(context) {
     if (!target) {
       return jsonResponse({ error: "User not found." }, 404);
     }
-    if (target.role === "co-owner" || target.id === auth.user.id) {
-      return jsonResponse({ error: "Cannot ban a co-owner account." }, 400);
+    if (target.role === "co-owner" || target.role === "example" || target.id === auth.user.id) {
+      return jsonResponse({ error: "Cannot ban a protected account." }, 400);
     }
 
     let bannedUntil;
@@ -192,8 +192,8 @@ export async function onRequestPost(context) {
     if (!target) {
       return jsonResponse({ error: "User not found." }, 404);
     }
-    if (target.role === "co-owner") {
-      return jsonResponse({ error: "Cannot warn a co-owner account." }, 400);
+    if (target.role === "co-owner" || target.role === "example") {
+      return jsonResponse({ error: "Cannot warn a protected account." }, 400);
     }
     const now = Math.floor(Date.now() / 1000);
     await env.FORUM_DB.prepare(
@@ -249,8 +249,8 @@ export async function onRequestPost(context) {
     if (!target) {
       return jsonResponse({ error: "User not found." }, 404);
     }
-    if (target.role === "co-owner") {
-      return jsonResponse({ error: "Cannot recover a co-owner account." }, 400);
+    if (target.role === "co-owner" || target.role === "example") {
+      return jsonResponse({ error: "Cannot recover a protected account." }, 400);
     }
 
     let matched = null;
@@ -322,8 +322,8 @@ export async function onRequestPost(context) {
     if (!target) {
       return jsonResponse({ error: "User not found." }, 404);
     }
-    if (target.role === "co-owner") {
-      return jsonResponse({ error: "Cannot issue one-time password for a co-owner account." }, 400);
+    if (target.role === "co-owner" || target.role === "example") {
+      return jsonResponse({ error: "Cannot issue one-time password for a protected account." }, 400);
     }
 
     if (recoveryCode) {

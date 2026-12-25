@@ -58,8 +58,8 @@ export async function onRequestPost(context) {
     return jsonResponse({ found: false });
   }
 
-  if (user.role === "co-owner") {
-    return jsonResponse({ found: true, role: "co-owner", blocked: true });
+  if (user.role === "co-owner" || user.role === "example") {
+    return jsonResponse({ found: true, role: user.role, blocked: true });
   }
 
   const emailMatch = Boolean(email && user.email.toLowerCase() === email);

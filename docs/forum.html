@@ -906,7 +906,9 @@ How You Lost Access &amp; Reason for Reset: [brief explanation]</pre>
       }
 
       function roleBadge(role) {
-        return role === "co-owner" ? ` <span class="post-tag">co-owner</span>` : "";
+        if (role === "co-owner") return ` <span class="post-tag">co-owner</span>`;
+        if (role === "example") return ` <span class="post-tag" style="color:var(--text-secondary); background:var(--raised);">example</span>`;
+        return "";
       }
 
       function isCoOwner() {
