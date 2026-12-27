@@ -247,6 +247,7 @@
     "ravenports": "abseil-cpp",
     "sbopkg": "abseil-cpp",
     "slackpkg": "abseil-cpp",
+    "slitaz": "abseil-cpp",
     "spack": "abseil-cpp",
     "t2": "abseil-cpp",
     "urpmi": "abseil-cpp",
@@ -1140,6 +1141,7 @@
     "brew": "android-studio-preview@canary",
     "choco": "AndroidStudio",
     "chromebrew": "android_studio",
+    "dnf": "android-studio-canary",
     "pacman": "android-studio-canary"
   },
   "android-tools": {
@@ -4830,6 +4832,7 @@
     "ravenports": "boost-jam",
     "scoop": "boost",
     "serenityos": "boost",
+    "slitaz": "libboost",
     "t2": "boost",
     "urpmi": "boost",
     "vcpkg": "boost",
@@ -4838,14 +4841,17 @@
   },
   "boost1.93": {
     "aerynos": "boost",
+    "apk": "boost",
     "chimera": "boost",
     "chromebrew": "boost",
     "conancenter": "boost",
     "emerge": "boost",
     "openmamba": "libboost",
+    "pacman": "boost",
     "prt-get": "boost",
     "slackpkg": "boost",
     "urpmi": "boost",
+    "xbps": "boost",
     "xrepo": "boost",
     "zypper": "boost-base"
   },
@@ -5445,6 +5451,9 @@
   },
   "cado": {
     "pacman": "cado-git"
+  },
+  "cadvisor": {
+    "pacman": "cadvisor-bin"
   },
   "caffe-contrib": {
     "dnf": "caffe",
@@ -7506,6 +7515,7 @@
     "ravenports": "fmt",
     "sbopkg": "fmt",
     "slackpkg": "fmt",
+    "slitaz": "fmt",
     "spack": "fmt",
     "t2": "fmt",
     "urpmi": "fmt",
@@ -8440,6 +8450,7 @@
     "ravenports": "dav1d",
     "sbopkg": "dav1d",
     "slackpkg": "dav1d",
+    "slitaz": "dav1d",
     "t2": "dav1d",
     "urpmi": "dav1d",
     "vcpkg": "dav1d",
@@ -13268,6 +13279,7 @@
     "pkgsrc": "fltk",
     "prt-get": "fltk",
     "ravenports": "fltk",
+    "slitaz": "fltk",
     "spack": "fltk",
     "t2": "fltk",
     "urpmi": "fltk",
@@ -13374,6 +13386,7 @@
     "ravenports": "fmt",
     "sbopkg": "fmt",
     "slackpkg": "fmt",
+    "slitaz": "fmt",
     "spack": "fmt",
     "t2": "fmt",
     "urpmi": "fmt",
@@ -16157,7 +16170,8 @@
     "dnf": "gap-pkg-openmath"
   },
   "gap-perfgrp": {
-    "dnf": "gap-pkg-perfgrp"
+    "dnf": "gap-pkg-perfgrp",
+    "emerge": "perfgrp"
   },
   "gap-polenta": {
     "dnf": "gap-pkg-polenta",
@@ -16530,9 +16544,12 @@
     "pisi": "gcc",
     "pkgsrc": "gcc16",
     "pld": "gcc",
+    "ravenports": "gcc16",
+    "sbopkg": "avr-gcc",
     "scoop": "avr-gcc",
     "serenityos": "gcc",
     "slackpkg": "gcc",
+    "slitaz": "gcc",
     "spack": "gcc",
     "t2": "gcc",
     "urpmi": "gcc",
@@ -17897,6 +17914,7 @@
     "pld": "gexiv2",
     "prt-get": "gexiv2",
     "slackpkg": "gexiv2",
+    "slitaz": "gexiv2",
     "t2": "gexiv2-014",
     "urpmi": "gexiv2",
     "vcpkg": "gexiv2",
@@ -20718,7 +20736,9 @@
   },
   "granite": {
     "alt": "libgranite",
-    "gobolinux": "LibGranite"
+    "gobolinux": "LibGranite",
+    "pacman": "granite7",
+    "urpmi": "granite7"
   },
   "granite-7": {
     "alt": "libgranite",
@@ -21160,6 +21180,7 @@
     "ravenports": "gstreamer1-plugins-bad",
     "sbopkg": "gst-plugins-bad-nonfree",
     "slackpkg": "gst-plugins-bad",
+    "slitaz": "gst-plugins-bad-1.0",
     "t2": "gst-plugins-bad",
     "urpmi": "gst-plugins-bad",
     "xbps": "gst-plugins-bad1",
@@ -21194,6 +21215,7 @@
     "dnf": "gstreamer1.0-plugins-bad",
     "macports": "gstreamer010-gst-plugins-bad",
     "pacman": "gstreamer0.10-bad",
+    "slitaz": "gst-plugins-bad-1.0",
     "urpmi": "gstreamer1.0-plugins-bad",
     "zypper": "gstreamer-0_10-plugins-bad"
   },
@@ -21203,6 +21225,7 @@
     "dnf": "gstreamer1.0-plugins-bad",
     "macports": "gstreamer010-gst-plugins-bad",
     "pacman": "gstreamer0.10-bad",
+    "slitaz": "gst-plugins-bad-1.0",
     "urpmi": "gstreamer1.0-plugins-bad",
     "zypper": "gstreamer-0_10-plugins-bad"
   },
@@ -21990,6 +22013,7 @@
     "ravenports": "guile",
     "serenityos": "guile",
     "slackpkg": "guile",
+    "slitaz": "guile",
     "spack": "guile",
     "t2": "guile",
     "urpmi": "guile",
@@ -31994,6 +32018,7 @@
     "prt-get": "openexr",
     "ravenports": "openexr",
     "slackpkg": "openexr",
+    "slitaz": "openexr",
     "t2": "openexr",
     "vcpkg": "openexr",
     "xbps": "openexr",
@@ -32027,6 +32052,7 @@
     "pkgsrc": "ImageMagick",
     "pld": "ImageMagick",
     "ravenports": "ImageMagick",
+    "urpmi": "ImageMagick",
     "xbps": "ImageMagick",
     "zypper": "ImageMagick"
   },
@@ -33671,6 +33697,7 @@
   },
   "kaffeine": {
     "alt": "kde5-kaffeine",
+    "dnf": "plasma6-kaffeine",
     "gobolinux": "Kaffeine"
   },
   "kakoune": {
@@ -35333,7 +35360,8 @@
     "pisi": "kcontacts",
     "prt-get": "kcontacts",
     "slackpkg": "kcontacts",
-    "t2": "kcontacts"
+    "t2": "kcontacts",
+    "vcpkg": "kcontacts"
   },
   "kf6-kcoreaddons": {
     "adelie": "kcoreaddons",
@@ -35382,7 +35410,8 @@
     "pisi": "kdav",
     "prt-get": "kdav",
     "slackpkg": "kdav",
-    "t2": "kdav"
+    "t2": "kdav",
+    "vcpkg": "kdav"
   },
   "kf6-kdbusaddons": {
     "adelie": "kdbusaddons",
@@ -45438,6 +45467,7 @@
     "prt-get": "p5-clone",
     "ravenports": "perl-Clone",
     "sbopkg": "perl-Clone",
+    "slitaz": "perl-clone",
     "spack": "perl-clone",
     "t2": "perl-clone",
     "urpmi": "perl-Clone",
@@ -47191,6 +47221,7 @@
     "pld": "perl-Crypt-OpenSSL-Bignum",
     "ravenports": "perl-Crypt-OpenSSL-Bignum",
     "sbopkg": "perl-Crypt-OpenSSL-Bignum",
+    "slitaz": "perl-crypt-openssl-bignum",
     "urpmi": "perl-Crypt-OpenSSL-Bignum",
     "xbps": "perl-Crypt-OpenSSL-Bignum",
     "zypper": "perl-Crypt-OpenSSL-Bignum"
@@ -47243,6 +47274,7 @@
     "pld": "perl-Crypt-OpenSSL-Guess",
     "ravenports": "perl-Crypt-OpenSSL-Guess",
     "sbopkg": "perl-Crypt-OpenSSL-Guess",
+    "slitaz": "perl-crypt-openssl-guess",
     "urpmi": "perl-Crypt-OpenSSL-Guess",
     "xbps": "perl-Crypt-OpenSSL-Guess",
     "zypper": "perl-Crypt-OpenSSL-Guess"
@@ -47279,6 +47311,7 @@
     "pkgsrc": "p5-Crypt-OpenSSL-Random",
     "pld": "perl-Crypt-OpenSSL-Random",
     "ravenports": "perl-Crypt-OpenSSL-Random",
+    "slitaz": "perl-crypt-openssl-random",
     "urpmi": "perl-Crypt-OpenSSL-Random",
     "xbps": "perl-Crypt-OpenSSL-Random",
     "zypper": "perl-Crypt-OpenSSL-Random"
@@ -47304,6 +47337,7 @@
     "pld": "perl-Crypt-OpenSSL-RSA",
     "ravenports": "perl-Crypt-OpenSSL-RSA",
     "sbopkg": "perl-Crypt-OpenSSL-RSA",
+    "slitaz": "perl-crypt-openssl-rsa",
     "urpmi": "perl-Crypt-OpenSSL-RSA",
     "xbps": "perl-Crypt-OpenSSL-RSA",
     "zypper": "perl-Crypt-OpenSSL-RSA"
@@ -47582,6 +47616,7 @@
     "pld": "perl-Crypt-URandom",
     "ravenports": "perl-Crypt-URandom",
     "sbopkg": "perl-Crypt-URandom",
+    "slitaz": "perl-crypt-urandom",
     "urpmi": "perl-Crypt-URandom",
     "xbps": "perl-Crypt-URandom",
     "zypper": "perl-Crypt-URandom"
@@ -47666,6 +47701,7 @@
     "pld": "perl-CryptX",
     "ravenports": "perl-CryptX",
     "sbopkg": "perl-CryptX",
+    "slitaz": "perl-cryptx",
     "urpmi": "perl-CryptX",
     "xbps": "perl-CryptX",
     "zypper": "perl-CryptX"
@@ -48386,6 +48422,12 @@
     "pkgsrc": "p5-Data-ICal",
     "pld": "perl-Data-ICal",
     "urpmi": "perl-Data-ICal"
+  },
+  "libdata-ical-timezone-perl": {
+    "cpan": "Data-ICal-TimeZone",
+    "dnf": "perl-Data-ICal-TimeZone",
+    "openbsd": "p5-Data-ICal-TimeZone",
+    "pacman": "perl-data-ical-timezone"
   },
   "libdata-ieee754-perl": {
     "alt": "perl-Data-IEEE754",
@@ -55620,6 +55662,7 @@
     "ptxdist": "libftdi1",
     "ravenports": "libftdi1",
     "sbopkg": "libftdi1",
+    "slitaz": "libftdi1",
     "t2": "libftdi1",
     "vcpkg": "libftdi1",
     "xbps": "libftdi1"
@@ -59745,6 +59788,7 @@
     "prt-get": "libidn2",
     "ravenports": "libidn2",
     "slackpkg": "libidn2",
+    "slitaz": "libidn2",
     "spack": "libidn2",
     "t2": "libidn2",
     "urpmi": "libidn2",
@@ -60492,6 +60536,7 @@
     "prt-get": "p5-io-html",
     "ravenports": "perl-IO-HTML",
     "sbopkg": "perl-IO-HTML",
+    "slitaz": "perl-io-html",
     "spack": "perl-io-html",
     "t2": "perl-io-html",
     "urpmi": "perl-IO-HTML",
@@ -64260,6 +64305,7 @@
     "pkgsrc": "p5-Mail-AuthenticationResults",
     "pld": "perl-Mail-AuthenticationResults",
     "ravenports": "perl-Mail-AuthenticationResults",
+    "slitaz": "perl-mail-authenticationresults",
     "urpmi": "perl-Mail-AuthenticationResults",
     "xbps": "perl-Mail-AuthenticationResults",
     "zypper": "perl-Mail-AuthenticationResults"
@@ -64336,6 +64382,7 @@
     "pld": "perl-Mail-DKIM",
     "ravenports": "perl-Mail-DKIM",
     "sbopkg": "perl-Mail-DKIM",
+    "slitaz": "perl-mail-dkim",
     "urpmi": "perl-Mail-DKIM",
     "xbps": "perl-Mail-DKIM",
     "zypper": "perl-Mail-DKIM"
@@ -72764,6 +72811,7 @@
     "prt-get": "libpeas",
     "ravenports": "libpeas",
     "sbopkg": "libpeas",
+    "slitaz": "libpeas",
     "t2": "libpeas",
     "urpmi": "libpeas"
   },
@@ -79318,6 +79366,9 @@
     "cpan": "Syntax-Operator-In",
     "dnf": "perl-Syntax-Operator-In",
     "macports": "p5-syntax-operator-in"
+  },
+  "libsyntax-operator-into-perl": {
+    "cpan": "Syntax-Operator-Into"
   },
   "libsyntax-operator-is-perl": {
     "cpan": "Syntax-Operator-Is"
@@ -89679,6 +89730,7 @@
     "pacman": "linux-meta"
   },
   "linux-tools": {
+    "aerynos": "linux-lts",
     "alt": "usbip",
     "aosc": "kernel-tools",
     "apk": "linux-lts",
@@ -90052,6 +90104,7 @@
     "ravenports": "lld",
     "scoop": "llvm",
     "slackpkg": "llvm",
+    "slitaz": "llvm",
     "spack": "llvm",
     "t2": "lld",
     "urpmi": "llvm",
@@ -90993,6 +91046,7 @@
     "ravenports": "lua55",
     "scoop": "lua",
     "serenityos": "lua",
+    "slitaz": "lua",
     "spack": "lua",
     "t2": "lua",
     "vcpkg": "lua",
@@ -91053,6 +91107,7 @@
   "luajit": {
     "exherbo": "LuaJIT",
     "gobolinux": "LuaJIT",
+    "openindiana": "LuaJIT",
     "pkgsrc": "LuaJIT2",
     "spack": "lua-luajit",
     "xbps": "LuaJIT"
@@ -92369,6 +92424,7 @@
     "sbopkg": "mandoc",
     "scoop": "mandoc",
     "serenityos": "mandoc",
+    "slitaz": "mandoc",
     "t2": "mandoc",
     "urpmi": "mandoc",
     "zypper": "mandoc"
@@ -92530,6 +92586,7 @@
   },
   "mesa": {
     "alt": "Mesa",
+    "dnf": "mesa-freeworld",
     "eopkg": "mesalib",
     "freebsd": "mesa-dri",
     "gobolinux": "Mesa",
@@ -95764,6 +95821,7 @@
     "pkg": "newsboat",
     "prt-get": "newsboat",
     "sbopkg": "newsboat",
+    "slitaz": "newsboat",
     "t2": "newsboat",
     "urpmi": "newsboat",
     "xbps": "newsboat",
@@ -96055,6 +96113,9 @@
   "no-littering-el": {
     "emerge": "no-littering",
     "melpa": "no-littering"
+  },
+  "noctalia": {
+    "aosc": "noctalia-shell"
   },
   "node": {
     "urpmi": "node-js"
@@ -100568,6 +100629,7 @@
   },
   "opencode": {
     "brew": "opencode-desktop",
+    "dnf": "opencode-cli",
     "emerge": "opencode-bin",
     "pacstall": "opencode-v2-bin"
   },
@@ -102624,6 +102686,7 @@
     "pld": "python-parso",
     "ravenports": "python-parso",
     "sbopkg": "python3-parso",
+    "slitaz": "python3-parso",
     "spack": "py-parso",
     "urpmi": "python-parso",
     "xbps": "python3-parso",
@@ -103361,7 +103424,8 @@
     "zypper": "pg_top"
   },
   "phantomjs": {
-    "choco": "PhantomJS"
+    "choco": "PhantomJS",
+    "scoop": "phantomjs19"
   },
   "phat": {
     "alt": "libphat"
@@ -105812,6 +105876,7 @@
     "ravenports": "postgresql19",
     "sbopkg": "postgresql19",
     "scoop": "postgresql",
+    "slitaz": "postgresql",
     "t2": "postgresql",
     "urpmi": "postgresql",
     "zypper": "postgresql"
@@ -106816,6 +106881,7 @@
     "prt-get": "python3-cairo",
     "ravenports": "python-pycairo",
     "slackpkg": "py3cairo",
+    "slitaz": "python3-pycairo",
     "spack": "py-pycairo",
     "urpmi": "python-cairo",
     "winget": "org.pygtk.PyCairo",
@@ -106866,6 +106932,7 @@
     "pacman": "python-pycodestyle",
     "pld": "python3-pycodestyle",
     "ravenports": "python-pycodestyle",
+    "slitaz": "python3-pycodestyle",
     "spack": "py-pycodestyle",
     "urpmi": "python-pycodestyle",
     "xbps": "python3-pycodestyle",
@@ -107152,6 +107219,7 @@
     "ravenports": "python-pyOpenSSL",
     "sbopkg": "pyOpenSSL",
     "slackpkg": "pyOpenSSL",
+    "slitaz": "python3-pyopenssl",
     "spack": "py-pyopenssl",
     "t2": "python-pyopenssl",
     "urpmi": "python-openssl",
@@ -108884,6 +108952,7 @@
     "pypi": "attrs",
     "sagemath": "attrs",
     "sbopkg": "python3-attrs",
+    "slitaz": "python3-attrs",
     "spack": "py-attrs",
     "xbps": "python3-attrs"
   },
@@ -109237,6 +109306,7 @@
     "prt-get": "python3-bcrypt",
     "pypi": "bcrypt",
     "sbopkg": "python3-bcrypt",
+    "slitaz": "python3-bcrypt",
     "spack": "py-bcrypt",
     "xbps": "python3-bcrypt"
   },
@@ -110315,6 +110385,7 @@
     "prt-get": "python3-certifi",
     "pypi": "certifi",
     "sagemath": "certifi",
+    "slitaz": "python3-certifi",
     "spack": "py-certifi",
     "xbps": "python3-certifi"
   },
@@ -110346,6 +110417,7 @@
     "pypi": "cffi",
     "sagemath": "cffi",
     "sbopkg": "python3-cffi",
+    "slitaz": "python3-cffi",
     "spack": "py-cffi",
     "xbps": "python3-cffi"
   },
@@ -110427,6 +110499,7 @@
     "ptxdist": "python3-charset-normalizer",
     "pypi": "charset-normalizer",
     "sagemath": "charset_normalizer",
+    "slitaz": "python3-charset-normalizer",
     "spack": "py-charset-normalizer",
     "xbps": "python3-charset-normalizer"
   },
@@ -111236,6 +111309,7 @@
     "ptxdist": "python3-cryptography",
     "pypi": "cryptography",
     "sbopkg": "python2-cryptography",
+    "slitaz": "python3-cryptography",
     "spack": "py-cryptography",
     "xbps": "python3-cryptography"
   },
@@ -111479,6 +111553,14 @@
     "freebsd": "py-daphne",
     "pkgsrc": "py-daphne",
     "pypi": "daphne"
+  },
+  "python-darkdetect": {
+    "alt": "python3-module-darkdetect",
+    "emerge": "darkdetect",
+    "freebsd": "py-darkdetect",
+    "macports": "py-darkdetect",
+    "pacstall": "python3-darkdetect",
+    "pypi": "darkdetect"
   },
   "python-darkslide": {
     "pypi": "darkslide"
@@ -113233,6 +113315,7 @@
     "prt-get": "python3-fasteners",
     "pypi": "fasteners",
     "sbopkg": "python3-fasteners",
+    "slitaz": "python3-fasteners",
     "spack": "py-fasteners",
     "xbps": "python3-fasteners"
   },
@@ -114849,6 +114932,7 @@
     "pypi": "httpx-ws"
   },
   "python-httpx2": {
+    "alt": "python3-module-httpx2",
     "apk": "py3-httpx2",
     "emerge": "httpx2",
     "exherbo": "httpx2",
@@ -115047,6 +115131,7 @@
     "ptxdist": "python3-idna",
     "pypi": "idna",
     "sagemath": "idna",
+    "slitaz": "python3-idna",
     "spack": "py-idna",
     "xbps": "python3-idna"
   },
@@ -115428,6 +115513,7 @@
     "pkgsrc": "py-invoke",
     "pypi": "invoke",
     "sbopkg": "python2-invoke",
+    "slitaz": "python3-invoke",
     "spack": "py-invoke"
   },
   "python-ioctl-opt": {
@@ -115722,6 +115808,7 @@
     "pypi": "jedi",
     "sagemath": "jedi",
     "sbopkg": "python3-jedi",
+    "slitaz": "python3-jedi",
     "spack": "py-jedi",
     "xbps": "python3-jedi"
   },
@@ -117149,6 +117236,7 @@
     "pld": "python3-mccabe",
     "pypi": "mccabe",
     "sbopkg": "python3-mccabe",
+    "slitaz": "python3-mccabe",
     "spack": "py-mccabe",
     "xbps": "python3-mccabe"
   },
@@ -117772,6 +117860,7 @@
     "ptxdist": "python3-multidict",
     "pypi": "multidict",
     "sbopkg": "python3-multidict",
+    "slitaz": "python3-multidict",
     "spack": "py-multidict",
     "xbps": "python3-multidict"
   },
@@ -117977,6 +118066,13 @@
     "sbopkg": "python3-nest_asyncio",
     "spack": "py-nest-asyncio",
     "xbps": "python3-nest_asyncio"
+  },
+  "python-nest-asyncio2": {
+    "emerge": "nest-asyncio2",
+    "freebsd": "py-nest-asyncio2",
+    "pkgsrc": "py-nest-asyncio2",
+    "pypi": "nest-asyncio2",
+    "spack": "py-nest-asyncio2"
   },
   "python-netaddr": {
     "alt": "python3-module-netaddr",
@@ -118249,6 +118345,7 @@
     "sagemath": "numpy",
     "sbopkg": "python2-numpy",
     "slackpkg": "numpy",
+    "slitaz": "python3-numpy",
     "spack": "py-numpy",
     "t2": "numpy",
     "xbps": "python3-numpy"
@@ -118918,6 +119015,7 @@
     "ptxdist": "python3-packaging",
     "pypi": "packaging",
     "sagemath": "packaging",
+    "slitaz": "python3-packaging",
     "spack": "py-packaging",
     "xbps": "python3-packaging"
   },
@@ -120143,6 +120241,7 @@
     "pypi": "psutil",
     "sagemath": "psutil",
     "sbopkg": "python3-psutil",
+    "slitaz": "python3-psutil",
     "spack": "py-psutil",
     "xbps": "python3-psutil"
   },
@@ -121120,6 +121219,7 @@
     "pld": "python3-pysol_cards",
     "pypi": "pysol-cards",
     "slackpkg": "python-pysol_cards",
+    "slitaz": "python3-pysol_cards",
     "xbps": "python3-pysol_cards"
   },
   "python-pysolr": {
@@ -121893,6 +121993,7 @@
     "pld": "python3-rencode",
     "pypi": "rencode",
     "sbopkg": "rencode",
+    "slitaz": "python3-rencode",
     "xbps": "python3-rencode"
   },
   "python-reno": {
@@ -122052,6 +122153,7 @@
     "pkgsrc": "py-requests-toolbelt",
     "prt-get": "python3-requests-toolbelt",
     "pypi": "requests-toolbelt",
+    "slitaz": "python3-requests-toolbelt",
     "spack": "py-requests-toolbelt",
     "xbps": "python3-requests-toolbelt"
   },
@@ -122097,6 +122199,7 @@
     "prt-get": "python3-resolvelib",
     "pypi": "resolvelib",
     "sbopkg": "python3-resolvelib",
+    "slitaz": "python3-resolvelib",
     "spack": "py-resolvelib",
     "xbps": "python3-resolvelib"
   },
@@ -122484,6 +122587,9 @@
   "python-sbom": {
     "pkgsrc": "py-sbom"
   },
+  "python-sbom-backend": {
+    "pkgsrc": "py-sbom-backend"
+  },
   "python-scales": {
     "alt": "python3-module-scales",
     "pypi": "scales"
@@ -122818,6 +122924,7 @@
     "pypi": "service-identity",
     "sbopkg": "python3-service-identity",
     "slackpkg": "python-service_identity",
+    "slitaz": "python3-service-identity",
     "xbps": "python3-service_identity",
     "zypper": "python-service_identity"
   },
@@ -122863,6 +122970,7 @@
     "prt-get": "python3-setuptools",
     "ptxdist": "python3-setuptools",
     "pypi": "setuptools",
+    "slitaz": "python3-setuptools",
     "spack": "py-setuptools",
     "xbps": "python3-setuptools"
   },
@@ -123111,6 +123219,9 @@
     "freebsd": "py-siphash24",
     "pypi": "siphash24",
     "xbps": "python3-siphash24"
+  },
+  "python-skosmos-client": {
+    "pypi": "skosmos-client"
   },
   "python-skytools": {
     "pypi": "skytools"
@@ -124846,6 +124957,7 @@
     "pypi": "typing-extensions",
     "sagemath": "typing_extensions",
     "sbopkg": "python3-typing-extensions",
+    "slitaz": "python3-typing-extensions",
     "spack": "py-typing-extensions",
     "xbps": "python3-typing_extensions",
     "zypper": "python-typing_extensions"
@@ -125121,6 +125233,7 @@
     "ptxdist": "python3-urllib3",
     "pypi": "urllib3",
     "sagemath": "urllib3",
+    "slitaz": "python3-urllib3",
     "spack": "py-urllib3",
     "xbps": "python3-urllib3"
   },
@@ -126728,6 +126841,7 @@
     "zypper": "python314"
   },
   "python3.15": {
+    "apk": "python3",
     "brew": "python@3.15",
     "chimera": "python",
     "choco": "python",
@@ -126745,6 +126859,7 @@
     "ravenports": "python315",
     "scoop": "python",
     "serenityos": "python3",
+    "slitaz": "python3",
     "spack": "python",
     "urpmi": "python",
     "vcpkg": "python3",
@@ -131388,6 +131503,10 @@
     "macports": "R-AnnotationHub",
     "pacman": "r-annotationhub",
     "spack": "r-annotationhub"
+  },
+  "r-bioc-apeglm": {
+    "macports": "R-apeglm",
+    "pacman": "r-apeglm"
   },
   "r-bioc-aroma.light": {
     "macports": "R-aroma.light",
@@ -137335,6 +137454,11 @@
     "macports": "R-RcppML",
     "pacman": "r-rcppml",
     "spack": "r-rcppml"
+  },
+  "r-cran-rcppnumerical": {
+    "cran": "RcppNumerical",
+    "macports": "R-RcppNumerical",
+    "pacman": "r-rcppnumerical"
   },
   "r-cran-rcppparallel": {
     "cran": "RcppParallel",
@@ -149870,6 +149994,7 @@
     "pld": "ruby",
     "prt-get": "ruby",
     "ravenports": "ruby34",
+    "slitaz": "ruby",
     "urpmi": "ruby",
     "xbps": "ruby"
   },
@@ -151683,6 +151808,9 @@
   "rust-card-validate": {
     "crates_io": "card-validate"
   },
+  "rust-caress": {
+    "crates_io": "caress"
+  },
   "rust-cargo": {
     "aosc": "cargo",
     "chimera": "cargo",
@@ -152128,6 +152256,9 @@
     "dnf": "rust-clap_complete_nushell",
     "urpmi": "rust-clap_complete_nushell"
   },
+  "rust-clap-couture-derive": {
+    "crates_io": "clap-couture-derive"
+  },
   "rust-clap-derive": {
     "crates_io": "clap_derive",
     "dnf": "rust-clap_derive",
@@ -152220,6 +152351,10 @@
   },
   "rust-cmake": {
     "crates_io": "cmake"
+  },
+  "rust-cmd-lib": {
+    "crates_io": "cmd_lib",
+    "dnf": "rust-cmd_lib"
   },
   "rust-cmd-lib-macros": {
     "crates_io": "cmd_lib_macros",
@@ -152839,6 +152974,9 @@
   "rust-cryptovec": {
     "crates_io": "cryptovec"
   },
+  "rust-css-colors": {
+    "crates_io": "css-colors"
+  },
   "rust-css-inline": {
     "crates_io": "css-inline"
   },
@@ -153330,6 +153468,9 @@
   "rust-derive-new": {
     "crates_io": "derive-new"
   },
+  "rust-derive-setters": {
+    "crates_io": "derive_setters"
+  },
   "rust-derive-utils": {
     "crates_io": "derive_utils",
     "dnf": "rust-derive_utils",
@@ -153536,6 +153677,10 @@
   },
   "rust-dlib": {
     "crates_io": "dlib"
+  },
+  "rust-dlopen2-derive": {
+    "crates_io": "dlopen2_derive",
+    "dnf": "rust-dlopen2_derive"
   },
   "rust-dlv-list": {
     "crates_io": "dlv-list"
@@ -155751,6 +155896,9 @@
   "rust-heed-types": {
     "crates_io": "heed-types"
   },
+  "rust-hegeltest": {
+    "crates_io": "hegeltest"
+  },
   "rust-hegeltest-c": {
     "crates_io": "hegeltest-c"
   },
@@ -156088,6 +156236,15 @@
   "rust-hypothesis": {
     "crates_io": "hypothesis"
   },
+  "rust-i-slint-backend-qt": {
+    "crates_io": "i-slint-backend-qt"
+  },
+  "rust-i-slint-backend-selector": {
+    "crates_io": "i-slint-backend-selector"
+  },
+  "rust-i-slint-backend-testing": {
+    "crates_io": "i-slint-backend-testing"
+  },
   "rust-i-slint-backend-winit": {
     "crates_io": "i-slint-backend-winit"
   },
@@ -156404,6 +156561,9 @@
     "dnf": "rust-include_dir_macros",
     "urpmi": "rust-include_dir_macros"
   },
+  "rust-include-po": {
+    "crates_io": "include-po"
+  },
   "rust-indefinite": {
     "crates_io": "indefinite"
   },
@@ -156571,6 +156731,9 @@
   },
   "rust-io-gmail": {
     "crates_io": "io-gmail"
+  },
+  "rust-io-gpeople": {
+    "crates_io": "io-gpeople"
   },
   "rust-io-http": {
     "crates_io": "io-http"
@@ -157824,6 +157987,9 @@
   },
   "rust-lol-html": {
     "crates_io": "lol_html"
+  },
+  "rust-longest-increasing-subsequence": {
+    "crates_io": "longest-increasing-subsequence"
   },
   "rust-loom": {
     "crates_io": "loom"
@@ -160153,6 +160319,9 @@
     "dnf": "rust-potential_utf",
     "urpmi": "rust-potential_utf"
   },
+  "rust-pound": {
+    "crates_io": "pound"
+  },
   "rust-pound-derive": {
     "crates_io": "pound-derive"
   },
@@ -160737,26 +160906,56 @@
   "rust-r2d2-sqlite": {
     "crates_io": "r2d2_sqlite"
   },
+  "rust-ra-ap-base-db": {
+    "crates_io": "ra_ap_base_db"
+  },
   "rust-ra-ap-cfg": {
     "crates_io": "ra_ap_cfg"
   },
   "rust-ra-ap-edition": {
     "crates_io": "ra_ap_edition"
   },
+  "rust-ra-ap-hir": {
+    "crates_io": "ra_ap_hir"
+  },
   "rust-ra-ap-hir-def": {
     "crates_io": "ra_ap_hir_def"
+  },
+  "rust-ra-ap-hir-expand": {
+    "crates_io": "ra_ap_hir_expand"
+  },
+  "rust-ra-ap-hir-ty": {
+    "crates_io": "ra_ap_hir_ty"
+  },
+  "rust-ra-ap-ide-db": {
+    "crates_io": "ra_ap_ide_db"
   },
   "rust-ra-ap-intern": {
     "crates_io": "ra_ap_intern"
   },
+  "rust-ra-ap-load-cargo": {
+    "crates_io": "ra_ap_load-cargo"
+  },
   "rust-ra-ap-macros": {
     "crates_io": "ra_ap_macros"
+  },
+  "rust-ra-ap-mbe": {
+    "crates_io": "ra_ap_mbe"
+  },
+  "rust-ra-ap-parser": {
+    "crates_io": "ra_ap_parser"
   },
   "rust-ra-ap-paths": {
     "crates_io": "ra_ap_paths"
   },
+  "rust-ra-ap-proc-macro-api": {
+    "crates_io": "ra_ap_proc_macro_api"
+  },
   "rust-ra-ap-profile": {
     "crates_io": "ra_ap_profile"
+  },
+  "rust-ra-ap-project-model": {
+    "crates_io": "ra_ap_project_model"
   },
   "rust-ra-ap-rustc-abi": {
     "crates_io": "ra-ap-rustc_abi"
@@ -160791,11 +160990,35 @@
   "rust-ra-ap-rustc-type-ir-macros": {
     "crates_io": "ra-ap-rustc_type_ir_macros"
   },
+  "rust-ra-ap-span": {
+    "crates_io": "ra_ap_span"
+  },
   "rust-ra-ap-stdx": {
     "crates_io": "ra_ap_stdx"
   },
+  "rust-ra-ap-syntax": {
+    "crates_io": "ra_ap_syntax"
+  },
+  "rust-ra-ap-syntax-bridge": {
+    "crates_io": "ra_ap_syntax-bridge"
+  },
+  "rust-ra-ap-test-fixture": {
+    "crates_io": "ra_ap_test_fixture"
+  },
+  "rust-ra-ap-test-utils": {
+    "crates_io": "ra_ap_test_utils"
+  },
   "rust-ra-ap-toolchain": {
     "crates_io": "ra_ap_toolchain"
+  },
+  "rust-ra-ap-tt": {
+    "crates_io": "ra_ap_tt"
+  },
+  "rust-ra-ap-vfs": {
+    "crates_io": "ra_ap_vfs"
+  },
+  "rust-ra-ap-vfs-notify": {
+    "crates_io": "ra_ap_vfs-notify"
   },
   "rust-rabbitmq-http-client": {
     "crates_io": "rabbitmq_http_client"
@@ -161230,6 +161453,7 @@
     "dnf": "rust-replace_with"
   },
   "rust-repro-env": {
+    "apk": "repro-env",
     "crates_io": "repro-env",
     "pacman": "repro-env"
   },
@@ -162810,6 +163034,9 @@
   },
   "rust-slice-ring-buffer": {
     "crates_io": "slice-ring-buffer"
+  },
+  "rust-slint": {
+    "crates_io": "slint"
   },
   "rust-slint-build": {
     "crates_io": "slint-build"
@@ -165421,6 +165648,12 @@
   "rust-want": {
     "crates_io": "want"
   },
+  "rust-warnings": {
+    "crates_io": "warnings"
+  },
+  "rust-warnings-macro": {
+    "crates_io": "warnings-macro"
+  },
   "rust-warp": {
     "crates_io": "warp"
   },
@@ -166067,6 +166300,12 @@
   "rust-zlib-rs": {
     "crates_io": "zlib-rs"
   },
+  "rust-zlink": {
+    "crates_io": "zlink"
+  },
+  "rust-zlink-core": {
+    "crates_io": "zlink-core"
+  },
   "rust-zlink-idl": {
     "crates_io": "zlink-idl"
   },
@@ -166075,6 +166314,15 @@
   },
   "rust-zlink-names": {
     "crates_io": "zlink-names"
+  },
+  "rust-zlink-smol": {
+    "crates_io": "zlink-smol"
+  },
+  "rust-zlink-tokio": {
+    "crates_io": "zlink-tokio"
+  },
+  "rust-zlink-zruntime": {
+    "crates_io": "zlink-zruntime"
   },
   "rust-zmij": {
     "crates_io": "zmij"
@@ -166576,6 +166824,7 @@
   },
   "salome-kernel": {
     "choco": "salome",
+    "pacman": "salome-bin",
     "spack": "salome-medcoupling",
     "vcpkg": "salome-medcoupling"
   },
@@ -168253,6 +168502,9 @@
     "sbopkg": "Smarty",
     "urpmi": "php-smarty"
   },
+  "smaz2": {
+    "pacman": "smaz2-git"
+  },
   "smbnetfs": {
     "gobolinux": "SMBNetFS"
   },
@@ -168383,6 +168635,7 @@
     "adelie": "py3-snowballstemmer",
     "aerynos": "python-snowballstemmer",
     "alt": "python3-module-snowballstemmer",
+    "apk": "py3-snowballstemmer",
     "chimera": "python-snowballstemmer",
     "chromebrew": "py3_snowballstemmer",
     "cygwin": "python-snowballstemmer",
@@ -169702,7 +169955,8 @@
   },
   "sudo": {
     "choco": "Sudo",
-    "gobolinux": "Sudo"
+    "gobolinux": "Sudo",
+    "slitaz": "sudo-pam"
   },
   "sudoku-solver": {
     "pacman": "sudoku-solver-git"
@@ -169926,6 +170180,10 @@
     "xbps": "svt-av1",
     "xrepo": "svt-av1",
     "zypper": "SVT-AV1"
+  },
+  "svt-av2-dmo": {
+    "brew": "svt-av2",
+    "pacman": "svt-av2"
   },
   "svt-jpeg-xs-dmo": {
     "pacman": "svt-jpeg-xs",
@@ -170774,6 +171032,7 @@
     "brew": "telegram-desktop@beta",
     "choco": "telegram",
     "chromebrew": "telegram",
+    "emerge": "telegram-desktop-bin",
     "eopkg": "telegram",
     "openbsd": "tdesktop",
     "openmamba": "telegram",
@@ -172832,6 +173091,8 @@
     "ravenports": "tinyxml2",
     "sbopkg": "tinyxml2",
     "serenityos": "tinyxml2",
+    "slackpkg": "tinyxml2",
+    "slitaz": "tinyxml2",
     "spack": "tinyxml2",
     "t2": "tinyxml2",
     "urpmi": "tinyxml2",
@@ -173385,7 +173646,8 @@
     "freebsd": "libtre",
     "msys2": "libtre",
     "openmamba": "libtre",
-    "pacstall": "tre-git"
+    "pacstall": "tre-git",
+    "slitaz": "libtre"
   },
   "tree": {
     "dnf": "tree-pkg",
@@ -175611,6 +175873,7 @@
     "pkgsrc": "py-uv",
     "pypi": "uv-build",
     "sbopkg": "uv-bin",
+    "slackpkg": "python-uv_build",
     "spack": "py-uv",
     "t2": "python-uv-build",
     "urpmi": "python-uv-build",
@@ -177159,6 +177422,7 @@
     "apk": "webkit2gtk",
     "carbs": "webkit2gtk",
     "chromebrew": "webkitgtk_6",
+    "dnf": "webkit4",
     "emerge": "webkit-gtk",
     "eopkg": "libwebkit-gtk",
     "exherbo": "webkit",
@@ -177262,6 +177526,7 @@
     "pld": "wesnoth",
     "sbopkg": "wesnoth",
     "scoop": "wesnoth",
+    "slitaz": "wesnoth",
     "t2": "wesnoth",
     "urpmi": "wesnoth",
     "xbps": "wesnoth",
@@ -178113,6 +178378,7 @@
     "prt-get": "wxgtk3",
     "ravenports": "wxWidgets32",
     "sbopkg": "wxWidgets",
+    "slitaz": "wxWidgets",
     "spack": "wxwidgets",
     "urpmi": "wxgtk3.2",
     "xbps": "wxWidgets-gtk3",
@@ -178126,7 +178392,8 @@
     "pacman": "wxwidgets",
     "ravenports": "wxWidgets",
     "t2": "wxwidgets",
-    "urpmi": "wxwidgets"
+    "urpmi": "wxwidgets",
+    "vcpkg": "wxwidgets"
   },
   "wyrd": {
     "gobolinux": "Wyrd"
@@ -178724,6 +178991,7 @@
     "pld": "xorg-data-xcursor-themes"
   },
   "xdelta": {
+    "aerynos": "xdelta3",
     "alt": "xdelta3",
     "apk": "xdelta3",
     "choco": "xdelta3",
@@ -180060,6 +180328,7 @@
     "prt-get": "xorg-xf86-input-libinput",
     "ravenports": "xorg-driver-input-libinput",
     "slackpkg": "xf86-input-libinput",
+    "slitaz": "xorg-xf86-input-libinput",
     "t2": "xf86-input-libinput",
     "urpmi": "x11-driver-input-libinput",
     "xbps": "xf86-input-libinput",
@@ -180511,6 +180780,7 @@
     "prt-get": "xorg-xf86-video-amdgpu",
     "ravenports": "xorg-driver-video-amdgpu",
     "slackpkg": "xf86-video-amdgpu",
+    "slitaz": "xorg-xf86-video-amdgpu",
     "t2": "xf86-video-amdgpu",
     "urpmi": "x11-driver-video-amdgpu",
     "xbps": "xf86-video-amdgpu",
@@ -180535,6 +180805,7 @@
     "prt-get": "xorg-xf86-video-amdgpu",
     "ravenports": "xorg-driver-video-amdgpu",
     "slackpkg": "xf86-video-amdgpu",
+    "slitaz": "xorg-xf86-video-amdgpu",
     "t2": "xf86-video-amdgpu",
     "urpmi": "x11-driver-video-amdgpu",
     "xbps": "xf86-video-amdgpu",
@@ -182935,6 +183206,7 @@
     "gobolinux": "YELP-XSL"
   },
   "yggdrasil": {
+    "dnf": "yggdrasil-go",
     "emerge": "yggdrasil-go",
     "macports": "yggdrasil-go",
     "openbsd": "yggdrasil-go"
