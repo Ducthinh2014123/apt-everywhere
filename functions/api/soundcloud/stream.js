@@ -1,5 +1,19 @@
 import { jsonResponse } from "../../_lib/auth.js";
-import { scFetch } from "../../_lib/soundcloud.js";
+import { fetchWithTimeout, scFetch } from "../../_lib/soundcloud.js";
+
+function extractSegments(m3u8Text, baseUrl) {
+  const segments = [];
+  for (const rawLine of m3u8Text.split(/\r?\n/)) {
+    const trimmed = rawLine.trim();
+    if (!trimmed || trimmed.startsWith("#")) continue;
+    try {
+      segments.push(new URL(trimmed, baseUrl).toString());
+    } catch {
+      // skip malformed line
+    }
+  }
+  return segments;
+}
 
 function resolveM3u8Urls(m3u8Text, baseUrl) {
   return m3u8Text
@@ -51,33 +65,63 @@ export async function onRequestGet({ request, env }) {
       null;
     const mp3Url = streams?.http_mp3_128_url || streams?.preview_mp3_128_url || null;
 
-    const isHls = Boolean(hlsUrl);
-    const streamUrl = hlsUrl || mp3Url;
-
-    if (!streamUrl) {
+    if (!hlsUrl && !mp3Url) {
       return jsonResponse({ error: "No playable stream for this track" }, 404);
     }
 
-    if (infoOnly) {
-      return jsonResponse(
-        {
-          type: isHls ? "hls" : "mp3",
-          url: `/api/soundcloud/stream?id=${encodeURIComponent(id)}`,
-        },
-        200,
-        { "Cache-Control": "private, max-age=120" }
-      );
-    }
-
-    if (isHls) {
-      const m3u8Res = await scFetch(env, streamUrl, {
+    if (hlsUrl) {
+      const m3u8Res = await scFetch(env, hlsUrl, {
         headers: { Accept: "application/vnd.apple.mpegurl, */*" },
       });
       if (!m3u8Res.ok) {
         return jsonResponse({ error: `HLS manifest failed (${m3u8Res.status})` }, 502);
       }
+
       const rawText = await m3u8Res.text();
-      const resolvedText = resolveM3u8Urls(rawText, m3u8Res.url || streamUrl);
+      const baseUrl = m3u8Res.url || hlsUrl;
+      const segments = extractSegments(rawText, baseUrl);
+      const isMp3Segments = segments.length > 0 && /\.mp3(\?|$)/i.test(segments[0]);
+
+      if (infoOnly) {
+        return jsonResponse(
+          {
+            type: isMp3Segments ? "mp3" : "hls",
+            url: `/api/soundcloud/stream?id=${encodeURIComponent(id)}`,
+          },
+          200,
+          { "Cache-Control": "private, max-age=120" }
+        );
+      }
+
+      if (isMp3Segments) {
+        let index = 0;
+        const body = new ReadableStream({
+          async pull(controller) {
+            if (index >= segments.length) {
+              controller.close();
+              return;
+            }
+            const segUrl = segments[index++];
+            const segRes = await fetchWithTimeout(segUrl, {}, 10000);
+            if (!segRes.ok) {
+              controller.error(new Error(`Segment ${index} failed (${segRes.status})`));
+              return;
+            }
+            const buf = new Uint8Array(await segRes.arrayBuffer());
+            controller.enqueue(buf);
+          },
+        });
+
+        return new Response(body, {
+          status: 200,
+          headers: {
+            "content-type": "audio/mpeg",
+            "cache-control": "private, max-age=120",
+          },
+        });
+      }
+
+      const resolvedText = resolveM3u8Urls(rawText, baseUrl);
       return new Response(resolvedText, {
         status: 200,
         headers: {
@@ -87,13 +131,24 @@ export async function onRequestGet({ request, env }) {
       });
     }
 
+    if (infoOnly) {
+      return jsonResponse(
+        {
+          type: "mp3",
+          url: `/api/soundcloud/stream?id=${encodeURIComponent(id)}`,
+        },
+        200,
+        { "Cache-Control": "private, max-age=120" }
+      );
+    }
+
     const reqHeaders = {};
     const range = request.headers.get("Range");
     if (range) {
       reqHeaders.Range = range;
     }
 
-    const audioRes = await scFetch(env, streamUrl, { headers: reqHeaders }, 15000);
+    const audioRes = await scFetch(env, mp3Url, { headers: reqHeaders }, 15000);
     if (!audioRes.ok && audioRes.status !== 206) {
       return jsonResponse({ error: `Audio stream failed (${audioRes.status})` }, 502);
     }
