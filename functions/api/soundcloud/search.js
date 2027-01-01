@@ -38,7 +38,12 @@ export async function onRequestGet({ request, env }) {
   } catch (err) {
     const status = err?.status || 500;
     return jsonResponse(
-      { error: status === 503 ? "SoundCloud API is not configured" : "Search error" },
+      {
+        error:
+          status === 503
+            ? "SoundCloud API is not configured"
+            : err?.message || "Search error",
+      },
       status
     );
   }

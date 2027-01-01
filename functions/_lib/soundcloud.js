@@ -28,8 +28,8 @@ export async function fetchWithTimeout(url, options = {}, timeoutMs = 8000) {
  * @returns {Promise<string>}
  */
 export async function getSoundCloudToken(env, forceRefresh = false) {
-  const clientId = env?.SOUNDCLOUD_CLIENT_ID;
-  const clientSecret = env?.SOUNDCLOUD_CLIENT_SECRET;
+  const clientId = String(env?.SOUNDCLOUD_CLIENT_ID || "").trim();
+  const clientSecret = String(env?.SOUNDCLOUD_CLIENT_SECRET || "").trim();
   if (!clientId || !clientSecret) {
     const err = new Error("SoundCloud credentials are not configured");
     err.status = 503;
@@ -41,19 +41,15 @@ export async function getSoundCloudToken(env, forceRefresh = false) {
     return cachedToken;
   }
 
-  const body = new URLSearchParams({
-    grant_type: "client_credentials",
-    client_id: clientId,
-    client_secret: clientSecret,
-  });
-
+  const basicAuth = btoa(`${clientId}:${clientSecret}`);
   const res = await fetchWithTimeout(TOKEN_URL, {
     method: "POST",
     headers: {
       Accept: "application/json; charset=utf-8",
       "Content-Type": "application/x-www-form-urlencoded",
+      Authorization: `Basic ${basicAuth}`,
     },
-    body: body.toString(),
+    body: "grant_type=client_credentials",
   });
 
   if (!res.ok) {
