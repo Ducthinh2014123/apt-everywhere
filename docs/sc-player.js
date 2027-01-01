@@ -285,7 +285,11 @@
   playBtn.addEventListener("click", togglePlay);
   nextBtn.addEventListener("click", playNext);
 
-  audio.addEventListener("ended", playNext);
+  audio.addEventListener("ended", function () {
+    isPlaying = false;
+    renderBar();
+    renderList(queue);
+  });
   audio.addEventListener("error", function () {
     isPlaying = false;
     artistEl.textContent = "Stream unavailable";

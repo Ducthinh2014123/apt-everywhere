@@ -26,7 +26,7 @@ export async function onRequestGet({ request, env }) {
         : [];
 
     const tracks = list
-      .filter((t) => t && t.id && t.access !== "blocked" && t.streamable !== false)
+      .filter((t) => t && t.id && t.access !== "blocked" && t.access !== "preview" && t.streamable !== false)
       .slice(0, 10)
       .map(normalizeTrack);
 
