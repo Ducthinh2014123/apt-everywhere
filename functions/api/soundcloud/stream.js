@@ -1,10 +1,36 @@
 import { jsonResponse } from "../../_lib/auth.js";
 import { scFetch } from "../../_lib/soundcloud.js";
 
+function resolveM3u8Urls(m3u8Text, baseUrl) {
+  return m3u8Text
+    .split(/\r?\n/)
+    .map((line) => {
+      const trimmed = line.trim();
+      if (!trimmed) return line;
+      if (trimmed.startsWith("#")) {
+        return line.replace(/URI="([^"]+)"/g, (_, uri) => {
+          try {
+            return `URI="${new URL(uri, baseUrl).toString()}"`;
+          } catch {
+            return `URI="${uri}"`;
+          }
+        });
+      }
+      try {
+        return new URL(trimmed, baseUrl).toString();
+      } catch {
+        return line;
+      }
+    })
+    .join("\n");
+}
+
 export async function onRequestGet({ request, env }) {
   try {
     const url = new URL(request.url);
     const id = (url.searchParams.get("id") || "").trim();
+    const infoOnly = url.searchParams.get("info") === "1";
+
     if (!/^\d{1,16}$/.test(id)) {
       return jsonResponse({ error: "Invalid track id" }, 400);
     }
@@ -18,9 +44,47 @@ export async function onRequestGet({ request, env }) {
     }
 
     const streams = await streamsRes.json();
-    const streamUrl = streams?.http_mp3_128_url || streams?.preview_mp3_128_url;
+    const hlsUrl =
+      streams?.hls_aac_160_url ||
+      streams?.hls_aac_96_url ||
+      streams?.hls_mp3_128_url ||
+      null;
+    const mp3Url = streams?.http_mp3_128_url || streams?.preview_mp3_128_url || null;
+
+    const isHls = Boolean(hlsUrl);
+    const streamUrl = hlsUrl || mp3Url;
+
     if (!streamUrl) {
-      return jsonResponse({ error: "No playable MP3 stream for this track" }, 404);
+      return jsonResponse({ error: "No playable stream for this track" }, 404);
+    }
+
+    if (infoOnly) {
+      return jsonResponse(
+        {
+          type: isHls ? "hls" : "mp3",
+          url: `/api/soundcloud/stream?id=${encodeURIComponent(id)}`,
+        },
+        200,
+        { "Cache-Control": "private, max-age=120" }
+      );
+    }
+
+    if (isHls) {
+      const m3u8Res = await scFetch(env, streamUrl, {
+        headers: { Accept: "application/vnd.apple.mpegurl, */*" },
+      });
+      if (!m3u8Res.ok) {
+        return jsonResponse({ error: `HLS manifest failed (${m3u8Res.status})` }, 502);
+      }
+      const rawText = await m3u8Res.text();
+      const resolvedText = resolveM3u8Urls(rawText, m3u8Res.url || streamUrl);
+      return new Response(resolvedText, {
+        status: 200,
+        headers: {
+          "content-type": "application/vnd.apple.mpegurl; charset=utf-8",
+          "cache-control": "private, max-age=120",
+        },
+      });
     }
 
     const reqHeaders = {};
@@ -51,7 +115,7 @@ export async function onRequestGet({ request, env }) {
   } catch (err) {
     const status = err?.status || 500;
     return jsonResponse(
-      { error: status === 503 ? "SoundCloud API is not configured" : "Stream error" },
+      { error: status === 503 ? "SoundCloud API is not configured" : err?.message || "Stream error" },
       status
     );
   }

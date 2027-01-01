@@ -80,6 +80,35 @@
   const audio = new Audio();
   audio.preload = "none";
 
+  let hlsInstance = null;
+  let hlsLoaderPromise = null;
+
+  function loadHlsLibrary() {
+    if (window.Hls) return Promise.resolve(window.Hls);
+    if (hlsLoaderPromise) return hlsLoaderPromise;
+    hlsLoaderPromise = new Promise(function (resolve, reject) {
+      const s = document.createElement("script");
+      s.src = "https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js";
+      s.async = true;
+      s.onload = function () {
+        resolve(window.Hls);
+      };
+      s.onerror = function () {
+        hlsLoaderPromise = null;
+        reject(new Error("Failed to load HLS player"));
+      };
+      document.head.appendChild(s);
+    });
+    return hlsLoaderPromise;
+  }
+
+  function destroyHls() {
+    if (hlsInstance) {
+      hlsInstance.destroy();
+      hlsInstance = null;
+    }
+  }
+
   const popover = document.getElementById("sc-popover");
   const searchToggle = document.getElementById("sc-search-toggle");
   const searchForm = document.getElementById("sc-search-form");
@@ -144,27 +173,61 @@
       .join("");
   }
 
-  function playTrack(track) {
+  let loadedTrackId = null;
+
+  async function playTrack(track) {
     if (!track || !track.id) return;
-    if (currentTrack && Number(currentTrack.id) === Number(track.id) && audio.src) {
+    if (loadedTrackId && Number(loadedTrackId) === Number(track.id) && audio.src) {
       togglePlay();
       return;
     }
+
     currentTrack = track;
-    audio.src = "/api/soundcloud/stream?id=" + encodeURIComponent(track.id);
-    audio.play().then(
-      function () {
-        isPlaying = true;
-        saveState({ track: currentTrack, queue: queue });
-        renderBar();
-        renderList(queue);
-      },
-      function () {
-        isPlaying = false;
-        artistEl.textContent = "Playback blocked or unavailable";
-        renderBar();
+    loadedTrackId = Number(track.id);
+    isPlaying = false;
+    renderBar();
+    artistEl.textContent = "Loading...";
+
+    try {
+      const infoRes = await fetch("/api/soundcloud/stream?id=" + encodeURIComponent(track.id) + "&info=1");
+      const info = await infoRes.json();
+      if (!infoRes.ok || !info?.url) {
+        throw new Error(info?.error || "Stream unavailable");
       }
-    );
+
+      destroyHls();
+      audio.removeAttribute("src");
+
+      if (info.type === "hls" && !audio.canPlayType("application/vnd.apple.mpegurl")) {
+        const Hls = await loadHlsLibrary();
+        if (!Hls || !Hls.isSupported()) {
+          throw new Error("HLS playback is not supported in this browser");
+        }
+        hlsInstance = new Hls({ enableWorker: true });
+        hlsInstance.on(Hls.Events.ERROR, function (_, data) {
+          if (data && data.fatal) {
+            isPlaying = false;
+            artistEl.textContent = "Stream unavailable";
+            renderBar();
+          }
+        });
+        hlsInstance.loadSource(info.url);
+        hlsInstance.attachMedia(audio);
+      } else {
+        audio.src = info.url;
+      }
+
+      await audio.play();
+      isPlaying = true;
+      saveState({ track: currentTrack, queue: queue });
+      renderBar();
+      renderList(queue);
+    } catch (err) {
+      loadedTrackId = null;
+      isPlaying = false;
+      renderBar();
+      artistEl.textContent = err?.message || "Playback blocked or unavailable";
+    }
   }
 
   function togglePlay() {
@@ -177,7 +240,7 @@
       return;
     }
 
-    if (!audio.src) {
+    if (!loadedTrackId || Number(loadedTrackId) !== Number(currentTrack.id) || !audio.src) {
       playTrack(currentTrack);
       return;
     }
