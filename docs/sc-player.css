@@ -1,11 +1,11 @@
 /* Floating bottom-center SoundCloud dock (Graphite theme, /unslop aligned) */
 .sc-dock {
   position: fixed;
-  bottom: 16px;
+  bottom: 12px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 900;
-  width: min(400px, calc(100vw - 160px));
+  width: min(296px, calc(100vw - 160px));
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   color: #ededed;
 }
@@ -13,12 +13,12 @@
 .sc-bar {
   display: flex;
   align-items: center;
-  gap: 10px;
-  height: 52px;
-  padding: 8px 12px;
+  gap: 8px;
+  height: 44px;
+  padding: 6px 10px;
   background: #19191b;
   border: 1px solid rgba(237, 237, 237, 0.08);
-  border-radius: 14px;
+  border-radius: 12px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
 
@@ -26,8 +26,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   padding: 0;
   border: 0;
   border-radius: 8px;
@@ -54,9 +54,9 @@
 }
 
 .sc-art {
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
   background: #232325;
   border: 1px solid rgba(237, 237, 237, 0.06);
   overflow: hidden;
@@ -79,13 +79,13 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 1px;
 }
 
 .sc-title {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 500;
-  line-height: 1.25;
+  line-height: 1.2;
   color: #ededed;
   white-space: nowrap;
   overflow: hidden;
@@ -93,8 +93,8 @@
 }
 
 .sc-artist {
-  font-size: 11.5px;
-  line-height: 1.25;
+  font-size: 11px;
+  line-height: 1.2;
   color: #85858b;
   white-space: nowrap;
   overflow: hidden;
@@ -113,8 +113,9 @@
 .sc-popover {
   position: absolute;
   bottom: calc(100% + 8px);
-  left: 0;
-  right: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(360px, calc(100vw - 24px));
   background: #19191b;
   border: 1px solid rgba(237, 237, 237, 0.1);
   border-radius: 12px;
