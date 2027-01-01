@@ -10,7 +10,9 @@ function isAllowedSoundCloudCdn(rawUrl) {
       host === "sndcdn.com" ||
       host.endsWith(".sndcdn.com") ||
       host === "soundcloud.com" ||
-      host.endsWith(".soundcloud.com")
+      host.endsWith(".soundcloud.com") ||
+      host === "soundcloud.cloud" ||
+      host.endsWith(".soundcloud.cloud")
     );
   } catch {
     return false;
