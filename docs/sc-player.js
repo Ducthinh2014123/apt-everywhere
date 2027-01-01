@@ -206,17 +206,29 @@
         hlsInstance = new Hls({ enableWorker: true });
         await new Promise(function (resolve, reject) {
           let settled = false;
-          hlsInstance.on(Hls.Events.MANIFEST_PARSED, function () {
-            if (!settled) {
+          let attached = false;
+          let parsed = false;
+          function maybeReady() {
+            if (!settled && attached && parsed && audio.src) {
               settled = true;
               resolve();
             }
+          }
+          hlsInstance.on(Hls.Events.MEDIA_ATTACHED, function () {
+            attached = true;
+            hlsInstance.loadSource(info.url);
+            maybeReady();
+          });
+          hlsInstance.on(Hls.Events.MANIFEST_PARSED, function () {
+            parsed = true;
+            maybeReady();
           });
           hlsInstance.on(Hls.Events.ERROR, function (_, data) {
             if (data && data.fatal) {
+              console.warn("[sc-player] hls fatal:", data.type, data.details, data);
               if (!settled) {
                 settled = true;
-                reject(new Error("Stream unavailable"));
+                reject(new Error(data.details || "Stream unavailable"));
               } else {
                 isPlaying = false;
                 artistEl.textContent = "Stream unavailable";
@@ -225,7 +237,6 @@
             }
           });
           hlsInstance.attachMedia(audio);
-          hlsInstance.loadSource(info.url);
         });
       } else {
         audio.src = info.url;
