@@ -204,15 +204,29 @@
           throw new Error("HLS playback is not supported in this browser");
         }
         hlsInstance = new Hls({ enableWorker: true });
-        hlsInstance.on(Hls.Events.ERROR, function (_, data) {
-          if (data && data.fatal) {
-            isPlaying = false;
-            artistEl.textContent = "Stream unavailable";
-            renderBar();
-          }
+        await new Promise(function (resolve, reject) {
+          let settled = false;
+          hlsInstance.on(Hls.Events.MANIFEST_PARSED, function () {
+            if (!settled) {
+              settled = true;
+              resolve();
+            }
+          });
+          hlsInstance.on(Hls.Events.ERROR, function (_, data) {
+            if (data && data.fatal) {
+              if (!settled) {
+                settled = true;
+                reject(new Error("Stream unavailable"));
+              } else {
+                isPlaying = false;
+                artistEl.textContent = "Stream unavailable";
+                renderBar();
+              }
+            }
+          });
+          hlsInstance.attachMedia(audio);
+          hlsInstance.loadSource(info.url);
         });
-        hlsInstance.loadSource(info.url);
-        hlsInstance.attachMedia(audio);
       } else {
         audio.src = info.url;
       }
