@@ -35,11 +35,11 @@ jobs:
         include:
           - os: ubuntu-latest
             target: linux-x86_64
-            rust_target: ""
+            rust_target: x86_64-unknown-linux-musl
             bin: apt-everywhere
           - os: ubuntu-24.04-arm
             target: linux-arm64
-            rust_target: ""
+            rust_target: aarch64-unknown-linux-musl
             bin: apt-everywhere
           - os: macos-latest
             target: macos-arm64
@@ -59,6 +59,9 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.rust_target }}
+      - name: Install musl-tools on Linux
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y musl-tools
       - name: Build release binary
         shell: bash
         env:
