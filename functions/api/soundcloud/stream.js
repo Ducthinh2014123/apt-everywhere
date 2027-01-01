@@ -15,6 +15,10 @@ function extractSegments(m3u8Text, baseUrl) {
   return segments;
 }
 
+function toProxyUrl(absUrl) {
+  return `/api/soundcloud/seg?u=${encodeURIComponent(absUrl)}`;
+}
+
 function resolveM3u8Urls(m3u8Text, baseUrl) {
   return m3u8Text
     .split(/\r?\n/)
@@ -24,14 +28,14 @@ function resolveM3u8Urls(m3u8Text, baseUrl) {
       if (trimmed.startsWith("#")) {
         return line.replace(/URI="([^"]+)"/g, (_, uri) => {
           try {
-            return `URI="${new URL(uri, baseUrl).toString()}"`;
+            return `URI="${toProxyUrl(new URL(uri, baseUrl).toString())}"`;
           } catch {
             return `URI="${uri}"`;
           }
         });
       }
       try {
-        return new URL(trimmed, baseUrl).toString();
+        return toProxyUrl(new URL(trimmed, baseUrl).toString());
       } catch {
         return line;
       }
