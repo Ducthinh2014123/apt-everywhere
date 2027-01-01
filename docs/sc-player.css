@@ -1,0 +1,265 @@
+/* Floating bottom-center SoundCloud dock (Graphite theme, /unslop aligned) */
+.sc-dock {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 900;
+  width: min(400px, calc(100vw - 160px));
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #ededed;
+}
+
+.sc-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 8px 12px;
+  background: #19191b;
+  border: 1px solid rgba(237, 237, 237, 0.08);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.sc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #a1a1a6;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.sc-btn:hover {
+  background: #232325;
+  color: #ededed;
+}
+
+.sc-btn.is-active {
+  color: #4cc38a;
+  background: rgba(76, 195, 138, 0.12);
+}
+
+.sc-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.sc-art {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: #232325;
+  border: 1px solid rgba(237, 237, 237, 0.06);
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #85858b;
+}
+
+.sc-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sc-meta {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sc-title {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #ededed;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sc-artist {
+  font-size: 11.5px;
+  line-height: 1.25;
+  color: #85858b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+
+.sc-controls {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+/* Search popover above the bar */
+.sc-popover {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: #19191b;
+  border: 1px solid rgba(237, 237, 237, 0.1);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sc-popover.is-open {
+  display: flex;
+}
+
+.sc-search-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #141415;
+  border: 1px solid rgba(237, 237, 237, 0.08);
+  border-radius: 8px;
+  padding: 0 10px;
+  height: 36px;
+}
+
+.sc-search-form:focus-within {
+  border-color: rgba(76, 195, 138, 0.45);
+}
+
+.sc-search-form svg {
+  color: #85858b;
+  flex-shrink: 0;
+}
+
+.sc-search-input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #ededed;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.sc-search-input::placeholder {
+  color: #85858b;
+}
+
+.sc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 248px;
+  overflow-y: auto;
+}
+
+.sc-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.sc-row:hover {
+  background: #232325;
+}
+
+.sc-row.is-playing {
+  background: rgba(76, 195, 138, 0.1);
+}
+
+.sc-row-art {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: #232325;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #85858b;
+}
+
+.sc-row-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sc-row-meta {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sc-row-title {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #ededed;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sc-row.is-playing .sc-row-title {
+  color: #4cc38a;
+}
+
+.sc-row-sub {
+  font-size: 11px;
+  color: #85858b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sc-row-dur {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  color: #85858b;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.sc-empty {
+  padding: 16px 8px;
+  text-align: center;
+  font-size: 12px;
+  color: #85858b;
+}
+
+@media (max-width: 640px) {
+  .sc-dock {
+    left: 12px;
+    right: 76px;
+    bottom: 12px;
+    width: auto;
+    transform: none;
+  }
+}
