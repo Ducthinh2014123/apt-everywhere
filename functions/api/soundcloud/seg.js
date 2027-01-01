@@ -6,14 +6,15 @@ function isAllowedSoundCloudCdn(rawUrl) {
     const u = new URL(rawUrl);
     if (u.protocol !== "https:") return false;
     const host = u.hostname.toLowerCase();
-    return (
-      host === "sndcdn.com" ||
-      host.endsWith(".sndcdn.com") ||
-      host === "soundcloud.com" ||
-      host.endsWith(".soundcloud.com") ||
-      host === "soundcloud.cloud" ||
-      host.endsWith(".soundcloud.cloud")
-    );
+    const allowedSuffixes = [
+      "sndcdn.com",
+      "soundcloud.com",
+      "soundcloud.cloud",
+      "akamaized.net",
+      "cloudfront.net",
+      "fastly.net",
+    ];
+    return allowedSuffixes.some((d) => host === d || host.endsWith(`.${d}`));
   } catch {
     return false;
   }
