@@ -133,12 +133,19 @@ apt-everywhere --backend pacman --dry-run --sarcasm upgrade
 apt-everywhere moo
 ```
 
-### Optional Shell Alias
+### Optional Shell Alias or Symlink
 
 On non-Debian systems, or even on Debian/Ubuntu (where `apt-everywhere` invokes `/usr/bin/apt` directly to avoid infinite alias recursion):
 
 ```bash
 alias apt='apt-everywhere'
+```
+
+Or create symlinks in `/usr/local/bin` on non-Debian systems (so `sudo apt ...` also works without shell aliases):
+
+```bash
+sudo ln -sf /usr/local/bin/apt-everywhere /usr/local/bin/apt
+sudo ln -sf /usr/local/bin/apt-everywhere /usr/local/bin/apt-get
 ```
 
 ## License
