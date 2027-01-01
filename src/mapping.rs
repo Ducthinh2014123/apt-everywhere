@@ -155,23 +155,71 @@ pub fn apply_heuristic(pkg: &str, backend: BackendKind) -> String {
     pkg.to_string()
 }
 
-/// Translate Debian/Ubuntu package names into native package names for `backend`.
+/// Build ordered lookup keys for `mappings.json` from host `os_id` and `version_id`.
+fn distro_lookup_keys(os_id: &str, version_id: &str, base_key: &str) -> Vec<String> {
+    let mut keys = Vec::new();
+    if base_key == "dnf" {
+        let id = os_id.trim().to_ascii_lowercase();
+        let ver = version_id.trim();
+        let major = ver.split('.').next().unwrap_or("");
+        if id == "amzn" {
+            if ver.starts_with("2023") {
+                keys.push("dnf@amzn2023".to_string());
+                keys.push("dnf@el9".to_string());
+            } else if ver.starts_with('2') {
+                keys.push("dnf@amzn2".to_string());
+                keys.push("dnf@el7".to_string());
+            }
+        } else if matches!(
+            id.as_str(),
+            "rhel" | "rocky" | "almalinux" | "centos" | "ol" | "eurolinux"
+        ) && !major.is_empty()
+        {
+            keys.push(format!("dnf@{id}{major}"));
+            keys.push(format!("dnf@el{major}"));
+        } else if id == "fedora" {
+            keys.push("dnf@fedora".to_string());
+        }
+    }
+    keys.push(base_key.to_string());
+    keys
+}
+
+/// Translate Debian/Ubuntu package names into native package names for `backend`
+/// and host distro (`os_id`, `version_id`).
 /// Tier 1/2 exact/Repology mappings take precedence over Tier 3 heuristics.
-pub fn map_packages(
+pub fn map_packages_for_os(
     packages: &[String],
     backend: BackendKind,
+    os_id: &str,
+    version_id: &str,
     table: &MappingTable,
 ) -> Vec<String> {
-    let key = backend.mapping_key();
+    let base_key = backend.mapping_key();
+    let keys = distro_lookup_keys(os_id, version_id, base_key);
     let mut out = Vec::new();
 
     for pkg in packages {
-        if let Some(mapped) = table.get(pkg).and_then(|m| m.get(key)) {
-            out.extend(mapped.split_whitespace().map(str::to_string));
+        let mapped = table
+            .get(pkg)
+            .and_then(|m| keys.iter().find_map(|k| m.get(k)));
+        if let Some(target) = mapped {
+            out.extend(target.split_whitespace().map(str::to_string));
         } else {
             out.push(apply_heuristic(pkg, backend));
         }
     }
 
     out
+}
+
+/// Translate Debian/Ubuntu package names into native package names for `backend`.
+/// Tier 1/2 exact/Repology mappings take precedence over Tier 3 heuristics.
+#[allow(dead_code)]
+pub fn map_packages(
+    packages: &[String],
+    backend: BackendKind,
+    table: &MappingTable,
+) -> Vec<String> {
+    map_packages_for_os(packages, backend, "", "", table)
 }

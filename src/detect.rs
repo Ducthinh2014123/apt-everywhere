@@ -170,14 +170,17 @@ impl BackendKind {
 pub struct OsInfo {
     #[allow(dead_code)]
     pub os_id: String,
+    pub version_id: String,
     pub pretty_name: String,
     pub is_tumbleweed: bool,
     pub backend: BackendKind,
 }
 
-/// Parse key=value fields from `/etc/os-release` content.
-pub fn parse_os_release(content: &str) -> (String, String, bool) {
+/// Parse key=value fields from `/etc/os-release` content:
+/// `(id, version_id, pretty_name, is_tumbleweed)`.
+pub fn parse_os_release_full(content: &str) -> (String, String, String, bool) {
     let mut id = String::from("linux");
+    let mut version_id = String::new();
     let mut pretty = String::from("Linux");
     let mut is_tumbleweed = false;
 
@@ -185,6 +188,8 @@ pub fn parse_os_release(content: &str) -> (String, String, bool) {
         let line = line.trim();
         if let Some(val) = line.strip_prefix("ID=") {
             id = val.trim_matches('"').to_ascii_lowercase();
+        } else if let Some(val) = line.strip_prefix("VERSION_ID=") {
+            version_id = val.trim_matches('"').to_ascii_lowercase();
         } else if let Some(val) = line.strip_prefix("PRETTY_NAME=") {
             pretty = val.trim_matches('"').to_string();
         }
@@ -194,6 +199,13 @@ pub fn parse_os_release(content: &str) -> (String, String, bool) {
         is_tumbleweed = true;
     }
 
+    (id, version_id, pretty, is_tumbleweed)
+}
+
+/// Parse `(id, pretty_name, is_tumbleweed)` from `/etc/os-release` content.
+#[allow(dead_code)]
+pub fn parse_os_release(content: &str) -> (String, String, bool) {
+    let (id, _version_id, pretty, is_tumbleweed) = parse_os_release_full(content);
     (id, pretty, is_tumbleweed)
 }
 
@@ -220,17 +232,17 @@ pub fn binary_exists(bin: &str) -> bool {
 
 /// Detect the current OS and pick the best matching package manager backend.
 pub fn detect_os(override_backend: Option<&str>) -> Result<OsInfo, String> {
-    let (os_id, pretty_name, is_tumbleweed) = if cfg!(target_os = "macos") {
-        ("macos".to_string(), "macOS".to_string(), false)
+    let (os_id, version_id, pretty_name, is_tumbleweed) = if cfg!(target_os = "macos") {
+        ("macos".to_string(), String::new(), "macOS".to_string(), false)
     } else if cfg!(target_os = "windows") {
-        ("windows".to_string(), "Windows".to_string(), false)
+        ("windows".to_string(), String::new(), "Windows".to_string(), false)
     } else if env::var_os("TERMUX_VERSION").is_some() || Path::new("/data/data/com.termux").exists()
     {
-        ("termux".to_string(), "Android (Termux)".to_string(), false)
+        ("termux".to_string(), String::new(), "Android (Termux)".to_string(), false)
     } else if let Ok(content) = fs::read_to_string("/etc/os-release") {
-        parse_os_release(&content)
+        parse_os_release_full(&content)
     } else {
-        ("unknown".to_string(), env::consts::OS.to_string(), false)
+        ("unknown".to_string(), String::new(), env::consts::OS.to_string(), false)
     };
 
     if let Some(name) = override_backend {
@@ -238,6 +250,7 @@ pub fn detect_os(override_backend: Option<&str>) -> Result<OsInfo, String> {
             .ok_or_else(|| format!("Unsupported backend override: '{name}'"))?;
         return Ok(OsInfo {
             os_id,
+            version_id,
             pretty_name,
             is_tumbleweed,
             backend,
@@ -302,6 +315,7 @@ pub fn detect_os(override_backend: Option<&str>) -> Result<OsInfo, String> {
         if binary_exists(bin) {
             return Ok(OsInfo {
                 os_id,
+                version_id,
                 pretty_name,
                 is_tumbleweed,
                 backend: *kind,

@@ -11,7 +11,7 @@ use backend::{translate, AptAction};
 use detect::detect_os;
 use humor::{print_debian_preamble, print_moo};
 use mapping::{
-    ensure_remote_mappings_fresh, load_mappings, map_packages, refresh_remote_mappings,
+    ensure_remote_mappings_fresh, load_mappings, map_packages_for_os, refresh_remote_mappings,
     REMOTE_MAPPINGS_URL,
 };
 
@@ -139,18 +139,36 @@ fn main() {
         Commands::Update => AptAction::Update,
         Commands::Upgrade => AptAction::Upgrade,
         Commands::FullUpgrade => AptAction::FullUpgrade,
-        Commands::Install { packages } => {
-            AptAction::Install(map_packages(&packages, os.backend, &table))
-        }
-        Commands::Remove { packages } => {
-            AptAction::Remove(map_packages(&packages, os.backend, &table))
-        }
-        Commands::Purge { packages } => {
-            AptAction::Purge(map_packages(&packages, os.backend, &table))
-        }
+        Commands::Install { packages } => AptAction::Install(map_packages_for_os(
+            &packages,
+            os.backend,
+            &os.os_id,
+            &os.version_id,
+            &table,
+        )),
+        Commands::Remove { packages } => AptAction::Remove(map_packages_for_os(
+            &packages,
+            os.backend,
+            &os.os_id,
+            &os.version_id,
+            &table,
+        )),
+        Commands::Purge { packages } => AptAction::Purge(map_packages_for_os(
+            &packages,
+            os.backend,
+            &os.os_id,
+            &os.version_id,
+            &table,
+        )),
         Commands::Search { terms } => AptAction::Search(terms),
         Commands::Show { package } => {
-            let mut mapped = map_packages(&[package], os.backend, &table);
+            let mut mapped = map_packages_for_os(
+                &[package],
+                os.backend,
+                &os.os_id,
+                &os.version_id,
+                &table,
+            );
             AptAction::Show(mapped.remove(0))
         }
         Commands::List { installed } => AptAction::List { installed },
@@ -187,6 +205,7 @@ fn main() {
 mod tests {
     use super::*;
     use detect::{parse_os_release, BackendKind, OsInfo};
+    use mapping::map_packages;
 
     #[test]
     fn parses_tumbleweed_os_release() {
@@ -232,6 +251,7 @@ mod tests {
     fn translates_tumbleweed_upgrade_to_dup() {
         let os = OsInfo {
             os_id: "opensuse-tumbleweed".into(),
+            version_id: String::new(),
             pretty_name: "openSUSE Tumbleweed".into(),
             is_tumbleweed: true,
             backend: BackendKind::Zypper,
@@ -244,6 +264,7 @@ mod tests {
     fn translates_pacman_and_brew_install() {
         let arch = OsInfo {
             os_id: "arch".into(),
+            version_id: String::new(),
             pretty_name: "Arch Linux".into(),
             is_tumbleweed: false,
             backend: BackendKind::Pacman,
@@ -253,6 +274,7 @@ mod tests {
 
         let mac = OsInfo {
             os_id: "macos".into(),
+            version_id: String::new(),
             pretty_name: "macOS".into(),
             is_tumbleweed: false,
             backend: BackendKind::Brew,
@@ -265,6 +287,7 @@ mod tests {
     fn translates_apt_passthrough_and_new_commands() {
         let deb = OsInfo {
             os_id: "debian".into(),
+            version_id: String::new(),
             pretty_name: "Debian GNU/Linux".into(),
             is_tumbleweed: false,
             backend: BackendKind::Apt,
@@ -288,6 +311,7 @@ mod tests {
 
         let arch = OsInfo {
             os_id: "arch".into(),
+            version_id: String::new(),
             pretty_name: "Arch Linux".into(),
             is_tumbleweed: false,
             backend: BackendKind::Pacman,
@@ -308,6 +332,7 @@ mod tests {
     fn translates_extended_linux_and_universal_backends() {
         let mk = |backend: BackendKind| OsInfo {
             os_id: "linux".into(),
+            version_id: String::new(),
             pretty_name: "Linux".into(),
             is_tumbleweed: false,
             backend,
@@ -409,6 +434,75 @@ mod tests {
         assert_eq!(
             BackendKind::from_name("xbps-query"),
             Some(BackendKind::Xbps)
+        );
+    }
+
+    #[test]
+    fn maps_dnf_packages_per_distro() {
+        let table = load_mappings();
+        let tree = vec!["tree".to_string()];
+
+        let fedora = OsInfo {
+            os_id: "fedora".into(),
+            version_id: "41".into(),
+            pretty_name: "Fedora Linux 41".into(),
+            is_tumbleweed: false,
+            backend: BackendKind::Dnf,
+        };
+        let fedora_pkgs = map_packages_for_os(
+            &tree,
+            fedora.backend,
+            &fedora.os_id,
+            &fedora.version_id,
+            &table,
+        );
+        assert_eq!(
+            translate(&fedora, &AptAction::Install(fedora_pkgs), false)
+                .unwrap()
+                .render(),
+            "sudo dnf install tree-pkg"
+        );
+
+        let amzn = OsInfo {
+            os_id: "amzn".into(),
+            version_id: "2023".into(),
+            pretty_name: "Amazon Linux 2023".into(),
+            is_tumbleweed: false,
+            backend: BackendKind::Dnf,
+        };
+        let amzn_pkgs = map_packages_for_os(
+            &tree,
+            amzn.backend,
+            &amzn.os_id,
+            &amzn.version_id,
+            &table,
+        );
+        assert_eq!(
+            translate(&amzn, &AptAction::Install(amzn_pkgs), false)
+                .unwrap()
+                .render(),
+            "sudo dnf install tree"
+        );
+
+        let rhel9 = OsInfo {
+            os_id: "rhel".into(),
+            version_id: "9.4".into(),
+            pretty_name: "Red Hat Enterprise Linux 9.4".into(),
+            is_tumbleweed: false,
+            backend: BackendKind::Dnf,
+        };
+        let rhel9_pkgs = map_packages_for_os(
+            &tree,
+            rhel9.backend,
+            &rhel9.os_id,
+            &rhel9.version_id,
+            &table,
+        );
+        assert_eq!(
+            translate(&rhel9, &AptAction::Install(rhel9_pkgs), false)
+                .unwrap()
+                .render(),
+            "sudo dnf install tree"
         );
     }
 }

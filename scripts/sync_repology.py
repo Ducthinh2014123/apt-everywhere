@@ -153,6 +153,23 @@ def is_debian_repo(repo: str) -> bool:
     return repo.startswith(DEBIAN_PREFIXES)
 
 
+def map_repo_to_dnf_distro_key(repo: str) -> str | None:
+    """Map DNF-family Repology repo names to distro-versioned subkeys."""
+    if repo.startswith("fedora_"):
+        return "dnf@fedora"
+    if repo in ("epel_8", "centos_8", "centos_stream_8", "almalinux_8", "rocky_8"):
+        return "dnf@el8"
+    if repo in ("epel_9", "centos_9", "centos_stream_9", "almalinux_9", "rocky_9", "amazon_2023"):
+        return "dnf@el9"
+    if repo in ("epel_10", "centos_10", "centos_stream_10", "almalinux_10", "rocky_10"):
+        return "dnf@el10"
+    if repo.startswith("amazon_2"):
+        return "dnf@amzn2"
+    if repo.startswith("amazon_"):
+        return "dnf@el9"
+    return None
+
+
 def map_repo_to_backend(repo: str) -> str | None:
     if repo in EXACT_REPO_TO_BACKEND:
         return EXACT_REPO_TO_BACKEND[repo]
@@ -299,10 +316,15 @@ def extract_mappings(projects: dict, table: dict) -> None:
             continue
 
         by_backend: dict[str, list[dict]] = {}
+        by_distro: dict[str, list[dict]] = {}
         for entry in entries:
-            backend = map_repo_to_backend(entry.get("repo", ""))
+            repo = entry.get("repo", "")
+            backend = map_repo_to_backend(repo)
             if backend:
                 by_backend.setdefault(backend, []).append(entry)
+                distro_key = map_repo_to_dnf_distro_key(repo)
+                if distro_key:
+                    by_distro.setdefault(distro_key, []).append(entry)
 
         if not by_backend:
             continue
@@ -313,6 +335,11 @@ def extract_mappings(projects: dict, table: dict) -> None:
                 pkg = pick_best_package(b_entries, proj_name, deb_pkg)
                 if pkg and pkg != deb_pkg:
                     picked[backend] = pkg
+            default_dnf = picked.get("dnf", deb_pkg)
+            for distro_key, d_entries in by_distro.items():
+                d_pkg = pick_best_package(d_entries, proj_name, deb_pkg)
+                if d_pkg and d_pkg != default_dnf:
+                    picked[distro_key] = d_pkg
             if picked:
                 entry = table.setdefault(deb_pkg, {})
                 for b, p in picked.items():

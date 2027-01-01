@@ -173651,6 +173651,9 @@
   },
   "tree": {
     "dnf": "tree-pkg",
+    "dnf@el8": "tree",
+    "dnf@el9": "tree",
+    "dnf@el10": "tree",
     "gobolinux": "Tree",
     "openbsd": "colortree"
   },
