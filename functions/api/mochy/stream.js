@@ -33,7 +33,13 @@ export async function onRequestGet({ request, env }) {
     }
 
     const headers = new Headers();
-    for (const h of ["content-type", "content-length", "content-range", "accept-ranges"]) {
+    for (const h of [
+      "content-type",
+      "content-length",
+      "content-range",
+      "accept-ranges",
+      "x-mochy-mime",
+    ]) {
       const v = audioRes.headers.get(h);
       if (v) headers.set(h, v);
     }

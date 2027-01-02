@@ -193,6 +193,64 @@
   }
 
   let loadedTrackKey = null;
+  let currentObjectUrl = null;
+
+  function revokeObjectUrl() {
+    if (currentObjectUrl) {
+      URL.revokeObjectURL(currentObjectUrl);
+      currentObjectUrl = null;
+    }
+  }
+
+  function decodeBase64(b64) {
+    return Uint8Array.from(atob(b64), function (c) {
+      return c.charCodeAt(0);
+    });
+  }
+
+  async function loadMochyDecryptedUrl(trackId) {
+    const [keyRes, streamRes] = await Promise.all([
+      fetch("/api/mochy/key?id=" + encodeURIComponent(trackId)),
+      fetch("/api/mochy/stream?id=" + encodeURIComponent(trackId)),
+    ]);
+    if (!streamRes.ok) {
+      throw new Error("Mochy stream unavailable (" + streamRes.status + ")");
+    }
+    const cipherBuf = await streamRes.arrayBuffer();
+    const mime =
+      streamRes.headers.get("X-Mochy-Mime") ||
+      streamRes.headers.get("Content-Type") ||
+      "audio/mp4";
+
+    if (keyRes.ok) {
+      const k = await keyRes.json();
+      if (k && k.key && k.iv) {
+        const aes = await crypto.subtle.importKey(
+          "raw",
+          decodeBase64(k.key),
+          { name: "AES-CTR" },
+          false,
+          ["decrypt"]
+        );
+        const plainBuf = await crypto.subtle.decrypt(
+          { name: "AES-CTR", counter: decodeBase64(k.iv), length: 64 },
+          aes,
+          cipherBuf
+        );
+        revokeObjectUrl();
+        currentObjectUrl = URL.createObjectURL(
+          new Blob([plainBuf], { type: mime })
+        );
+        return currentObjectUrl;
+      }
+    }
+
+    revokeObjectUrl();
+    currentObjectUrl = URL.createObjectURL(
+      new Blob([cipherBuf], { type: mime })
+    );
+    return currentObjectUrl;
+  }
 
   async function playTrack(track) {
     if (!track || !track.id) return;
@@ -211,10 +269,11 @@
 
     try {
       destroyHls();
+      revokeObjectUrl();
       audio.removeAttribute("src");
 
       if (trackSrc === "mochy") {
-        audio.src = "/api/mochy/stream?id=" + encodeURIComponent(track.id);
+        audio.src = await loadMochyDecryptedUrl(track.id);
       } else {
         const infoRes = await fetch("/api/soundcloud/stream?id=" + encodeURIComponent(track.id) + "&info=1");
         const info = await infoRes.json();
