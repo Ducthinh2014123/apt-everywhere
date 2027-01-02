@@ -255,6 +255,56 @@
   color: #85858b;
 }
 
+.sc-pop-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(237, 237, 237, 0.08);
+  font-size: 11px;
+  color: #85858b;
+}
+
+.sc-sources {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sc-src-btn {
+  border: 1px solid rgba(237, 237, 237, 0.08);
+  background: transparent;
+  color: #85858b;
+  font-family: inherit;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.sc-src-btn:hover {
+  color: #ededed;
+  background: #232325;
+}
+
+.sc-src-btn.is-active {
+  color: #4cc38a;
+  border-color: rgba(76, 195, 138, 0.35);
+  background: rgba(76, 195, 138, 0.1);
+}
+
+.sc-attrib {
+  color: #85858b;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.sc-attrib:hover {
+  color: #ededed;
+}
+
 @media (max-width: 640px) {
   .sc-dock {
     left: 12px;

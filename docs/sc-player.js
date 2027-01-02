@@ -51,21 +51,28 @@
   const dock = document.createElement("aside");
   dock.id = "sc-dock";
   dock.className = "sc-dock";
-  dock.setAttribute("aria-label", "SoundCloud music player");
+  dock.setAttribute("aria-label", "Music player");
 
   dock.innerHTML = [
-    '<div class="sc-popover" id="sc-popover" role="dialog" aria-label="Search SoundCloud">',
+    '<div class="sc-popover" id="sc-popover" role="dialog" aria-label="Search music">',
     '  <form class="sc-search-form" id="sc-search-form">',
     "    " + ICONS.search,
-    '    <input class="sc-search-input" id="sc-search-input" type="search" placeholder="Search SoundCloud" autocomplete="off" />',
+    '    <input class="sc-search-input" id="sc-search-input" type="search" placeholder="Search Mochy Music" autocomplete="off" />',
     "  </form>",
     '  <div class="sc-list" id="sc-list"><div class="sc-empty">Search a track and press Enter</div></div>',
+    '  <div class="sc-pop-foot">',
+    '    <div class="sc-sources" role="group" aria-label="Music source">',
+    '      <button type="button" class="sc-src-btn" data-src="mochy">Mochy</button>',
+    '      <button type="button" class="sc-src-btn" data-src="soundcloud">SoundCloud</button>',
+    "    </div>",
+    '    <a class="sc-attrib" href="https://mochy-music.cc.cd" target="_blank" rel="noopener noreferrer">Powered by Mochy Music</a>',
+    "  </div>",
     "</div>",
     '<div class="sc-bar">',
     '  <button type="button" class="sc-btn" id="sc-search-toggle" aria-label="Search tracks" title="Search tracks">' + ICONS.search + "</button>",
     '  <div class="sc-art" id="sc-art">' + ICONS.music + "</div>",
     '  <div class="sc-meta">',
-    '    <div class="sc-title" id="sc-title">SoundCloud</div>',
+    '    <div class="sc-title" id="sc-title">Mochy Music</div>',
     '    <div class="sc-artist" id="sc-artist">Click search to pick a track</div>',
     "  </div>",
     '  <div class="sc-controls">',
@@ -119,14 +126,25 @@
   const artistEl = document.getElementById("sc-artist");
   const playBtn = document.getElementById("sc-play-btn");
   const nextBtn = document.getElementById("sc-next-btn");
+  const srcBtns = dock.querySelectorAll(".sc-src-btn");
 
   const saved = loadState();
+  let source = saved?.source === "soundcloud" ? "soundcloud" : "mochy";
   let queue = Array.isArray(saved?.queue) ? saved.queue : [];
   let currentTrack = saved?.track || null;
   let isPlaying = false;
   let hasLoadedDefault = false;
 
+  function renderSourceUi() {
+    searchInput.placeholder =
+      source === "mochy" ? "Search Mochy Music" : "Search SoundCloud";
+    srcBtns.forEach(function (btn) {
+      btn.classList.toggle("is-active", btn.getAttribute("data-src") === source);
+    });
+  }
+
   function renderBar() {
+    renderSourceUi();
     if (currentTrack) {
       titleEl.textContent = currentTrack.title || "Untitled";
       artistEl.textContent = currentTrack.artist || "Unknown artist";
@@ -136,7 +154,7 @@
         artEl.innerHTML = ICONS.music;
       }
     } else {
-      titleEl.textContent = "SoundCloud";
+      titleEl.textContent = source === "mochy" ? "Mochy Music" : "SoundCloud";
       artistEl.textContent = "Click search to pick a track";
       artEl.innerHTML = ICONS.music;
     }
@@ -154,7 +172,8 @@
 
     listEl.innerHTML = tracks
       .map(function (t, idx) {
-        const active = currentTrack && Number(currentTrack.id) === Number(t.id);
+        const active =
+          currentTrack && String(currentTrack.id) === String(t.id);
         const art = t.artwork_url
           ? '<img src="' + escapeHtml(t.artwork_url) + '" alt="" loading="lazy" />'
           : ICONS.music;
@@ -173,82 +192,88 @@
       .join("");
   }
 
-  let loadedTrackId = null;
+  let loadedTrackKey = null;
 
   async function playTrack(track) {
     if (!track || !track.id) return;
-    if (loadedTrackId && Number(loadedTrackId) === Number(track.id) && audio.src) {
+    const trackSrc = track.source || source;
+    const trackKey = trackSrc + ":" + String(track.id);
+    if (loadedTrackKey === trackKey && audio.src) {
       togglePlay();
       return;
     }
 
-    currentTrack = track;
-    loadedTrackId = Number(track.id);
+    currentTrack = Object.assign({}, track, { source: trackSrc });
+    loadedTrackKey = trackKey;
     isPlaying = false;
     renderBar();
     artistEl.textContent = "Loading...";
 
     try {
-      const infoRes = await fetch("/api/soundcloud/stream?id=" + encodeURIComponent(track.id) + "&info=1");
-      const info = await infoRes.json();
-      if (!infoRes.ok || !info?.url) {
-        throw new Error(info?.error || "Stream unavailable");
-      }
-
       destroyHls();
       audio.removeAttribute("src");
 
-      if (info.type === "hls" && !audio.canPlayType("application/vnd.apple.mpegurl")) {
-        const Hls = await loadHlsLibrary();
-        if (!Hls || !Hls.isSupported()) {
-          throw new Error("HLS playback is not supported in this browser");
+      if (trackSrc === "mochy") {
+        audio.src = "/api/mochy/stream?id=" + encodeURIComponent(track.id);
+      } else {
+        const infoRes = await fetch("/api/soundcloud/stream?id=" + encodeURIComponent(track.id) + "&info=1");
+        const info = await infoRes.json();
+        if (!infoRes.ok || !info?.url) {
+          throw new Error(info?.error || "Stream unavailable");
         }
-        hlsInstance = new Hls({ enableWorker: true });
-        await new Promise(function (resolve, reject) {
-          let settled = false;
-          let attached = false;
-          let parsed = false;
-          function maybeReady() {
-            if (!settled && attached && parsed && audio.src) {
-              settled = true;
-              resolve();
-            }
+
+        if (info.type === "hls" && !audio.canPlayType("application/vnd.apple.mpegurl")) {
+          const Hls = await loadHlsLibrary();
+          if (!Hls || !Hls.isSupported()) {
+            throw new Error("HLS playback is not supported in this browser");
           }
-          hlsInstance.on(Hls.Events.MEDIA_ATTACHED, function () {
-            attached = true;
-            hlsInstance.loadSource(info.url);
-            maybeReady();
-          });
-          hlsInstance.on(Hls.Events.MANIFEST_PARSED, function () {
-            parsed = true;
-            maybeReady();
-          });
-          hlsInstance.on(Hls.Events.ERROR, function (_, data) {
-            if (data && data.fatal) {
-              console.warn("[sc-player] hls fatal:", data.type, data.details, data);
-              if (!settled) {
+          hlsInstance = new Hls({ enableWorker: true });
+          await new Promise(function (resolve, reject) {
+            let settled = false;
+            let attached = false;
+            let parsed = false;
+            function maybeReady() {
+              if (!settled && attached && parsed && audio.src) {
                 settled = true;
-                reject(new Error(data.details || "Stream unavailable"));
-              } else {
-                isPlaying = false;
-                artistEl.textContent = "Stream unavailable";
-                renderBar();
+                resolve();
               }
             }
+            hlsInstance.on(Hls.Events.MEDIA_ATTACHED, function () {
+              attached = true;
+              hlsInstance.loadSource(info.url);
+              maybeReady();
+            });
+            hlsInstance.on(Hls.Events.MANIFEST_PARSED, function () {
+              parsed = true;
+              maybeReady();
+            });
+            hlsInstance.on(Hls.Events.ERROR, function (_, data) {
+              if (data && data.fatal) {
+                console.warn("[sc-player] hls fatal:", data.type, data.details, data);
+                if (!settled) {
+                  settled = true;
+                  reject(new Error(data.details || "Stream unavailable"));
+                } else {
+                  isPlaying = false;
+                  artistEl.textContent = "Stream unavailable";
+                  renderBar();
+                }
+              }
+            });
+            hlsInstance.attachMedia(audio);
           });
-          hlsInstance.attachMedia(audio);
-        });
-      } else {
-        audio.src = info.url;
+        } else {
+          audio.src = info.url;
+        }
       }
 
       await audio.play();
       isPlaying = true;
-      saveState({ track: currentTrack, queue: queue });
+      saveState({ source: source, track: currentTrack, queue: queue });
       renderBar();
       renderList(queue);
     } catch (err) {
-      loadedTrackId = null;
+      loadedTrackKey = null;
       isPlaying = false;
       renderBar();
       artistEl.textContent = err?.message || "Playback blocked or unavailable";
@@ -265,7 +290,8 @@
       return;
     }
 
-    if (!loadedTrackId || Number(loadedTrackId) !== Number(currentTrack.id) || !audio.src) {
+    const expectedKey = (currentTrack.source || source) + ":" + String(currentTrack.id);
+    if (!loadedTrackKey || loadedTrackKey !== expectedKey || !audio.src) {
       playTrack(currentTrack);
       return;
     }
@@ -293,25 +319,34 @@
   function playNext() {
     if (!queue.length) return;
     const currentIdx = currentTrack
-      ? queue.findIndex(function (t) { return Number(t.id) === Number(currentTrack.id); })
+      ? queue.findIndex(function (t) { return String(t.id) === String(currentTrack.id); })
       : -1;
     const nextIdx = currentIdx >= 0 ? (currentIdx + 1) % queue.length : 0;
     playTrack(queue[nextIdx]);
   }
 
   async function searchTracks(query) {
-    listEl.innerHTML = '<div class="sc-empty">Searching SoundCloud...</div>';
+    const label = source === "mochy" ? "Mochy Music" : "SoundCloud";
+    listEl.innerHTML = '<div class="sc-empty">Searching ' + label + "...</div>";
     try {
-      const res = await fetch("/api/soundcloud/search?q=" + encodeURIComponent(query || ""));
+      const endpoint =
+        source === "mochy"
+          ? "/api/mochy/search?q="
+          : "/api/soundcloud/search?q=";
+      const res = await fetch(endpoint + encodeURIComponent(query || ""));
       const data = await res.json();
       if (!res.ok) {
         renderList([], data?.error || "Search unavailable");
         return;
       }
-      queue = Array.isArray(data.tracks) ? data.tracks : [];
+      queue = Array.isArray(data.tracks)
+        ? data.tracks.map(function (t) {
+            return Object.assign({}, t, { source: t.source || source });
+          })
+        : [];
       if (!currentTrack && queue.length > 0) {
         currentTrack = queue[0];
-        saveState({ track: currentTrack, queue: queue });
+        saveState({ source: source, track: currentTrack, queue: queue });
         renderBar();
       }
       renderList(queue, "No playable tracks found");
@@ -319,6 +354,17 @@
       renderList([], "Network error while searching");
     }
   }
+
+  srcBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const nextSource = btn.getAttribute("data-src");
+      if (!nextSource || nextSource === source) return;
+      source = nextSource;
+      saveState({ source: source, track: currentTrack, queue: queue });
+      renderBar();
+      searchTracks(searchInput.value.trim());
+    });
+  });
 
   function openPopover() {
     popover.classList.add("is-open");
