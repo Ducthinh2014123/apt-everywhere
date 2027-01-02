@@ -1,7 +1,7 @@
 import { jsonResponse } from "../../_lib/auth.js";
 import { fetchWithTimeout } from "../../_lib/soundcloud.js";
 
-const MOCHY_API = "https://mochy-music.cc.cd/apiv1/api";
+const MOCHY_API = "https://ugn.cc.cd/apiv1/api";
 const DEFAULT_QUERY = "lofi chill";
 
 function extractVideoId(raw) {
